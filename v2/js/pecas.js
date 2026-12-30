@@ -1,0 +1,68 @@
+// Personagem montado em pecas. Tudo gira e se move dentro de uma textura pequena, no pixel da arte; so depois ela e ampliada, entao o pixel nunca gira na tela.
+const PIXELS={};
+function pixels(n){if(PIXELS[n])return PIXELS[n];const im=Gfx.imgs[n];if(!im)return null;const c=Plat.makeCanvas(im.width,im.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height);return PIXELS[n]={w:im.width,h:im.height,p:new Uint32Array(d.data.buffer)}}
+const mola=(s,alvo,k,c,dt)=>{s.v+=((alvo-s.x)*k-s.v*c)*dt;s.x+=s.v*dt};
+const PERNA=/^(coxa|canela|perna|patas)/,CABECA=new Set(['cabelo','cabeca','rosto','orelha','chifre_e','chifre_d','franja','touca','olho_e','olho_d','fita']);
+// folga em volta da celula para a arma girar e o corpo cair sem cortar: [lados, alto]; arco: centro, raio e giro da arma no golpe
+const FOLGA={claudia:[56,24],baleia:[58,44],cavalo:[8,8],caranguejo:[14,16]},ARCO={baleia:{r:84,a0:-20,a1:-210,mao:[-12,60]}},GENTE=new Set(['frosty','claudia','baleia']);
+class Boneco{
+  constructor(id,o={}){
+    const D=this.D=PECAS[id];this.id=id;const F=FOLGA[id]||[0,0];this.fx=F[0];this.fy=F[1];this.W=D.w+F[0]*2;this.fb=o.baixo||0;this.H=D.h+F[1]+this.fb;this.gente=GENTE.has(id);this.ritmo=this.gente?2.1:id==='cavalo'?3.4:3;this.arma={x:0,v:0};this.fase=Math.random()*6;this.at=pixels('q_'+id+(o.luz&&Gfx.imgs['q_'+id+'_luz']?'_luz':''));this.mk=o.glifo?pixels('q_'+id+'_g'):null;this.es=D.q[0].a!=null?pixels('q_espada'):null;this.empunha(o.espada??(id==='frosty'&&typeof Jogo!=='undefined'?Jogo.espada:7));
+    const n=this.W*this.H,tx=b=>{const t=new THREE.DataTexture(new Uint8Array(b.buffer),this.W,this.H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;return t};
+    this.b=new Uint32Array(n);this.t=tx(this.b);if(this.mk){this.bm=new Uint32Array(n);this.tm=tx(this.bm)}this.tmp=null;
+    this.i=0;this.vis=0;this.tp=9;this.ta=Math.random()*6;this.ang=D.q[0].a||0;this.a0=this.a1=this.ang;this.du=0;this.asa={x:0,v:0};this.fio={x:0,v:0};this.saia={x:0,v:0};this.co={x:0,v:0};this.ac=1;this.tomba=0;this.gira=0;this.arco=null;this.monta()}
+  // qual espada esta na mao: 0 a 6, ou 7 para a espadona
+  empunha(q){this.qe=q;if(q<7){this.es2=pixels('q_espadas');if(!this.es2)this.qe=7}this.alc=this.qe<7?ALCANCE[this.qe]:99}
+  static tem(id){return typeof PECAS!=='undefined'&&PECAS[id]&&!!Gfx.imgs['q_'+id]}
+  // muda de pose: a espada faz o caminho ate o angulo novo e o resto acompanha com atraso
+  pose(i){
+    if(i===this.i)return;const de=this.i,D=this.D.q[i];this.i=i;this.tp=0;this.de=de;const golpe=this.gente&&de===1&&i===2;this.du=golpe?.15:.13;this.troca=golpe?.42:this.gente&&de===0&&i===1?.35:0;
+    if(D.a!=null){this.a0=this.ang;let a=D.a+(i===1?-20:0);while(a-this.a0>180)a-=360;while(a-this.a0<-180)a+=360;if(golpe&&a>this.a0)a-=360;this.a1=a;if(golpe)this.arco={a0:this.a0,k:0,r:this.alc}}else if(golpe){const A=ARCO[this.id];if(A){this.arco={a0:A.a0,k:0,r:A.r};this.a1=A.a1}}
+    this.golpe=golpe;if(!this.gente){this.fio.v+=i===5?120:40;this.ac=1;return}if(i===1)this.arma.v+=70;else if(i===4)this.arma.v-=110;else if(!golpe)this.arma.v+=24;
+    if(golpe){this.asa.v-=260;this.fio.v-=190;this.saia.v+=120}else if(i===4){this.asa.v+=230;this.fio.v+=210;this.saia.v-=150;this.co.v+=60}else if(i===1){this.asa.v+=90;this.co.v+=26}else if(i===0)this.co.v+=30;
+    this.ac=1}
+  passo(dt,vx=0,parado=false){
+    if(parado)return;this.ta+=dt;this.tp+=dt;const alvo=[0,12,-9,5,-6,7][this.i]||0,v=clamp(vx,-14,14);
+    mola(this.asa,alvo-v*.9,120,12,dt);mola(this.fio,v*1.1+(this.i===1?3:0),70,8,dt);mola(this.saia,-v*.6,90,9,dt);mola(this.co,0,160,14,dt);mola(this.arma,0,130,13,dt);
+    if(this.tp<=this.du+dt&&this.du){const u=clamp(this.tp/this.du,0,1),e=u*u*(3-2*u);if(this.at&&this.D.q[0].a!=null)this.ang=lerp(this.a0,this.a1,e);this.e=e;if(this.arco)this.arco.k=e}else{this.arco=null;this.golpe=false}
+    this.ac+=dt;const rapido=this.tp<.5||Math.abs(this.asa.v)>30||this.tomba>0&&this.tomba<1;if(this.ac>=(rapido?1/24:1/12)){this.ac=0;this.monta()}}
+  // peca a peca, do fundo para a frente
+  monta(){
+    const W=this.W,H=this.H,tr=this.du&&this.tp<this.du*this.troca,q=this.D.q[tr?this.de:this.i],t=this.ta*this.ritmo+this.fase,s=Math.sin,fx=this.fx,fy=this.fy,at=this.at,mk=this.mk,gt=this.tomba||this.gira;let b=this.b,bm=this.bm;if(gt){if(!this.tmp){this.tmp=new Uint32Array(W*H);if(bm)this.tmpm=new Uint32Array(W*H)}b=this.tmp;bm=bm&&this.tmpm}b.fill(0);if(bm)bm.fill(0);
+    // a cabeca so desce em relacao ao tronco: subindo, abriria um vao no pescoco
+    const cy=Math.round(.75*s(t)+.2+clamp(this.co.x,-3,4)),hy=s(t-.7)>.7?1:0,A=this.ang-(this.tomba||0)*48,da=q.a!=null?((A-q.a+540)%360+360)%360-180:0;
+    // a arma no golpe: a vassoura passa por cima da cabeca, a lanca recua e dispara
+    let ga=this.arma.x,dxa=0;if(this.golpe){const e=this.e||0;if(this.id==='baleia')ga=tr?-190*e:190*(1-e);else if(this.id==='claudia')dxa=Math.round(tr?10*Math.min(1,e*3):10*(1-e)*(1-e))}
+    for(const[n,x0,y0,w,h,ax,ay,px0,py0]of q.p){
+      let g=0,x=x0+fx,dy=(PERNA.test(n)?0:cy)+fy;const px=px0+fx,y=y0,py=py0;if(CABECA.has(n))dy+=hy;
+      switch(n){
+        case'asa_e':g=this.asa.x+4*s(t-.4);break;case'asa_d':g=-this.asa.x-4*s(t-.4);break;
+        case'cabelo':g=this.fio.x+1.8*s(t-1.2);break;case'fita':g=this.fio.x*1.3+5*s(t-1.4);break;case'cauda':g=this.fio.x*.8+4*s(t-1.6);break;
+        case'saia':g=this.saia.x*.6+.8*s(t-1.4);break;case'saia_e':case'saia_d':case'saia_centro':g=this.saia.x+1.5*s(t-1.5);break;
+        case'pena':g=this.fio.x+4*s(t-1);break;case'garra_e':g=5*s(t-.3);break;case'garra_d':g=-5*s(t-.3);break;
+        case'touca':{const k=Math.min(1,this.tp/.3);dy-=Math.round(Math.sin(k*3.14)*7);g=-24*(1-k);break}
+        // arma e rigida: no repouso so sobe e desce em pixel inteiro, junto com a mao; giro pequeno quebraria a lamina em degraus
+        case'lanca':case'item':g=Math.abs(ga)>2.5?ga:0;x+=dxa;break;
+        case'espada':if(this.es&&(Math.abs(da)>3||this.qe<7)){const T=this.qe<7?ESPADAS[this.qe]:ESPADA,n=T.length,k=((Math.round(A*n/360)%n)+n)%n,E=T[k];this.cola(b,bm,this.qe<7?this.es2:this.es,null,E[0],E[1],E[2],E[3],Math.round(q.m[0])+fx+E[4],Math.round(q.m[1])+E[5]+dy,0);continue}g=0}
+      this.cola(b,bm,at,mk,ax,ay,w,h,x,y+dy,g,px+(x-x0-fx),py+dy)}
+    if(gt)this.vira(b,this.b,bm,this.bm);this.t.needsUpdate=true;if(this.tm)this.tm.needsUpdate=true}
+  // a textura sobe de baixo para cima; por isso a linha invertida no destino
+  cola(b,bm,A,M,ax,ay,w,h,x,y,g,px,py){
+    const W=this.W,H=this.H,p=A.p,aw=A.w,m=M&&M.p;
+    if(Math.abs(g)<.4||px==null){for(let j=0;j<h;j++){const Y=y+j;if(Y<0||Y>=H)continue;let s=(ay+j)*aw+ax,d=(H-1-Y)*W+x;for(let i=0;i<w;i++,s++,d++){const X=x+i;if(X<0||X>=W)continue;const c=p[s];if(c>>>24){b[d]=c;if(bm)bm[d]=m?m[s]:0}}}return}
+    const r=g*Math.PI/180,c=Math.cos(r),s=Math.sin(r),f=Math.ceil(Math.max(Math.hypot(x-px,y-py),Math.hypot(x+w-px,y-py),Math.hypot(x-px,y+h-py),Math.hypot(x+w-px,y+h-py)));let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[u,v]of[[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){const X=u-px,Y=v-py,a=c*X-s*Y+px,e=s*X+c*Y+py;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,e);y1=Math.max(y1,e)}
+    x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W-1,Math.ceil(x1));y1=Math.min(H-1,Math.ceil(y1));
+    for(let Y=y0;Y<=y1;Y++){const dy=Y+.5-py;let d=(H-1-Y)*W+x0;for(let X=x0;X<=x1;X++,d++){const dx=X+.5-px,u=Math.floor(c*dx+s*dy+px)-x,v=Math.floor(-s*dx+c*dy+py)-y;if(u<0||v<0||u>=w||v>=h)continue;const k=(ay+v)*aw+ax+u,q=p[k];if(q>>>24){b[d]=q;if(bm)bm[d]=m?m[k]:0}}}}
+  // queda e inclinacao do corpo inteiro, em volta dos pes, ainda no pixel da arte
+  vira(a,b,am,bm){const W=this.W,H=this.H,g=this.gira-this.tomba*1.35,c=Math.cos(g),s=Math.sin(g),px=W/2,p0=this.eixo||3,py=p0+this.tomba*9;b.fill(0);if(bm)bm.fill(0);for(let y=0,d=0;y<H;y++)for(let x=0;x<W;x++,d++){const X=x+.5-px,Y=y+.5-p0,u=Math.floor(c*X+s*Y+px),v=Math.floor(-s*X+c*Y+py);if(u<0||v<0||u>=W||v>=H)continue;const k=v*W+u;if(a[k]){b[d]=a[k];if(bm)bm[d]=am[k]}}}
+  // ponto da mao na pose atual, em pixels a partir do meio dos pes
+  mao(){const m=this.D.q[this.i].m,A=ARCO[this.id];return m?[m[0]+this.fx-this.W/2,this.D.h-m[1]]:A?A.mao:[0,this.D.h*.4]}
+  some(){this.t.dispose();if(this.tm)this.tm.dispose()}
+  // recorte animado sozinho: cavalo e caranguejo, na luta e no mapa
+  static bicho(id,h,o={}){
+    if(!Boneco.tem(id))return new Recorte('b_'+id,h,o);const bo=new Boneco(id),r=new Recorte('b_'+id,h,Object.assign({},o,{boneco:bo}));let x=null;
+    const f=dt=>{if(!dt)return;const v=x==null?0:(r.x-x)/dt;x=r.x;bo.passo(dt,(r.flip?-1:1)*v)};Gfx.anim.push(f);const s=r.some.bind(r);r.some=()=>{const i=Gfx.anim.indexOf(f);if(i>=0)Gfx.anim[i]=()=>{};s()};
+    r.gira=(g,eixo)=>{bo.eixo=eixo||3;bo.gira=g};return r}
+  // copia parada, para o rastro de quem passa
+  static foto(bo){const t=new THREE.DataTexture(new Uint8Array(bo.t.image.data),bo.W,bo.H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;return{W:bo.W,H:bo.H,D:bo.D,t,tm:null,pose(){},some(){t.dispose()}}}
+}
