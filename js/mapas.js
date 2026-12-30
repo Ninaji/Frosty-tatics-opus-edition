@@ -93,7 +93,7 @@ const MAPAS={
        'ooooo...ooooooo......oooooo.....f.....A..ooooo...A......A..oooo',
        'ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo'],
     e:{S:{t:'nada',dx:.8,dz:.5},1:{t:'gatilho',id:'nintro',h:9,f:()=>HN.entra()},2:{t:'luta',luta:'n1',id:'n1'},3:{t:'luta',luta:'n2',id:'n2'},4:{t:'luta',luta:'n3',id:'n3'},K:{t:'bau',id:'nb1',runa:'sede'},f:{t:'bau',id:'nb2',cha:1,estil:40},e:{t:'npc',q:0,eco:1,nome:'Eco de um velho',f:()=>HN.velho()},v:{t:'npc',q:1,eco:1,nome:'Eco',f:()=>HN.eco()},F:{t:'fogo',dz:1.3},X:{t:'gatilho',id:'nB_',h:7,f:()=>HN.nyx()}},
-    monta(m){for(const x of[28,38,50,57])Cena.arco(m,x,1.9,4);Cena.placa('c_assento',59.9,4.0,3.3,{fundo:.8});for(const x of[6,18,32,46,57])Cena.luzes.push({x,y:1.7,z:3.4,cor:x%4?0xffd890:0xc890ff,f:.85,r:8})}},
+    monta(m){for(const x of[28,38,50,57])Cena.arco(m,x,1.9,4);Cena.placa('c_assento',59.9,4.0,3.3,{fundo:.8});for(const x of[6,18,32,46,57])Cena.luzes.push({x,y:2.9,z:3,cor:x%4?0xffd890:0xc890ff,f:.42,r:10})}},
   instante:{nome:'O Instante',sub:'Um segundo, visto por dentro',musica:'instante',chao:{a:'t_branco',b:'t_rocha',cor:0x9a88c4},vazioFora:1,fora:'o',clima:'cinza',ini:'A',passo:'pedra',lim:[8,46,4,9],
     obj:()=>!F('z3')?'Suba até onde o tempo parou':'Termine o que começou',
     g:['oooooooooooooooooooooooooooooooooooooooooooooooooooooooo',
@@ -107,5 +107,5 @@ const MAPAS={
        'oooo......oooooo......ooooooooo..f....oooooooooooooooooo',
        'oooooooooooooooooooooooooooooooooooooooooooooooooooooooo'],
     e:{S:{t:'nada',dx:.6},1:{t:'gatilho',id:'zintro',h:9,f:()=>H5.entra()},2:{t:'luta',luta:'z1',id:'z1'},3:{t:'luta',luta:'z2',id:'z2'},K:{t:'bau',id:'zb1',runa:'teimosia'},e:{t:'npc',q:3,h:1.3,eco:1,nome:'Eco',f:()=>H5.eco()},f:{t:'bau',id:'zb2',brasa:1,pocao:1},F:{t:'fogo',dz:1.3,final:1},X:{t:'gatilho',id:'zB_',h:7,w:1.4,f:()=>H5.fim()}},
-    monta(m){for(let i=0;i<16;i++){const x=hash(i,1)*60-2,z=hash(i,2)<.5?-3-hash(i,3)*4:11+hash(i,3)*3,y=-2+hash(i,4)*3.5,e=.4+hash(i,5)*1.1,M=new THREE.Mesh(new THREE.DodecahedronGeometry(e,0),new THREE.MeshLambertMaterial({map:Gfx.tex('t_rocha'),color:0xb8a0e8,flatShading:true}));M.position.set(x,y,z);Gfx.scene.add(M);const f=hash(i,6)*6;Gfx.anim.push((dt,t)=>{M.position.y=y+Math.sin(t*.5+f)*.3;M.rotation.y+=dt*.1})}for(const x of[6,20,34,51])Cena.luzes.push({x,y:1.6,z:3.5,cor:x%4?0xffc890:0xb080ff,f:.8,r:8})}},
+    monta(m){for(let i=0;i<16;i++){const x=hash(i,1)*60-2,z=hash(i,2)<.5?-3-hash(i,3)*4:11+hash(i,3)*3,y=-2+hash(i,4)*3.5,e=.4+hash(i,5)*1.1,M=new THREE.Mesh(new THREE.DodecahedronGeometry(e,0),new THREE.MeshLambertMaterial({map:Gfx.tex('t_rocha'),color:0xb8a0e8,flatShading:true}));M.position.set(x,y,z);Gfx.scene.add(M);const f=hash(i,6)*6;Gfx.anim.push((dt,t)=>{M.position.y=y+Math.sin(t*.5+f)*.3;M.rotation.y+=dt*.1})}for(const x of[6,20,34,51])Cena.luzes.push({x,y:2.6,z:3.2,cor:x%4?0xffc890:0xb080ff,f:.5,r:9.5})}},
 };

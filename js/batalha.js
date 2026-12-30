@@ -13,7 +13,7 @@ class Vis{
   get px(){return this.x+this.ox}
   get larg(){return this.u.lado==='h'?this.alt*.8:this.s.w*(this.s.A.mag||1)}
   passo(dt){const u=this.u;this.f+=dt;if(this.um)this.s.luz(this.luzF==null?Jogo.brilho:this.luzF);if(this.reac>0&&(this.reac-=dt)<=0&&!this.morto)this.s.quadro(this.pose);if(this.siri)this.siriPasso(dt);const c=u.congelado;this.ox*=Math.exp(-9*dt);this.fl=Math.max(0,this.fl-dt*5);
-    const b=c||this.morto?0:Math.sin(this.f*2.4),y=this.y+(this.voa?this.voa+(c?0:Math.sin(this.f*1.7)*.12):0);this.s.sy=(1+b*.012)*(1-this.tomba*.35)*(1+this.vent*.08);this.s.sx=(1-b*.008)*(1-this.vent*.05);const bo=this.s.bo;if(bo){this.s.sx=this.s.sy=1;const vx=this.xa==null||!dt?0:(this.px-this.xa)/dt;this.xa=this.px;bo.tomba=this.tomba;bo.gira=this.ro;bo.passo(dt,vx,c);if(bo.arco&&!this.arco)this.arco=Gfx.arcoEspada(this,bo);else if(!bo.arco)this.arco=null}this.s.esc();this.s.pos(this.px,y,this.z);
+    const b=c||this.morto?0:Math.sin(this.f*2.4),y=this.y+(this.voa?this.voa+(c?0:Math.sin(this.f*1.7)*.12):0);this.s.sy=(1+b*.012)*(1-this.tomba*.35)*(1+this.vent*.08);this.s.sx=(1-b*.008)*(1-this.vent*.05);const bo=this.s.bo;if(bo){this.s.sx=this.s.sy=1;const vx=this.xa==null||!dt?0:(this.px-this.xa)/dt;this.xa=this.px;bo.tomba=this.tomba;bo.gira=this.ro;bo.passo(dt,vx,c);if(bo.golpe&&!this.arco){this.arco=1;Gfx.arma(this,bo,{g:this.fxg,n:this.fxn||0});this.fxn=(this.fxn||0)+1}else if(!bo.golpe)this.arco=null}this.s.esc();this.s.pos(this.px,y,this.z);
     this.s.mesh.rotation.z=bo?0:this.ro+this.tomba*(u.lado==='h'?-1.25:0);const al=u.gelo&&u.geloMax?u.gelo/u.geloMax*.42:0,g=c?1:al,U=this.s.U.uG;U.value+=(g-U.value)*Math.min(1,dt*10);if(this.fl>0)this.s.flash(this.fc[0],this.fc[1],this.fc[2],this.fl);else this.s.U.uF.value.w=0;
     const alvo=u.hp/u.hpMax;this.hp+=(alvo-this.hp)*Math.min(1,dt*12);if(this.hpL>this.hp)this.hpL=Math.max(this.hp,this.hpL-dt*.45);else this.hpL=this.hp;
     if(this.some_){this.s.U.uD.value+=dt*1.3;if(this.s.U.uD.value>1.1){this.s.g.visible=false;this.some_=false}}
@@ -107,10 +107,10 @@ const Bat={
     if(!e.congelado){this.camBase();this.palavra={t:'REVIDE!',k:.0,mal:1};Som.toca('carga',{vol:.5});this.v(e).q(1);yield* espera(this.robo?.1:.55)}
     return mais},
   *golpe(u,g,alvo){
-    const G=GOLPES[g],v=this.v(u),b=this.b,AL=b.alvos(u,g,alvo);this.banner={t:G.nome,c:HEROES[u.id].cor};this.total=0;this.bordao(u,g);
+    const G=GOLPES[g],v=this.v(u),b=this.b,AL=b.alvos(u,g,alvo);this.banner={t:G.nome,c:HEROES[u.id].cor};this.total=0;v.fxg=g;v.fxn=0;this.bordao(u,g);
     if(!G.mult){yield* this.apoio(u,g,alvo);this.banner=null;return}
     const a=this.v(AL[0]),todos=G.alvo==='todos',cx=todos?AL.reduce((s,e)=>s+this.v(e).px,0)/AL.length:0,pos=()=>todos?{x:cx,y:1.3,z:0}:{x:a.px,y:a.cy,z:a.z};
-    const acerta=(i,q,jeito)=>{const vivos=AL.filter(e=>e.vivo);if(q===2)Gfx.bate(.12);for(const e of vivos){const w=this.v(e);this.impacto(w,G,i,q,jeito);this.mostra(b.golpe(u,g,i,e,q,this.notaAt),{por:v})}};
+    const acerta=(i,q,jeito)=>{const vivos=AL.filter(e=>e.vivo);if(q===2)Gfx.bate(.12);for(const e of vivos){const w=this.v(e);w.fxg=g;this.impacto(w,G,i,q,jeito);this.mostra(b.golpe(u,g,i,e,q,this.notaAt),{por:v})}};
     const dx=a.s.w*.36+(u.id==='frosty'?1.75:u.id==='claudia'?1.25:.95);
     if(G.anim==='corte'||G.anim==='pesado'||G.anim==='rajada'||G.anim==='rabada'){
       const pes=G.anim==='pesado'||G.anim==='rabada',ox=v.x,oz=v.z,tx=a.x+dx,tz=a.z+.25;this.camEm(a,{d:pes?10.5:11.5,yaw:.12});v.q(1);Som.toca('passo');Gfx.poeira(v.x,v.z,5);
@@ -124,7 +124,7 @@ const Bat={
       yield* this.bate(P,(i,q)=>{v.q(2);Gfx.bate(.35);acerta(i,q)});yield* espera(.32);c.s.quadro(4);yield* espera(.12);Cor.roda((function*(){yield* c.vai(X,9.5,.5,1);c.some()})());v.q(0);yield* espera(.15);
     }else if(G.anim==='investida'){ // o Conselho em pessoa
       yield* this.chamaConselho(v);const Q=[],fim=Math.min(...AL.map(e=>this.v(e).px))-4.5,c=this.cavalo(9.5,.45,3.95),P=yield* this.traca(g,pos,v),T=P.T;this.camBase({x:.2,d:14.6,y:2.1});v.q(2);
-      Cor.roda((function*(){yield* espera(Math.max(0,T[0]-.4));Som.toca('galope');yield* c.vai(9.5,2.2,.4);yield* c.vai(2.2,.1,Math.max(.2,T[1]-T[0]));c.s.quadro(3);Som.toca('relincho');yield* anima(Math.max(.15,T[2]-T[1]-.16),k=>{c.pos(lerp(.1,.8,k),Math.sin(k*3.14)*.35)},x=>x);Som.toca('galope');yield* c.vai(.8,fim,.42);c.some()})());
+      Cor.roda((function*(){yield* espera(Math.max(0,T[0]-.4));Som.toca('galope');Gfx.proa(c,.62);yield* c.vai(9.5,2.2,.4);yield* c.vai(2.2,.1,Math.max(.2,T[1]-T[0]));c.s.quadro(3);Som.toca('relincho');yield* anima(Math.max(.15,T[2]-T[1]-.16),k=>{c.pos(lerp(.1,.8,k),Math.sin(k*3.14)*.35)},x=>x);Som.toca('galope');Gfx.proa(c,.6,2.1);yield* c.vai(.8,fim,.42);c.some()})());
       yield* this.bate(P,(i,q)=>{Q.push(q);Gfx.bate(i===2?.7:.3);Gfx.onda(cx,.1,.2,{chao:1,r:i===2?6:3.4,cor:0xffb060,dur:.5});for(let k=0;k<(i===2?26:10);k++)Gfx.p({x:cx+rnd(-2.6,3),y:rnd(.1,1.6),z:rnd(-1,1.4),vx:rnd(-9,-3),vy:rnd(.5,4),g:7,s:rnd(.1,.3),cor:k%2?0xffc070:0xeaf6ff,vida:rnd(.3,.7),tipo:k%3?'risco':'floco',est:.1});if(i===2)Som.toca('impacto');acerta(i,q)});
       yield* espera(.25);const p=b.parecer(Q);this.carimba(['ADIADO','COM RESSALVAS','APROVADO'][p],['#c8b8a0','#ffc080','#8fe8a4'][p]);if(p===2)this.aviso('Parecer favorável: +1 de fôlego.',COR.bem,1.3);yield* espera(.55);v.q(0);
     }else if(G.anim==='nota'){ // o caranguejo salta e gruda
@@ -136,12 +136,12 @@ const Bat={
       Cor.roda((function*(){yield* espera(Math.max(0,P.T[0]-.8));Som.toca('galope');yield* c.vai(9,X,.42);c.s.quadro(3);yield* anima(.26,k=>{c.pos(lerp(X,X-.35,k),k*.35)},easeOut);yield* anima(.1,k=>{c.pos(X-.35,.35*(1-k))},x=>x);c.s.quadro(4)})());
       yield* this.bate(P,(i,q)=>{Som.toca('carimbo');Gfx.bate(.4);this.carimba('VETADO','#ff8a7a',a);acerta(i,q)});yield* espera(.45);Cor.roda((function*(){yield* c.vai(X-.35,9.5,.5,1);c.some()})());v.q(0);yield* espera(.12);
     }else if(G.anim==='faxina'){
-      v.q(1);this.camBase({x:0,d:14});const P=yield* this.traca(g,pos,v),T=P.T,onda=k=>{Som.toca('onda');v.q(2);for(let i=0;i<64;i++)Gfx.p({x:v.px-.8+rnd(0,1.2),y:rnd(.05,1.5),z:rnd(-2.2,2.2),vx:rnd(-15,-9),vy:rnd(0,2.4),g:4,s:rnd(.16,.42),s1:.1,cor:[0x8fd8ff,0xffffff,0x4aa0f0][i%3],a:.85,vida:rnd(.4,.7),tipo:i%4?'ponto':'anel',est:.04});for(let i=0;i<5;i++)Gfx.onda(v.px-1.2-i*1.5,.07,.4-i%2,{chao:1,r:1.7,cor:0x70c8ff,dur:.5,atraso:i*.05})};
+      v.q(1);this.camBase({x:0,d:14});const P=yield* this.traca(g,pos,v),T=P.T,onda=k=>{Som.toca('onda');v.q(2);Gfx.mare(v.px-1.2,-9.5,1.5+k*.35);Gfx.bolhas(v.px-1.4,.7,v.z,10,1.3);for(let i=0;i<64;i++)Gfx.p({x:v.px-.8+rnd(0,1.2),y:rnd(.05,1.5),z:rnd(-2.2,2.2),vx:rnd(-15,-9),vy:rnd(0,2.4),g:4,s:rnd(.16,.42),s1:.1,cor:[0x8fd8ff,0xffffff,0x4aa0f0][i%3],a:.85,vida:rnd(.4,.7),tipo:i%4?'ponto':'anel',est:.04});for(let i=0;i<5;i++)Gfx.onda(v.px-1.2-i*1.5,.07,.4-i%2,{chao:1,r:1.7,cor:0x70c8ff,dur:.5,atraso:i*.05})};
       Cor.roda((function*(){yield* espera(T[0]-.12);onda(0);yield* espera(.3);v.q(1);yield* espera(Math.max(.05,T[1]-T[0]-.3));onda(1)})());
       yield* this.bate(P,(i,q)=>acerta(i,q));yield* espera(.32);v.q(0);
     }else{ // nevasca
-      v.q(3);this.camBase({x:-.6,d:13.6});Som.toca('nevasca');const P=yield* this.traca(g,pos,v);Cor.roda((function*(){for(let i=0;i<70;i++){const z=rnd(-2.5,2.5);Gfx.p({x:v.x+rnd(0,2),y:rnd(.2,3.4),z,vx:rnd(-13,-8),vy:rnd(-1,1),s:rnd(.12,.4),s1:.1,cor:0xdff6ff,a:.9,vida:rnd(.6,.95),tipo:Math.random()<.5?'floco':'risco',est:.05,vr:5});if(i%2)yield* espera(.018)}})());
-      yield* this.bate(P,(i,q)=>{Gfx.onda(cx,.1,0,{chao:1,r:5.5,cor:0x9fe4ff,dur:.5});acerta(i,q)});yield* espera(.35);v.q(0);
+      v.q(3);this.camBase({x:-.6,d:13.6});Som.toca('nevasca');Gfx.vento(v.px,v.z,'gelo');const P=yield* this.traca(g,pos,v);Cor.roda((function*(){for(let i=0;i<70;i++){const z=rnd(-2.5,2.5);Gfx.p({x:v.x+rnd(0,2),y:rnd(.2,3.4),z,vx:rnd(-13,-8),vy:rnd(-1,1),s:rnd(.12,.4),s1:.1,cor:0xdff6ff,a:.9,vida:rnd(.6,.95),tipo:Math.random()<.5?'floco':'risco',est:.05,vr:5});if(i%2)yield* espera(.018)}})());
+      yield* this.bate(P,(i,q)=>{Gfx.onda(cx,.1,0,{chao:1,r:5.5,cor:0x9fe4ff,dur:.5});Gfx.lua(cx+2.6,1.35,.5,1.9+i*.4,'gelo',{vx:-6,esp:.5,dur:.5,px:.014});Gfx.lua(cx+3.1,1.2,.45,1.4+i*.3,'umbra',{vx:-5,esp:.4,dur:.5,px:.014,atraso:.04,ordem:6});Gfx.brota(cx+2.6,0,16,-5.4,0xbfeaff,{s:.7+i*.15,larg:3.2,atraso:.22});acerta(i,q)});yield* espera(.35);v.q(0);
     }
     if(this.total>0&&G.mult.length*AL.length>1){this.somaT={v:this.total,k:0}}
     this.banner=null;yield* this.pausaReacao();
@@ -152,7 +152,7 @@ const Bat={
       const to=G.alvo==='aliados',P=to?{x:v.px-1.1,y:v.cy+.1,z:v.z+.3}:{x:w.px,y:w.cy,z:w.z+.3};this.camBase({x:3.1,d:11.6,yaw:.06});Som.toca('cha');Cor.roda((function*(){for(let i=0;i<34;i++){Gfx.p({x:v.px-.72,y:v.y+v.alt*.62,z:v.z+.3,vx:rnd(-.5,-.2),vy:-.4,g:6,s:.13,s1:.06,cor:i%3?0xc87830:0xffd890,vida:.45,tipo:'ponto'});if(i%3===0)Gfx.p({x:v.px-.8,y:v.y+v.alt*.6,z:v.z+.3,vy:rnd(.5,1),s:.2,s1:.5,cor:0xffffff,a:.4,vida:.9,ond:.4,tipo:'fumaca',normal:1});yield* espera(.026)}})());
       yield* this.bate(yield* this.traca(g,()=>P,v,{cor:'cha'}),(i,k)=>{q=k});Som.toca('xicara');
     }else{const cor={luz:0xfff0c0,cura:0xa8ffb0,vento:0xffc890}[G.tipo];this.camBase({x:3,d:12.5,yaw:.08});Som.toca(g==='palavra'?'assobio':G.tipo==='cura'?'cura':'luz');Gfx.onda(v.px,v.cy,v.z,{cor,r:1.8});for(let i=0;i<16;i++)Gfx.p({x:v.px+rnd(-.6,.6),y:.1,z:v.z+rnd(-.2,.4),vy:rnd(1,2.6),s:rnd(.1,.25),cor,vida:rnd(.5,.9),tipo:'brilho'});if(g==='branca'){this.runasNoAr(v);if(formaLuz())Gfx.penas(v.px,v.cy,v.z,14,true)}yield* espera(.38)}
-    this.mostra(this.b.apoio(u,g,alvo,q));yield* espera(.5);v.q(0)},
+    for(const e of this.b.alvos(u,g,alvo))if(e.vivo||G.revive){const w=this.v(e);Gfx.bencao(w.px,0,w.z,w.alt,{luz:'luz',cura:'cha',vento:'fogo'}[G.tipo]||'luz',{asa:G.tipo==='luz'})}this.mostra(this.b.apoio(u,g,alvo,q));yield* espera(.5);v.q(0)},
   runasNoAr(v){for(let i=0;i<18;i++){const a=i/18*6.28;Gfx.p({x:v.px+Math.cos(a)*1.1,y:v.cy+Math.sin(a)*1.1,z:v.z+.3,vx:-Math.sin(a)*1.6,vy:Math.cos(a)*1.6,s:.26,s1:.05,cor:0xffd070,vida:.8,tipo:i%3?'estrela':'anel'})}},
   // ---------- o cavalo ----------
   cavalo(x,z,h=2.358){const s=Boneco.bicho('cavalo',h,{mancha:1.1});s.pos(x,0,z);return{s,x,z,pos(x,y){this.x=x;s.pos(x,y,z)},some(){s.some()},
@@ -166,10 +166,8 @@ const Bat={
   rastro(v){const s=new Recorte(v.s.nome,v.s.hc,{boneco:v.s.bo?Boneco.foto(v.s.bo):null,mancha:0,sombra:false,tint:v.s.m.color.getHex()});s.quadro(v.pose);s.sx=v.s.sx;s.esc();s.pos(v.px,v.y,v.z-.02);s.flash(.45,.75,1,.75);s.m.opacity=.42;s.m.alphaTest=.1;let t=0;Gfx.fxs.push({M:s.g,t:0,d:.2,f:k=>{s.m.opacity=.42*(1-k)}});s.g.geometry=GEO_Q;s.g.material=s.m},
   flecha(v,a,d,cor,pes){const x0=v.px-.9,y0=v.y+1.15,z0=v.z,x1=a.px+.3,y1=a.cy;Som.toca('flecha');Cor.roda(anima(d,k=>{for(let i=0;i<3;i++)Gfx.p({x:lerp(x0,x1,k)+i*.18,y:lerp(y0,y1,k),z:lerp(z0,a.z,k),vx:-1,s:pes?.34:.22,s1:.02,cor,vida:.22,tipo:'brilho'});Gfx.p({x:lerp(x0,x1,k),y:lerp(y0,y1,k),z:lerp(z0,a.z,k),vx:-22,s:.42,s1:.3,cor:0xffffff,vida:.07,tipo:'risco',est:.05})},x=>x))},
   impacto(w,G,i,q,j){const x=w.px,y=w.cy,z=w.z+.3,T=G.tipo;w.cor(1,1,1,.75);w.ox=-(.18+q*.1);const f=q===2?1.35:1;
-    if(T==='gelo'){Gfx.corte(x,y,z,{r:1.55*f,rot:[-.7,.8,-2.2][i%3],cor:0x64c8ff,dur:.3,inv:i%2});Gfx.neveFina(x,y,z,12+q*8);Som.toca('gelo',{tom:1+i*.1})}
-    else if(T==='sombra'){Gfx.corte(x,y+.2,z,{r:2.3*f,rot:-1.2,cor:0x5a28c0,borda:0xe8c8ff,dur:.36,ach:1.1});Gfx.penas(x,y,z,8,false,1.3);Som.toca('sombra');Gfx.bate(.3)}
-    else if(T==='penumbra'){Gfx.corte(x,y,z,{r:2*f,rot:i===1?.8:-.8,cor:i%2?0x7a40e0:0x9fe0ff,borda:0xffffff,dur:.32,inv:i%2});if(i===2)Gfx.corte(x,y,z,{r:2.6,rot:2.3,cor:0xffe0a0,dur:.4});Gfx.penas(x,y,z,5,i%2===0);Som.toca(i===2?'sombra':'gelo')}
-    else{Gfx.corte(x,y,z,{r:1.4*f,rot:G.anim==='rabada'?-1.5:-.4,cor:T==='agua'?0x60b8ff:0xffc070,dur:.24});if(T==='agua'||G.anim==='rabada'){for(let k=0;k<16+q*6;k++){const a=Math.random()*6.3,s=rnd(1.5,5);Gfx.p({x,y,z,vx:Math.cos(a)*s,vy:Math.sin(a)*s+1,g:8,arr:1.5,s:rnd(.1,.26),cor:k%2?0x90d8ff:0xffffff,vida:rnd(.3,.7),tipo:'ponto',est:.06})}Som.toca('pano')}else Gfx.faisca(x,y,z,10+q*8);if(T!=='agua')Som.toca(G.anim==='corte'?'espeta':'batida');if(G.anim==='rabada')Gfx.bate(.34)}
+    Gfx.pancada(x,y,z,G,w.fxg||'',i,q);
+    if(T==='gelo')Som.toca('gelo',{tom:1+i*.1});else if(T==='sombra'){Som.toca('sombra');Gfx.bate(.3)}else if(T==='penumbra')Som.toca(i===2?'sombra':'gelo');else if(T==='agua')Som.toca('pano');else{if(G.anim==='rabada'){Som.toca('pano');Gfx.bate(.34)}Som.toca(G.anim==='corte'?'espeta':'batida')}
     Gfx.onda(x,y,z,{r:q===2?2.1:1.2,cor:q===2?0xffffff:0x90b8ff,dur:.3});this.trava=Math.max(this.trava||0,q===2?.085:.045)},
   // ---------- eventos do core ----------
   pend:0,
@@ -222,7 +220,7 @@ const Bat={
     const b=this.b,grande=e.d.chefe,ox=v.x,oz=v.z,ecoa=G[0].a.eco||e.d.eco,AT=v.s.A,meia=AT.alc?v.s.w*AT.alc+.2:v.s.w*(grande?.4:.44)+.55;
     const info=d=>{const a=d.a,AL=d.alvos,w=this.v(AL[0]),todos=a.alvo==='todos',vz=AL.reduce((s,h)=>s+this.v(h).z,0)/AL.length,feixe=/Raio|Olhar|Lascas|Lua|Estrela|aurora|Canto|crepúsculo|Eclipse|eclipse|Florada|Jardim|Asa d/.test(a.nome),vai=!feixe;return{a,AL,w,todos,feixe,vai,vx:AL.reduce((s,h)=>s+this.v(h).px,0)/AL.length,vz,perto:vai?Math.max(ox+.7,(todos?Math.min(...AL.map(h=>this.v(h).x)):w.x)-meia):ox+.5,pz:vai?(todos?vz:w.z)-.3:oz}};
     const I=G.map(info),largo=I.some(p=>p.todos),nome=p=>{this.banner={t:p.a.nome,c:COR.mal};if(n>1)this.acaoI={i:i0+I.indexOf(p),n}};
-    nome(I[0]);Gfx.vel=4;Gfx.foca({x:largo?.6:1.2,y:2,z:0,d:grande?14.2:12.8,yaw:-.08,pitch:.12});v.q(1);yield* espera(.22);
+    nome(I[0]);const alto=grande?Math.max(0,v.s.hc-3.6):0;Gfx.vel=4;Gfx.foca({x:(largo?.6:1.2)-alto*.62,y:2+alto*.3,z:0,d:(grande?14.6:12.8)+alto*2.1,yaw:-.08,pitch:.12});v.q(1);yield* espera(.22);
     let ultP=null,feitas=0,parou=false;for(let eco=0;eco<(ecoa?2:1);eco++){
       if(eco)yield* this.rewind(v,e);else if(ecoa)yield* this.estrelas(v,e);
       const pos=()=>{const p=I[0];return p.todos?{x:p.vx,y:1.25,z:p.vz}:{x:p.w.px-.35,y:p.w.cy,z:p.w.z}},kj=eco&&grande&&!this.robo?yield* this.traca('rewind',()=>({x:v.px,y:v.cy,z:v.z}),v,{inverso:1,cor:'volta'}):null,Pn=eco?Traco.volta(ultP):Traco.defesa(G.map(d=>d.a),pos),T=Pn.T,pt=i=>I[Pn.N[i].pt];v.q(2);

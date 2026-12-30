@@ -26,7 +26,7 @@ const Campo={
     this.constroi(M);const p=em||M.ini;let P=p;if(typeof p==='string'){const e=E.find(q=>q[3]===p);P=e?[e[1]+(e[0].dx||0),e[2]+(e[0].dz||1)]:[3,3]}
     this.her=[];Jogo.herois().forEach((m,i)=>{this.her.push(andante(m.id,P[0]-i*.01,P[1]-i*.02))});this.rastro=[];for(let i=0;i<60;i++)this.rastro.push([P[0],P[1]]);
     for(const[d,x,z,c]of E)this.poeEnt(d,x,z,c);this.limite=M.lim||[7.5,this.w-7.5,4.6,this.h-5];
-    this.camera(1);Cena.ligaLuzes();Cena.clima(M.clima,13);Gfx.u.foco.value=.5;Gfx.u.faixa.value=.2;Gfx.u.desf.value=.95;this.nomeT=M.semnome?9:0;Som.musica(M.musica);
+    this.empunha();this.camera(1);Cena.ligaLuzes();Cena.clima(M.clima,13);Gfx.u.foco.value=.5;Gfx.u.faixa.value=.2;Gfx.u.desf.value=.95;this.nomeT=M.semnome?9:0;Som.musica(M.musica);
   },
   get eu(){return this.her[0]},
   t(x,z){const i=Math.floor(x),j=Math.floor(z);return j<0||i<0||j>=this.h||i>=this.w?'#':this.L[j][i]},
@@ -86,7 +86,7 @@ const Campo={
     let l=Math.hypot(vx,vz);const v=l>1e-6||this.manda?4.4*cor:0;if(this.bt>0){this.bt-=dt;vx*=.2;vz*=.2;l=0}if(l>1e-6){if(l>1){vx/=l;vz/=l}const x0=u.x,z0=u.z;u.olha(vx,vz);if(!this.move(u,vx*v*dt,vz*v*dt,.26)&&this.dest)this.dest=null;this.dist=(this.dist||0)+Math.hypot(u.x-x0,u.z-z0);if(this.dist>.62){this.dist=0;const c=this.t(u.x,u.z);Som.toca('passo_'+(c==='g'?'gelo':this.M.passo||'neve'),{vol:.22,varia:.2});if(this.M.passo!=='pedra')Gfx.poeira(u.x,u.z,2,this.M.po||0xdfe9f5,.5)}}
     const r=this.rastro,q=r[0];if(Math.hypot(u.x-q[0],u.z-q[1])>.09){r.unshift([u.x,u.z]);r.length=60}
     u.passo(dt,v);for(let i=1;i<this.her.length;i++){const a=this.her[i];if(a.livre){a.passo(dt,a.v||0);continue}const p=r[i*9],dx=p[0]-a.x,dz=p[1]-a.z,d=Math.hypot(dx,dz),vv=d>.05?Math.min(7,d*7):0;if(d>.02){const k=Math.min(1,dt*7);a.x+=dx*k;a.z+=dz*k}if(vv>.4)a.olha(dx,dz);a.passo(dt,vv>.5?4.4:0)}
-    if(!this.camO||!this.camO.fixo)this.camera();
+    this.brandePasso(dt);if(!this.camO||!this.camO.fixo)this.camera();
     for(const e of[...this.ents]){if(e.a)e.a.passo(dt,e.vel||0);if(e.t==='luta')this.ronda(e,dt,livre);if(e.eco&&e.a){e.a.s.m.opacity=.45+.2*Math.sin(Gfx.t*2+e.x)}if((e.t==='gatilho'||e.t==='saida'||e.t==='brilho')&&livre&&!e.fora){const w=e.w||1,h=e.h||1;if(Math.abs(u.x-e.x)<w/2+.2&&Math.abs(u.z-e.z)<h/2+.2){if(e.t==='saida')Hist.vai(e.f||(function*(){yield* Hist.troca(e.para,e.em)}));else if(e.t==='brilho'){this.tira(e);if(e.id)Jogo.flags[e.id]=1;Hist.vai(function*(){yield* Hist.ganha(e)})}else{if(e.id)Jogo.flags[e.id]=1;this.tira(e);Hist.vai(e.f)}}}}
     for(const s of this.arv){let t=false;for(const a of this.her){const dz=s.z-a.z;if(dz>0&&dz<3.4&&Math.abs(s.x-a.x)<s.w*.5)t=true}const o=t?.3:1;s.m.opacity+=(o-s.m.opacity)*Math.min(1,dt*8);s.m.alphaTest=s.m.opacity<.95?.12:.4}
     this.nomeT+=dt;Jogo.tempoT+=dt;
@@ -96,11 +96,17 @@ const Campo={
     if(e.alerta>0)e.alerta-=dt;if(v){const o={x:e.x,z:e.z};this.move(o,vx*v*dt,vz*v*dt,.32,e);if(Math.abs(o.x-e.x)>.001){const f=o.x<e.x;if(e.s.flip!==f)e.s.flip=f}e.x=o.x;e.z=o.z}e.s.quadro(v?(Math.floor(e.k*(v>2?7:4))%2):0);e.s.sy=1+Math.sin(e.k*3)*.015;e.s.esc();e.s.pos(e.x,y,e.z);
     if(livre&&d<.85&&!e.fora&&!(e.esp>0))this.encontra(e,false)},
   encontra(e,emb){this.trava=1;Hist.vai(function*(){Campo.trava=0;const r=yield* Hist.luta(e.luta,{emboscada:emb,f:e.antes});if(r==='vitoria'){if(e.id)Jogo.flags[e.id]=1;const x=Campo.ents.find(q=>q.c===e.c);if(x)Campo.tira(x);if(e.depois)yield* e.depois()}})},
-  golpeia(){if(this.bt>0)return;const u=this.eu,D=[[0,1],[.7,.7],[1,0],[.7,-.7],[0,-1]][u.dir],dx=D[0]*(u.fl?-1:1),dz=D[1],x=u.x+dx*.8,z=u.z+dz*.8;this.bt=.26;Som.toca('corte',{vol:.7});Gfx.corte(x,.85,z+.3,{r:1.05,rot:-Math.atan2(dx,-dz)+(Math.random()<.5?0:Math.PI)+Math.PI*0,cor:0x70d0ff,dur:.22,inv:u.fl});Gfx.neveFina(x,.7,z,6);
+  golpeia(){if(this.bt>0)return;const u=this.eu,D=[[0,1],[.7,.7],[1,0],[.7,-.7],[0,-1]][u.dir],dx=D[0]*(u.fl?-1:1),dz=D[1],x=u.x+dx*.8,z=u.z+dz*.8;this.bt=.3;Som.toca('corte',{vol:.7});this.brande(dx,dz);
     for(const e of[...this.ents]){const d=Math.hypot(e.x-x,e.z-z);if(e.t==='luta'&&d<1.35){Gfx.bate(.2);this.encontra(e,true);return}if((e.t==='muro'||e.t==='sino')&&d<1.2){this.usa(e);return}}},
+  // no golpe do mapa entra por um instante a Frosty montada em pecas, com a greatsword; o arco sai da lamina e corre para onde ela olha
+  empunha(){this.bon=null;const u=this.eu;if(!u||u.id!=='frosty'||!Boneco.tem('frosty'))return;const l=formaLuz(),F=folhaLuta('frosty'),A=ATLAS[F],bo=new Boneco('frosty',{luz:l,glifo:!l}),s=new Recorte(F,1.74*A.ch/A.corpo,{boneco:bo,glifo:l?null:'g_bfrosty',mancha:.42});s.mesh.frustumCulled=false;s.pos(0,-60,0);this.bon={s,bo,k:9,q:0,v:{s,px:0,x:0,y:0,z:0}}},
+  brande(dx,dz){const B=this.bon,u=this.eu,g=-Math.atan2(dz,dx),px=.0125;if(B){const bo=B.bo;B.k=0;B.fl=!u.fl;B.s.flip=B.fl;B.v.px=B.v.x=u.x;B.v.z=u.z;bo.pose(0);bo.pose(1);bo.ang=bo.a1;bo.tp=9;bo.pose(2);bo.passo(.02);B.s.quadro(2);Gfx.arma(B.v,bo,{g:'geada',d:u.fl?-1:1,campo:1,semLua:1})}
+    const L=(r,cor,at,k,y)=>Gfx.lua(u.x+dx*.45,y,u.z+dz*.45,r,cor,{chao:1,giro:g,dir:1,vx:dx*k,vz:dz*k,px,esp:.5,dur:.42,atraso:at,ordem:8});L(1.42,'gelo',.07,2.8,.66);L(1.05,'umbra',.11,1.9,.62);
+    Gfx.brota(u.x+dx*.9,u.z+dz*.9,6,dx*1.7,0xbfeaff,{dz:dz*1.7,s:.34,larg:.5,atraso:.16});Gfx.neveFina(u.x+dx*1.1,.6,u.z+dz*1.1,9)},
+  brandePasso(dt){const B=this.bon,u=this.eu;if(!B)return;if(B.k>=.36){if(B.s.g.visible&&++B.q>3){B.s.g.visible=false;u.s.g.visible=!u.oculto}return}B.k+=dt;B.s.g.visible=true;u.s.g.visible=false;if(B.k>.27&&B.bo.i===2)B.s.quadro(0);B.bo.passo(dt,0);B.v.px=B.v.x=u.x;B.v.z=u.z;B.s.pos(u.x,0,u.z)},
   usa(e){const u=this.eu;if(e.x!=null)u.olha(e.x-u.x,e.z-u.z);
-    if(e.t==='agua'){this.bt=.5;Gfx.corte(e.x,.3,e.z+.2,{r:1.1,rot:1.5,cor:0x90e0ff});this.congela(e.ix,e.iz);Gfx.bate(.12);return}
-    if(e.t==='muro'){this.bt=.3;Gfx.corte(e.x,.8,e.z+.4,{r:1.3,rot:-.8});Gfx.caco(e.x,.8,e.z,34,.9);Gfx.neveFina(e.x,.8,e.z,20);Gfx.onda(e.x,.8,e.z+.3,{r:2,cor:0xc0f0ff});Gfx.bate(.4);Som.toca('quebra',{vol:.7});Jogo.conta('quebras');if(e.id)Jogo.flags[e.id]=1;this.tira(e);if(e.f)Hist.vai(e.f);return}
+    if(e.t==='agua'){this.bt=.5;{const l=Math.hypot(e.x-u.x,e.z-u.z)||1;this.brande((e.x-u.x)/l,(e.z-u.z)/l)}this.congela(e.ix,e.iz);Gfx.bate(.12);return}
+    if(e.t==='muro'){this.bt=.3;{const l=Math.hypot(e.x-u.x,e.z-u.z)||1;this.brande((e.x-u.x)/l,(e.z-u.z)/l)}Gfx.talho(e.x,.8,e.z+.4,1.3,38,'gelo');Gfx.caco(e.x,.8,e.z,34,.9);Gfx.neveFina(e.x,.8,e.z,20);Gfx.onda(e.x,.8,e.z+.3,{r:2,cor:0xc0f0ff});Gfx.bate(.4);Som.toca('quebra',{vol:.7});Jogo.conta('quebras');if(e.id)Jogo.flags[e.id]=1;this.tira(e);if(e.f)Hist.vai(e.f);return}
     if(e.t==='bau'){Hist.vai(function*(){Som.toca('bau');yield* anima(.35,k=>{e.m.rotation.z=Math.sin(k*9)*.06;e.m.scale.y=1+Math.sin(k*3.14)*.18});for(let i=0;i<20;i++)Gfx.p({x:e.x,y:.5,z:e.z+.2,vx:rnd(-1.4,1.4),vy:rnd(1.5,3.6),g:4,s:.16,cor:0xffdc80,vida:.9,tipo:'estrela'});Jogo.flags[e.id]=1;yield* Hist.ganha(e);Campo.tira(e)});return}
     if(e.t==='fogo'){Hist.vai(function*(){yield* Hist.fogueira(e)});return}
     if(e.f)Hist.vai(function*(){if(e.a&&e.solo==null&&!e.a.solo)e.a.olha(u.x-e.x,u.z-e.z);yield* e.f(e)})},
