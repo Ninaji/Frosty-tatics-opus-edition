@@ -31,7 +31,8 @@ Object.assign(MAPAS,{
    e:{A:{t:'saida',w:.9,h:2.4,dx:1.8,dz:.3,f:()=>H4n.volta()},1:{t:'gatilho',id:'c4in',w:1,h:12,f:()=>H4n.entra()},2:NB(0,{nome:'Sahra, guia nagã',f:()=>H4n.sahra()}),4:NB(1,{nome:'Boro, barqueiro',f:()=>H4n.boro()}),3:NA(3,{nome:'Mercador',f:()=>H4n.loja()}),
      5:{t:'luta',luta:'d1',id:'nd1'},6:{t:'luta',luta:'d3',id:'nd3'},7:{t:'luta',luta:'d2',id:'nd2'},F:{t:'fogo',dz:1.3},m:{t:'gatilho',id:'dleito',w:1,h:15,dz:7,f:()=>H4n.leito()},K:{t:'bau',id:'q1',runa:'sede'},N:{t:'bau',id:'q2',arma:'cap4'},
      c:{t:'foco',d:[1,0],g:'a'},d:{t:'espelho',q:1},i:{t:'idolo',g:'a'},G:{t:'grade',g:'a',v:1},S:{t:'saida',w:1,h:2.2,dz:.5,para:'santuario',em:'A'}},
-   monta(m,C){Cena.casa3d(m,7.1,7.75,5.6,'naga');Cena.casa3d(m,13.7,7.75,5.6,'naga',{flip:1,cor:0xffe4d0});lampada(7,9,{y:1.8});lampada(13.7,9,{y:1.8});const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};for(const[x,z,h]of[[3.3,10.4,3.6],[18.6,9.2,3.2],[3.5,20.6,3.7],[19.5,20.4,3.4],[46.4,6.2,3.3],[56.6,6.1,3.5],[22.8,9.4,3]]){Cena.planta(m,'y',x,0,z,{h});oc(x,z)}
+   monta(m,C){Cena.casa3d(m,7.1,7.75,5.6,'naga');Cena.casa3d(m,13.7,7.75,5.6,'naga',{flip:1,cor:0xffe4d0});lampada(7,9,{y:1.8});lampada(13.7,9,{y:1.8});const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};for(const[x,z,h]of[[3.3,10.4,3.6],[18.6,9.2,3.2],[3.5,20.6,3.7],[19.5,20.4,3.4],[46.4,6.2,3.3],[56.6,6.1,3.5],[22.8,9.4,3]]){Cena.planta(m,'y',x,0,z,{e:h/3.4});oc(x,z)}
+     for(const[x,z,p,k]of[[3.1,11.6,18,1],[4.3,20.9,16,1],[18.5,10.3,16,.9],[20.5,20.7,18,1],[47.5,6.6,18,.95],[45.4,6.5,16,.9],[55.5,6.4,16,1],[57.4,6.9,17,1],[23.6,9.6,16,.9],[2.6,17.6,17,1],[26.6,22.6,17,1],[33.4,22.7,16,1],[41.5,22.6,18,1],[27.4,9.2,17,.9],[37.6,8.7,16,1],[53.6,18.4,16,.9],[12.4,22.6,16,1],[49.6,21.6,17,.9]])if(C.t(x,z)==='.'){Cena.mato(m,x,z,p,k);if(p===17)oc(x,z)}
      // o leito: marcas de vento, dunas, ruina e o que sobrou do leviata
      for(let i=0;i<46;i++){const x=4+hash(i,3)*54,z=8.6+hash(i,9)*15;if(C.t(x,z)==='.'&&C.t(x-1.4,z)==='.'&&C.t(x+1.4,z)==='.')Cena.marcaVento(m,x,z,1.8+hash(i,5)*2.2)}
      for(const[x,z,l,h]of[[9,22.9,4,.6],[14.6,20.8,3,.42],[23.6,21.4,3.4,.55],[24.4,16.8,2.4,.36],[36.4,19.9,3.6,.5],[30.4,10.7,2.6,.4],[44.6,20.5,3,.5],[51.6,22.6,4,.6],[47.6,10.4,2.6,.4],[22.5,11.4,2.2,.34]]){Cena.duna3(m,x,z,l,h);for(let k=-l*.36;k<=l*.36;k+=.8)oc(x+k,z)}
@@ -103,6 +104,14 @@ Object.assign(MAPAS,{
    e:{A:{t:'saida',w:.9,h:2.4,dx:1.7,dz:.4,para:'ceu',em:[56.4,17.4]},1:{t:'gatilho',id:'p5in',w:1,h:12,f:()=>H5n.conves()},2:{t:'luta',luta:'e2',id:'p2'},3:{t:'luta',luta:'e4',id:'p3'},F:{t:'fogo',dz:1.2},K:{t:'bau',id:'u6',arma:'pei5'},X:{t:'gatilho',id:'eB_',w:1.4,h:12,f:()=>H5n.seraviel()}},
    monta(m,C){for(const[x,z]of[[14.5,7],[20.5,11],[26.5,6],[31.5,10]])Cena.mastro3(m,x,z,5.4);for(const[x,z]of[[8.5,4.5],[8.5,5.5],[8.5,11.5],[8.5,12.5],[36.5,4.5],[36.5,5.5],[36.5,11.5],[36.5,12.5]])hash(x,z)>.5?Cena.caixote(m,x,0,z):Cena.barril(m,x,z,1.15);
      Cena.nivel(1,k=>{for(const z of[4.6,12.4])Cena.poste(k,3.6,z);k.caixa('t_tabua',5.6,0,4.4,.3,.9,.3,{s:.8});});Cena.nivel(.9,k=>{for(const z of[5.2,11.8])Cena.lanternaP(k,39.6,z,1.7,{cor:0xd8a0ff});k.caixa('t_marmore',43.4,0,8.5,2.2,.16,2.6,{s:.6});k.caixa('t_conves',43.6,.16,8.5,1.4,.14,1.8,{s:.6})});for(const[x,z]of[[3.6,4.6],[3.6,12.4],[39.6,5.2],[39.6,11.8]])C.L[Math.floor(z)][Math.floor(x)]='H';
+     {const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};
+       for(const[x,z]of[[17.5,8.5],[29.5,7.5],[23.5,9.5]]){Cena.escotilha3(m,x,z)}for(const[x,z,r]of[[12.5,4.5,.34],[22.5,4.4,.38],[33.5,12.6,.34],[18.4,12.6,.3]]){Cena.corda3(m,x,z,r);oc(x,z)}
+       for(const[x,u]of[[16.5,1],[24.5,1],[30.5,1]]){Cena.canhao3(m,x,3.9,{cima:1});oc(x,3.5)}for(const x of[12.5,21.5,28.5]){Cena.canhao3(m,x,13);oc(x,13)}
+       for(const[x,z,s]of[[10.6,3.6,1.1],[11.4,3.5,1],[34.4,3.6,1.1],[24.6,13.4,1.05],[25.4,13.3,1]]){Cena.barril(m,x,z,s);oc(x,z)}for(const[x,y,z]of[[15.5,0,13.4],[14.5,0,13.4],[15,.92,13.4],[33.5,0,3.5],[27.5,0,3.5],[27.5,0,4.5]]){Cena.caixote(m,x,y,z);if(!y)oc(x,z)}
+       // cabos dos mastros ate a amurada, velas abertas atras do conves e bandeiras
+       for(const[x,z]of[[14.5,7],[20.5,11],[26.5,6],[31.5,10]])for(const s of[-1,1]){Cena.cabo3(m,[x,5,z],[x+s*2.2,.75,2.95],.25)}for(const x of[17.4,29])Cena.vela3(m,x,2.3,1.5,3.2,4.4);Cena.vela3(m,40.5,2.2,2.2,2.8,3.6);
+       // sombra do balao passando devagar
+       const sb=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0x180a28,transparent:true,opacity:.26,depthWrite:false}));sb.rotation.x=-Math.PI/2;sb.scale.set(9,3.4,1);sb.renderOrder=1;Gfx.scene.add(sb);Gfx.anim.push((dt,t)=>sb.position.set(22+Math.sin(t*.12)*3,.03,8.4+Math.sin(t*.19)*.7))}
      Cena.anel3(49,1.2,7.6,4.6,{w:.22,yaw:1.1});Cena.anel3(1.2,1,7.4,4,{w:.2,yaw:-1.1});Cena.nave3(m,6,-6,24,8);Cena.nave3(m,40,-4,-4,8,{flip:1});cidadeEmbaixo(-10,1.6)}},
 });
 // de cima da gondola, o mesmo botao parte
