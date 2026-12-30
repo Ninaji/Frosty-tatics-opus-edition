@@ -75,4 +75,4 @@ const H2n={
 let PRONTO=2;
 const VIAGEM={};
 let PROX=function*(n){if(n<=PRONTO&&VIAGEM[n]){yield* VIAGEM[n]();return}yield* Hist.fade(1,.6);yield* cartao('Continua','Montes Dorskal','O próximo capítulo está sendo escrito. Velaryn continua aberta.');yield* Hist.troca('velaryn',[24.5,10]);Jogo.grava()};
-Object.assign(TUT,{dragao(B,u){if(!B.dg){B.dg=1;B.guia={t:'Ele está voando: os golpes acertam menos. Quando vier um cuspe com moldura azul, corte a marca para REBATER e derrubar o dragão.'}}else B.guia=null}});
+Object.assign(TUT,{dragao(B,u){if(!B.dg){B.dg=1;B.guia={t:'Ele está voando: os golpes acertam menos. Quando ele cuspir, segure na marca e risque de volta, na direção dele. Dois cuspes REBATIDOS derrubam o dragão.'}}else B.guia=null}});

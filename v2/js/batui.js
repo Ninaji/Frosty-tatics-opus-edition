@@ -4,7 +4,7 @@ Object.assign(Bat,{
     if(!this.on||!this.b)return;const X=UI.x,W=UI.W,H=UI.H,R=UI.retrato,b=this.b;
     if(this.on==='final')return;
     if(this.letra>0){X.fillStyle='#000';const h=H*.1*this.letra;X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h)}
-    if(!this.cut&&!this.res&&!this.rebob&&!this.grito&&!(this.jogo&&this.jogo.ui)){for(const e of b.inimigos)if(e.vivo)this.placa(e);this.fila(R);b.herois.forEach((h,i)=>this.ficha(h,i,R));this.asas(R);this.filaUI(R)}
+    if(!this.cut&&!this.res&&!this.rebob&&!this.grito&&!(this.jogo&&this.jogo.ui)){for(const e of b.inimigos)if(e.vivo&&!this.treinoD)this.placa(e);if(!this.treinoD){this.fila(R);b.herois.forEach((h,i)=>this.ficha(h,i,R));this.asas(R);this.filaUI(R)}}
     for(const n of this.nums)this.numero(n);
     if(this.jogo&&this.jogo.ui)this.jogo.ui(R);this.tracoUI(UI.dt);this.riscosUI(UI.dt);this.selosUI(UI.dt);if(this.legenda)this.legendaUI(R);if(this.grito)this.gritoUI(R);
     if(this.palavra&&!this.res){const p=this.palavra,k=p.k,e=k<.12?easeBack(k/.12):1,s=(R?74:104)*e*(1+Math.max(0,k-.6)*.6);X.save();X.translate(W*(R?.5:.4),H*(R?.36:.33));X.rotate(-.06);UI.t(p.t,0,0,{s,f:'g',al:'center',c:p.mal?'#fff0ea':'#eafaff',b:s*.16,bc:p.mal?'#8a1230':'#0a3a80',a:k>.6?Math.max(0,(.9-k)/.3):1});X.restore()}
