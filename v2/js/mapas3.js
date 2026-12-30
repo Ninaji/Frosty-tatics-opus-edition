@@ -80,7 +80,7 @@ Object.assign(MAPAS,{
      Cena.nivel(-6.5,k=>{Cena.casa3d(k,5,27,6.6,'nexovar',{cor:0xd8c0d8});Cena.casa3d(k,15,29.4,6,'nexovar',{flip:1,cor:0xc8b8d8});Cena.casa3d(k,26.5,27.6,7,'nexovar',{cor:0xd8c0d0});Cena.casa3d(k,38.5,24.6,6.4,'nexovar',{flip:1,cor:0xc8b8d8});Cena.casa3d(k,53,27,6.6,'nexovar',{cor:0xd8c0d8})},{semLuz:1});
      Cena.nave3(m,53,.9,17.6,7.6);Cena.nave3(m,41,-1.4,18.8,5.4,{flip:1});Cena.nave3(m,30,3.4,-3.6,9,{flip:1});Cena.nave3(m,62,2.6,-4.6,8);Cena.anel3(39,1.4,8.6,2.2,{w:.16,yaw:1.25});
      for(const x of[37.05,40.95])for(const z of[12.04,14.96])m.caixa('t_latao',x,(x>39?1.4:0),z,.22,1.3,.22,{s:.8,costas:1})}},
-  ceu:{nome:'Docas do Céu',sub:'Nexovar, porto da Companhia',musica:'neve',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,52,5,28],g:GRADES.ceu,
+  ceu:{nome:'Docas do Céu',sub:'Nexovar, porto da Companhia',musica:'neve',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,54.5,5,28],g:GRADES.ceu,
    alto:[[1,14,13,21,0],[20,12,32,22,.9],[20,2,31,8,2.8],[32,16,38,18,.9,1.7,'x',1],[38,12,49,23,1.7],[49,14,52,18,1.7],[52,10,59,21,1.7],[24,26,32,32,-.6],[38,26,51,32,.5],[4,26,15,32,-1]],piso:{a:'t_latao',t:{';':'t_conves'},parede:'t_latao',base:'t_tijolo',bcor:0xb0a0c0,cor:0x98a4cc,s:.34,fundo:2.2,semG:(x,z)=>x>=49&&x<52||z>=16&&z<18&&(x>30&&x<39)},
    obj:()=>!Campo.aberto('a')?'Chame as gôndolas e puxe as duas alavancas do portão':!F('v5E')?'O portão abriu. Cuidado com o que faz barulho':'Embarque na Palma Aberta',
    abriu:{a:function*(){yield* D('claudia','Duas alavancas em pontas opostas. Quem projetou isso odeia joelhos.',{e:'severa'});yield* Q('Prrrf.')}},
@@ -97,7 +97,7 @@ Object.assign(MAPAS,{
      for(const[a,b,z,y]of[[2,12,14.12,0],[21,31,12.12,.9],[39,48,12.12,1.7],[53,58,10.12,1.7],[24.4,31.4,26.12,-.6]]){P3.tubo(m,'t_latao',[a,y+.34,z],[b,y+.34,z],.14,{N:8,rep:1,o:{cor:0xf0c8a0}});for(let x=a+.6;x<b;x+=1.8)P3.tubo(m,'t_latao',[x-.08,y+.34,z],[x+.08,y+.34,z],.2,{N:8})}
      // o que segura as plataformas: pilares de ferro, canos e engrenagens
      for(const[x,z,y]of[[3,20,0],[11,20,0],[22,21,.9],[30,21,.9],[40,22,1.7],[47,22,1.7],[54,20,1.7],[57,20,1.7],[26,31,-.6],[40,31,.5],[49,31,.5],[6,31,-1],[12,31,-1]]){P3.tubo(m,'t_latao',[x,y-9,z+.7],[x,y-1.4,z+.7],.34,{N:8,rep:1.4,o:{cor:0xc0a0a8}})}for(const[x,y,z,r,v]of[[7,-1.2,21.24,.8,.5],[26,-.4,22.3,.9,-.5],[44,.3,23.24,.9,.5],[55.5,.4,21.24,.8,-.6],[44.5,-.8,32.24,.9,.4]])Cena.engrenagem(x,y,z,r,{v});
-     Cena.nave3(m,14,-3.6,9,8);Cena.nave3(m,52,-3.4,29,7,{flip:1});Cena.nave3(m,40,2.4,4.4,10,{flip:1});cidadeEmbaixo(-11,.35)}},
+     pranchaPalma(m);Cena.nave3(m,14,-3.6,9,8);Cena.nave3(m,52,-3.4,29,7,{flip:1});Cena.nave3(m,40,2.4,4.4,10,{flip:1});cidadeEmbaixo(-11,.35)}},
   palma:{nome:'A Palma Aberta',sub:'O mosteiro que esqueceu de pousar',musica:'bosque',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:Object.assign({},NUVEM,{a:0x3c2c60,b:0xa85c80,c:0xffc8a8}),ini:'A',passo:'pedra',palco:'conves',lim:[9,42,6,12],g:GRADES.palma,
    alto:[[2,3,8,14,1],[8,6,10,11,1,0,'x'],[35,6,37,11,0,.9,'x'],[37,2,49,15,.9]],piso:{a:'t_conves',parede:'t_conves',base:'t_tabua',bcor:0xc09888,cor:0xe0c4b8,s:.36,fundo:3},
    obj:()=>F('eBf')?'':'Vento de frente: segure-se atrás dos mastros',vento:{dir:[-1,0],per:5.6,sopro:1.8,f:5.6,zona:[10,35,3,15],cor:0xf0dcff,tipo:'risco'},

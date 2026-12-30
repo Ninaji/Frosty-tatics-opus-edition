@@ -8,6 +8,7 @@ const Lingua={
 };
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
 const EN={
+"ataque":"attack","defesa":"defense","magia":"magic","quebra":"break","vida":"life","velocidade":"speed","vestida":"worn","Em dupla  (Q)":"Duo  (Q)",
 "Golpe de treino":"Training strike","QUASE":"ALMOST","seta ou WASD na direção da linha branca. Z ou Espaço só bloqueia.":"arrow or WASD in the direction of the white line. Z or Space only blocks.",
 "traço":"stroke","traços":"strokes","EM DUPLA!":"DUO!","Em dupla":"Duo","Golpe em dupla":"Duo strike","CAIU!":"DOWN!","RELIGOU":"REBOOTED","BUM!":"BOOM!","Rebatido":"Returned","PERFEITO":"PERFECT","Serviço de Quarto":"Room Service","Nível ":"Level ","O símbolo cortado devolve.":"The crossed-out symbol bounces back.",
 // ---- mapas2 ----
@@ -2505,7 +2506,7 @@ const EN_R=[[new RegExp('^(.+) ('+T_NOMES+')$'),m=>{const L=[m[2]];let n=m[1],q;
   [/^(\S+) \(([^)]+)\)(?: \+ (\S+) \(([^)]+)\))?$/,m=>m[1]+' ('+trad(m[2])+')'+(m[3]?' + '+m[3]+' ('+trad(m[4])+')':'')],
   [/^(.+) (\d+\/\d+|\+\d+)$/,m=>trad(m[1])+' '+m[2]],
   [/^([^.!?]+)…$/,m=>trad(m[1])+'…'],
-  [/^só para (.+)$/,m=>'only for '+trad(m[1])],[/^(Empunhar com|Vestir em|no lugar de) (.+)$/,m=>trad(m[1]+(m[1]==='no lugar de'?' ':'')).trim()+' '+trad(m[2])],[/^Prêmio: (.+)$/,m=>'Reward: '+trad(m[1])],[/^(.+) na bolsa$/,m=>trad(m[1])+' in the bag'],[/^(.+) ataca: acerte primeiro para emboscar$/,m=>trad(m[1])+' attacks: strike first to ambush'],[/^(.+) congelou: sem revide\.$/,m=>trad(m[1])+' froze: no counterattack.'],[/^(\d+) ecos vencidos$/,m=>m[1]+' echoes beaten'],
+  [/^com (Frosty|Claudia|Baleia)$/,m=>'on '+m[1]],[/^só para (.+)$/,m=>'only for '+trad(m[1])],[/^(Empunhar com|Vestir em|no lugar de) (.+)$/,m=>trad(m[1]+(m[1]==='no lugar de'?' ':'')).trim()+' '+trad(m[2])],[/^Prêmio: (.+)$/,m=>'Reward: '+trad(m[1])],[/^(.+) na bolsa$/,m=>trad(m[1])+' in the bag'],[/^(.+) ataca: acerte primeiro para emboscar$/,m=>trad(m[1])+' attacks: strike first to ambush'],[/^(.+) congelou: sem revide\.$/,m=>trad(m[1])+' froze: no counterattack.'],[/^(\d+) ecos vencidos$/,m=>m[1]+' echoes beaten'],
   [/^(\d+) de fôlego e a vez das duas$/,m=>m[1]+' breath and both turns'],[/^No teclado: (.+)$/,m=>'On a keyboard: '+trad(m[1])],
 ];
 // nomes que sao iguais nas duas linguas: romaji dos kanjis, runas nordicas, teclas
