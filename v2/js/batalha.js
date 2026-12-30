@@ -74,7 +74,8 @@ const Bat={
   camBase(o){Gfx.vel=3.2;const Z=this.sobra();if(Z>.05)o=Object.assign({},o||{},{d:((o&&o.d)||15.2)+(o&&o.d?2.2:0)+Z*2.3,y:2.35+Z*.42});const G=!(Z>.05)&&this.b&&this.b.inimigos.some(e=>e.vivo&&e.d.h*(e.esc||1)>4.5);if(G&&o&&o.d)o=Object.assign({},o,{d:o.d+2.2,y:2.1});const c=Object.assign({x:0,y:G?2.2:1.5,z:0,d:G?15.2:12.4,yaw:Math.sin(Gfx.t*.13)*.035,pitch:UI.retrato?.36:.24,fov:30,rolo:0},o||{});if(c.menu)this.camMenu(c);delete c.menu;Gfx.foca(c)},
   camEm(v,o={}){const h=v.u&&v.u.lado==='h';Gfx.vel=o.vel||6;Gfx.foca({x:v.px*(o.k||.55),y:h?(o.y||1.75)*.68:Math.max((o.y||1.75)*.88,v.alt*.42+v.voa*.8),z:v.z*.4,d:h?(o.d||11.5)*.9:(o.d||11.5)+Math.max(0,v.alt+v.voa*1.3-3.4)*1.7,yaw:o.yaw||0,pitch:o.pitch||(UI.retrato?.28:.17),rolo:o.rolo||0})},
   aviso(t,c,d=1.7){this.avisos.push({t,c:c||COR.txt,k:0,d})},
-  num(v,t,o={}){this.nums.push(Object.assign({x:v.px+rnd(-.2,.2),y:v.cy+v.alt*.25,z:v.z,t,k:0,vx:rnd(-.5,.5),d:o.d||.95},o))},
+  num(v,t,o={}){const n=Object.assign({x:v.px+rnd(-.2,.2),y:v.cy+v.alt*.25,z:v.z,t,k:0,vx:rnd(-.5,.5),d:o.d||.95,v},o);
+    if(!/^\+?\d+$/.test(t)){n.nome=1;if(o.y==null)n.y+=.62;for(let i=0;i<4;i++){const q=this.nums.find(m=>m.v===v&&m.nome&&m.k<.6&&Math.abs(m.y-n.y)<.4);if(!q)break;n.y=q.y+.42}}this.nums.push(n)},
   para(s){this.trava=Math.max(this.trava||0,s)},
   // no meio de uma serie de guarda a mao continua andando na linha, entao o tempo nao pode parar
   meio(){const r=this.riscos;return!!(r&&r.segue&&!r.fim)},
@@ -197,7 +198,7 @@ const Bat={
   um(e,o){const v=this.v(e.u);if(!v)return;const x=v.px,y=v.cy,z=v.z+.3;
     switch(e.t){
       case'dano':{this.total+=e.v;const h=e.u.lado==='h';if(e.rebate)this.num(v,'Rebatido',{s:26,c:'#bfeaff',y:v.y+v.alt*.9});if(e.bandeja){Som.toca('bandeja');this.num(v,'Devolvido na bandeja',{s:26,c:'#a8d8ff',y:v.y+v.alt*.9})}if(e.estilhaco){v.cor(.7,.95,1,1);v.ox=-.2;Gfx.neveFina(x,y,z,8);Som.toca('caco',{vol:.6})}if(h){v.cor(1,.35,.35,.9);v.ox=.22+(e.q?0:.15);v.reage(e.q===1?5:4);if(e.q===0&&e.u.hp<e.u.hpMax*.3)this.bordao(e.u,'fraca')}this.num(v,String(e.v),{s:e.quebra?64:e.q===2?44:h?38:34,c:e.quebra?'#d8f8ff':h?(e.q===1?'#ffd0a0':COR.mal):e.tipo==='gelo'?COR.gelo:e.q===2?'#fff0b8':'#fff',b:e.quebra?'#0c3a7a':null,quebra:e.quebra});break}
-      case'cura':this.num(v,'+'+e.v,{s:34,c:COR.bem});if(e.por&&e.por!==e.u)this.bordao(e.u,'curada',{p:.8});for(let i=0;i<10;i++)Gfx.p({x:x+rnd(-.5,.5),y:v.y+rnd(.1,1),z,vy:rnd(.8,1.8),s:.22,cor:0x9effb0,vida:.8,tipo:'brilho'});break;
+      case'cura':if(e.v>0)this.num(v,'+'+e.v,{s:34,c:COR.bem});if(e.por&&e.por!==e.u)this.bordao(e.u,'curada',{p:.8});for(let i=0;i<10;i++)Gfx.p({x:x+rnd(-.5,.5),y:v.y+rnd(.1,1),z,vy:rnd(.8,1.8),s:.22,cor:0x9effb0,vida:.8,tipo:'brilho'});break;
       case'gelo':v.cor(.6,.9,1,.6);v.pulsa=.4;break;
       case'congelou':v.congela();v.cor(.8,.97,1,1);Gfx.onda(x,y,z,{r:2.4,cor:0x9fe8ff,dur:.5});Gfx.neveFina(x,y,z,22,0xe8faff,1.3);Som.toca('congela');this.num(v,'CONGELADO',{s:34,c:'#c8f2ff',d:1.3,vx:0,y:v.y+v.alt*1.02});Gfx.bate(.14);this.trava=.09;break;
       case'quebra':{v.descongela();this.combo++;const n=Jogo.conta('quebras');Gfx.caco(x,y,z,44,1.15);Gfx.neveFina(x,y,z,40,0xffffff,1.9);Gfx.onda(x,y,z,{r:4.4,cor:0xc8f4ff,dur:.55});Gfx.onda(x,.08,v.z,{r:4,cor:0x7fd0ff,chao:1,dur:.6});Gfx.bate(.75);this.trava=.17;this.clarao(.75,.95,1,.75);Som.toca('quebra');this.palavra={t:this.combo>1?'QUEBRA ×'+this.combo:'QUEBRA!',k:0};Gfx.u.croma.value=.012;v.ox=-.5;if(e.por)this.bordao(e.por,'quebra',{p:.4});break}
@@ -297,7 +298,7 @@ const Bat={
     for(const v of this.vis.values())v.passo(this.rebob?0:dt);if(!this.rebob&&this.b&&this.b.fila)this.grava();
     this.combo=this.menu?0:this.combo;
     for(const n of this.nums)n.k+=dt;this.nums=this.nums.filter(n=>n.k<n.d);for(const a of this.avisos.slice(0,1))a.k+=dt;this.avisos=this.avisos.filter(a=>a.k<a.d);
-    if(this.palavra&&(this.palavra.k+=dt)>.9)this.palavra=null;if(this.somaT&&(this.somaT.k+=dt)>1.2)this.somaT=null;
+    if(this.palavra&&!this.grito&&(this.palavra.k+=dt)>.9)this.palavra=null;if(this.somaT&&(this.somaT.k+=dt)>1.2)this.somaT=null;
     this.falaT-=dt;if(!(this.desenho&&this.desenho.fase!=='some'))for(const b of this.balao)b.k+=dt;this.balao=this.balao.filter(b=>b.k<b.d);if(this.carimbo&&(this.carimbo.k+=dt)>1.15)this.carimbo=null;
     Gfx.u.croma.value*=Math.exp(-6*dt);
   },
