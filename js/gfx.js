@@ -63,7 +63,7 @@ void main(){vec2 u=v;
   anim:[],neb:null,nebV:new THREE.Vector2(18,42),
   projeta(x,y,z){const p=new V3(x,y,z).project(this.cam);return{x:(p.x*.5+.5)*UI.W,y:(.5-p.y*.5)*UI.H,z:p.z}},
   // ---- cena ----
-  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>this.larga(x))})}this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1],this.cacos);this.pLimpa();this.fxs=[];this.quente=0},
+  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>this.larga(x))})}this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1]);this.pLimpa();this.fxs=[];this.quente=0},
   // quando o ultimo material de um programa morre, a placa de video joga o programa fora e compila de novo na vez seguinte: era a engasgada.
   // por isso fica guardado um material de cada programa; o efeito de golpe e aquecido a cada cena, antes do primeiro quadro, porque depende das luzes
   progs:new Map(),fica:new Set(),larga(m){const P=this.r&&this.r.properties&&this.r.properties.get(m).programs;if(P&&P.forEach)P.forEach((p,k)=>{if(!this.progs.has(k)){this.progs.set(k,m);this.fica.add(m)}});if(!m.fixa&&!this.fica.has(m))m.dispose()},
@@ -88,25 +88,26 @@ class Recorte{
   constructor(nome,h,o={}){
     const bo=this.bo=o.boneco||null;this.hc=h;if(bo)h*=bo.H/bo.D.h;const A=bo?{cw:bo.W,ch:bo.H,cols:1,rows:1,pix:1}:ATLAS[nome];this.A=A;this.nome=nome;this.h=h;this.o=o;const t=this.t=bo?bo.t:Gfx.tex(nome).clone();const gl=!!o.glifo;const pix=A.pix||0;t.generateMipmaps=!pix;if(pix)t.minFilter=t.magFilter=THREE.LinearFilter;t.repeat.set(1/A.cols,1/A.rows);t.needsUpdate=true;
     const U=this.U={uF:{value:new THREE.Vector4(1,1,1,0)},uG:{value:0},uT:{value:0},uD:{value:0},uR:{value:Gfx.ruido},uL:{value:0},uM:{value:o.glifo?bo?bo.tm:Gfx.tex(o.glifo):null},uJ:{value:o.janela||0},uB:Gfx.aro,uQ:{value:new THREE.Vector4()},uS:{value:0},uP:{value:pix?new THREE.Vector3(A.cw*A.cols/pix,A.ch*A.rows/pix,pix):null}};if(pix&&o.glifo&&!bo){const g=U.uM.value;if(g.generateMipmaps){g.generateMipmaps=false;g.minFilter=g.magFilter=THREE.LinearFilter;g.needsUpdate=true}}
+    const os=this.os=!bo&&!o.duro&&Articula.tem(nome)?new Articula(this,nome):null;if(os){Object.assign(U,os.U);const f=this.osf=dt=>os.passo(dt);Gfx.anim.push(f)}
     const M=this.m=new THREE.MeshLambertMaterial({map:t,transparent:true,alphaTest:o.corte||.3,side:THREE.DoubleSide,color:o.tint||0xffffff,emissive:o.emis||0,fog:o.fog!==false});
-    M.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+(pix?PIXUV:'')+'uniform vec4 uF;uniform float uG,uT,uD,uJ;uniform sampler2D uR;'+(gl?'uniform float uL,uS;uniform sampler2D uM;':'')).replace('#include <map_fragment>',`${pix?'vec2 vPx=pux(vMapUv);diffuseColor*=texture2D(map,vPx);diffuseColor.rgb*=mix(.8,1.03,smoothstep(0.,.5,fract(vMapUv.y*uQ.z)));':'#include <map_fragment>'}
+    M.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+(pix?PIXUV:'')+(os?OSSO_GL:'')+'uniform vec4 uF;uniform float uG,uT,uD,uJ;uniform sampler2D uR;'+(gl?'uniform float uL,uS;uniform sampler2D uM;':'')).replace('#include <map_fragment>',`${pix?`vec2 vD=${os?'ossos(vMapUv)':'vMapUv'};vec2 vPx=pux(vD);diffuseColor*=texture2D(map,vPx);diffuseColor.rgb*=mix(.8,1.03,smoothstep(0.,.5,fract(vMapUv.y*uQ.z)));`:'#include <map_fragment>'}
  if(uD>0.){float n=texture2D(uR,vMapUv*vec2(3.,2.)).r;if(n<uD*1.05)discard;diffuseColor.rgb=mix(vec3(.75,.55,1.)*2.,diffuseColor.rgb,smoothstep(uD,uD+.12,n));}`).replace('#include <fog_fragment>',`if(uG>0.){float l=dot(gl_FragColor.rgb,vec3(.3,.6,.1));float n=texture2D(uR,vMapUv*vec2(4.,3.)).g;vec3 c=mix(vec3(.10,.30,.62),vec3(.82,.97,1.),clamp(l*1.25+n*.35-.05,0.,1.));gl_FragColor.rgb=mix(gl_FragColor.rgb,c,uG*step(n*.9,uG));}
- ${pix?'float ar=1.-texture2D(map,pux(vMapUv+uQ.xy)).a;gl_FragColor.rgb+=uB*ar*(1.-uG*.6);':''}
+ ${pix?'float ar=1.-texture2D(map,pux(vD+uQ.xy)).a;gl_FragColor.rgb+=uB*ar*(1.-uG*.6);':''}
  if(uJ>0.){vec3 q=texture2D(map,${pix?'pux(vMapUv)':'vMapUv'}).rgb;gl_FragColor.rgb=mix(gl_FragColor.rgb,q*1.12,uJ*max(smoothstep(.72,.92,q.r)*smoothstep(.2,.42,q.r-q.b),smoothstep(.86,.95,min(q.r,q.g))*step(q.b,q.r)));}
  gl_FragColor.rgb=mix(gl_FragColor.rgb,uF.rgb,uF.a);
  ${gl?'if(uL>0.){vec3 k=texture2D(uM,'+(pix?'vPx':'vMapUv')+').rgb;float on=smoothstep(k.g-.05,k.g+.05,uL*1.12-.02);float p=.82+.18*sin(uS*2.2-k.g*7.);gl_FragColor.rgb+=(vec3(1.,.78,.32)*k.r*1.15+vec3(.55,.32,.08)*k.b*.8)*on*p*(1.-uG*.7);}':''}
-#include <fog_fragment>`)};if(pix)M.extensions={derivatives:true};M.customProgramCacheKey=()=>(gl?'recorteL':'recorte')+(pix?'P':'');
+#include <fog_fragment>`)};if(pix)M.extensions={derivatives:true};M.customProgramCacheKey=()=>(gl?'recorteL':'recorte')+(pix?'P':'')+(os?'O':'');
     this.mesh=new THREE.Mesh(GEO_Q,M);this.mesh.castShadow=o.sombra!==false;this.g=new THREE.Group();this.g.add(this.mesh);this.w=h*A.cw/A.ch;this.flip=!!o.flip;this.sx=1;this.sy=1;this.q=0;this.quadro(0);
     if(o.mancha!==0){const r=o.mancha||this.w*(A.mag||1)*.3,b=this.b=new THREE.Mesh(Gfx.geoMancha,Gfx.matMancha);b.scale.set(r,r*.55,1);b.rotation.x=-Math.PI/2;b.position.y=.015;b.renderOrder=-1;this.g.add(b)}
     Gfx.scene.add(this.g);this.esc();
   }
-  quadro(i){this.q=i;const A=this.A,px=A.pix||0;if(px){const s=Gfx.aroX*(this.flip?-1:1);this.U.uQ.value.set(1.6*s*px/(A.cw*A.cols),1.6*px/(A.ch*A.rows),A.rows,0)}if(this.bo){const t=this.t;t.repeat.x=this.flip?-1:1;t.offset.x=this.flip?1:0;this.bo.pose(i);return}const c=i%A.cols,r=Math.floor(i/A.cols),t=this.t;if(this.flip){t.repeat.x=-1/A.cols;t.offset.x=(c+1)/A.cols}else{t.repeat.x=1/A.cols;t.offset.x=c/A.cols}t.offset.y=1-(r+1)/A.rows}
+  quadro(i){this.q=i;if(this.os)this.os.pose(i);const A=this.A,px=A.pix||0;if(px){const s=Gfx.aroX*(this.flip?-1:1);this.U.uQ.value.set(1.6*s*px/(A.cw*A.cols),1.6*px/(A.ch*A.rows),A.rows,0)}if(this.bo){const t=this.t;t.repeat.x=this.flip?-1:1;t.offset.x=this.flip?1:0;this.bo.pose(i);return}const c=i%A.cols,r=Math.floor(i/A.cols),t=this.t;if(this.flip){t.repeat.x=-1/A.cols;t.offset.x=(c+1)/A.cols}else{t.repeat.x=1/A.cols;t.offset.x=c/A.cols}t.offset.y=1-(r+1)/A.rows}
   esc(){this.mesh.scale.set(this.w*this.sx,this.h*this.sy*ESTICA,1)}
   pos(x,y,z){this.g.position.set(x,0,z);this.mesh.position.y=y;return this}
   get x(){return this.g.position.x}get z(){return this.g.position.z}get y(){return this.mesh.position.y}
   luz(v){this.U.uL.value=v;this.U.uS.value=Gfx.t%62.8}
   flash(r,g,b,a){this.U.uF.value.set(r,g,b,a)}
-  some(){Gfx.scene.remove(this.g);this.m.dispose();if(this.bo)this.bo.some();else this.t.dispose()}
+  some(){if(this.osf){const i=Gfx.anim.indexOf(this.osf);if(i>=0)Gfx.anim[i]=()=>{}}Gfx.scene.remove(this.g);this.m.dispose();if(this.bo)this.bo.some();else this.t.dispose()}
 }
 // ---- particulas em um so lote ----
 const PMAX=1100,PF={ponto:0,brilho:1,floco:2,caco:3,fumaca:4,anel:5,folha:6,pena:7,estrela:8,risco:9};
@@ -142,24 +143,26 @@ Object.assign(Gfx,{
         const u0=p.f/10+.002,u1=(p.f+1)/10-.002,h=n*8;T[h]=u0;T[h+1]=0;T[h+2]=u1;T[h+3]=0;T[h+4]=u1;T[h+5]=1;T[h+6]=u0;T[h+7]=1;for(let j=0;j<4;j++){const z=n*16+j*4;C[z]=p.c[0];C[z+1]=p.c[1];C[z+2]=p.c[2];C[z+3]=al}n++}
       L.length=w;g.setDrawRange(0,n*6);for(const a of['position','uv','color'])g.attributes[a].needsUpdate=true}
   },
-  // ---- cacos de gelo 3D, cortes, ondas ----
+  // ---- cortes, ondas ----
   fxs:[],
   fxInit(){
-    const g=new THREE.OctahedronGeometry(1,0);g.scale(.5,1,.32);g.fixa=true;const m=new THREE.MeshLambertMaterial({color:0xbfeaff,emissive:0x3f8fd0,transparent:true,opacity:.92,flatShading:true});m.fixa=true;const C=this.cacos=new THREE.InstancedMesh(g,m,160);C.frustumCulled=false;C.count=0;this.cs=[];this.geoCristal=g;
-    // corte: faixa em arco
+    const g=this.geoCristal=new THREE.OctahedronGeometry(1,0);g.scale(.5,1,.32);g.fixa=true; // cristais do cenario
+        // corte: faixa em arco
     const n=36,pos=[],uv=[],ix=[];for(let i=0;i<=n;i++){const a=-1.25+2.5*i/n;for(const r of[.45,1]){pos.push(Math.sin(a)*r,Math.cos(a)*r,0);uv.push(i/n,r>.5?1:0)}}for(let i=0;i<n;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}
     const q=this.geoCorte=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));q.setIndex(ix);q.fixa=true;
   },
-  caco(x,y,z,n,f=1,cor){for(let i=0;i<n;i++){if(this.cs.length>=160)this.cs.shift();const a=Math.random()*6.3,v=rnd(1.5,6)*f;this.cs.push({x:x+rnd(-.4,.4),y:y+rnd(-.6,.7),z:z+rnd(-.2,.3),vx:Math.cos(a)*v,vy:rnd(1.5,7)*f,vz:Math.sin(a)*v*.6+1,s:rnd(.07,.26),rx:rnd(0,6),ry:rnd(0,6),wx:rnd(-9,9),wy:rnd(-9,9),t:0,v:rnd(.9,1.7)})}if(cor)this.cacos.material.color.set(cor);else this.cacos.material.color.set(0xbfeaff)},
+  // cacos de gelo, desenhados de frente: voam, giram na tela e quicam
+  caco(x,y,z,n,f=1,cor=0xbfeaff){for(let i=0;i<n;i++){const a=Math.random()*6.3;this.p({x:x+rnd(-.4,.4),y:y+rnd(-.6,.7),z:z+.2,vx:Math.cos(a)*rnd(1.5,6)*f,vy:rnd(1.5,7)*f,g:17,solo:1,s:rnd(.16,.56),s1:.08,cor:i%3?i%3>1?0x7fc8f4:cor:0xf4fdff,a:.95,vida:rnd(.8,1.5),tipo:'caco',vr:rnd(-9,9),normal:1})}},
   corte(x,y,z,o={}){ // o: r, rot, cor, dur, inv, borda
     const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,blending:o.escuro?THREE.NormalBlending:THREE.AdditiveBlending,uniforms:{p:{value:0},c:{value:new THREE.Color(o.cor||0x9fe0ff)},c2:{value:new THREE.Color(o.borda||0xffffff)},n:{value:this.ruido},i:{value:o.inv?1:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:'varying vec2 v;uniform float p,i;uniform vec3 c,c2;uniform sampler2D n;void main(){float x=mix(v.x,1.-v.x,i);float h=p*1.7;float a=smoothstep(h,h-.04,x)*smoothstep(h-.75,h-.05,x);float k=texture2D(n,vec2(x*1.2-p*.6,v.y*.9)).g;a*=smoothstep(0.,.55,v.y)*(.35+k)*smoothstep(1.,.93,v.y);a*=smoothstep(1.,.7,p);float e=smoothstep(.72,.95,v.y)*smoothstep(h-.35,h,x);gl_FragColor=vec4(mix(c,c2,clamp(e+k*.3,0.,1.)),clamp(a*1.7,0.,1.));}'});
     const M=new THREE.Mesh(this.geoCorte,m);M.position.set(x,y,z);const r=o.r||1.6;M.scale.set(r*(o.ach||1),r,1);M.renderOrder=8;M.userData.rot=o.rot||0;this.scene.add(M);this.fxs.push({M,t:0,d:o.dur||.32,f:(u)=>{m.uniforms.p.value=u;M.quaternion.copy(this.cam.quaternion);M.rotateZ(M.userData.rot);M.scale.set(r*(o.ach||1)*(1+u*.18),r*(1+u*.18),1)}});
   },
-  onda(x,y,z,o={}){ // anel que abre; o.chao deita
-    const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:!!o.chao,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{p:{value:0},c:{value:new THREE.Color(o.cor||0xbfeaff)},n:{value:this.ruido}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  onda(x,y,z,o={}){ // anel que abre, de frente; o.chao vira a risca rente ao chao
+    if(o.chao){this.risca(x,(o.r||2)*.8,o.cor||'gelo',{y:y+.1,z:z+.2,dur:o.dur||.45,atraso:o.atraso||0});return}
+    const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{p:{value:0},c:{value:new THREE.Color(o.cor||0xbfeaff)},n:{value:this.ruido}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:'varying vec2 v;uniform float p;uniform vec3 c;uniform sampler2D n;void main(){float r=length(v),a=atan(v.y,v.x);float k=texture2D(n,vec2(a*.6,r*.4-p)).g;float w=.05+.2*(1.-p);float b=smoothstep(w,0.,abs(r-p*.92))*(.5+k*.9)+smoothstep(p*.9,0.,r)*.12*(1.-p);gl_FragColor=vec4(c,b*(1.-p)*(1.-p)*1.6);}'});
-    const M=new THREE.Mesh(this.geoMancha,m);M.position.set(x,y,z);const r=o.r||2;M.scale.set(r,r,1);if(o.chao)M.rotation.x=-Math.PI/2;M.renderOrder=7;this.scene.add(M);this.fxs.push({M,t:-(o.atraso||0),d:o.dur||.45,f:u=>{m.uniforms.p.value=1-Math.pow(1-u,2.4);if(!o.chao)M.quaternion.copy(this.cam.quaternion)}});M.visible=!o.atraso;
+    const M=new THREE.Mesh(this.geoMancha,m);M.position.set(x,y,z);const r=o.r||2;M.scale.set(r,r,1);M.renderOrder=7;this.scene.add(M);this.fxs.push({M,t:-(o.atraso||0),d:o.dur||.45,f:u=>{m.uniforms.p.value=1-Math.pow(1-u,2.4);M.quaternion.copy(this.cam.quaternion)}});M.visible=!o.atraso;
   },
   feixe(a,b,o={}){ // raio de luz entre dois pontos
     const L=a.distanceTo(b),m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{p:{value:0},t:{value:0},c:{value:new THREE.Color(o.cor||0xc080ff)},n:{value:this.ruido}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -168,7 +171,6 @@ Object.assign(Gfx,{
   },
   fxPasso(dt){
     for(let i=this.fxs.length-1;i>=0;i--){const f=this.fxs[i];f.t+=dt;if(f.t<0)continue;f.M.visible=true;if(f.t>=f.d){this.scene.remove(f.M);if(!f.M.geometry.fixa)f.M.geometry.dispose();this.larga(f.M.material);this.fxs.splice(i,1)}else f.f(f.t/f.d)}
-    const C=this.cacos,D=this._d||(this._d=new THREE.Object3D());let n=0;for(let i=this.cs.length-1;i>=0;i--){const c=this.cs[i];c.t+=dt;if(c.t>c.v){this.cs.splice(i,1);continue}if(c.fixo){if(c.t<0)continue;const k=easeBack(clamp(c.t/.13,0,1))*clamp((c.v-c.t)/.16,0,1);D.position.set(c.x,c.s*.62*k,c.z);D.rotation.set(0,c.ry,c.rz);D.scale.set(c.s*.6,c.s*k+.001,c.s*.6);D.updateMatrix();C.setMatrixAt(n++,D.matrix);continue}c.vy-=17*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;if(c.y<.08){c.y=.08;c.vy*=-.42;c.vx*=.65;c.vz*=.65;c.wx*=.6;c.wy*=.6}c.rx+=c.wx*dt;c.ry+=c.wy*dt;D.position.set(c.x,c.y,c.z);D.rotation.set(c.rx,c.ry,0);const s=c.s*Math.min(1,(c.v-c.t)*3);D.scale.set(s,s,s);D.updateMatrix();C.setMatrixAt(n++,D.matrix)}C.count=n;C.instanceMatrix.needsUpdate=true;
   },
   // ---- receitas de efeito ----
   neveFina(x,y,z,n,cor=0xcfeeff,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=rnd(.6,3.4)*f;this.p({x,y,z,vx:Math.cos(a)*v,vy:Math.sin(a)*v+.6,vz:rnd(-.6,1.2),g:1.6,arr:2.4,s:rnd(.12,.34),s1:.02,cor,vida:rnd(.5,1.1),tipo:Math.random()<.6?'floco':'brilho',vr:rnd(-4,4)})}},

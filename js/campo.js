@@ -100,9 +100,9 @@ const Campo={
     for(const e of[...this.ents]){const d=Math.hypot(e.x-x,e.z-z);if(e.t==='luta'&&d<1.35){Gfx.bate(.2);this.encontra(e,true);return}if((e.t==='muro'||e.t==='sino')&&d<1.2){this.usa(e);return}}},
   // no golpe do mapa entra por um instante a Frosty montada em pecas, com a greatsword; o arco sai da lamina e corre para onde ela olha
   empunha(){this.bon=null;const u=this.eu;if(!u||u.id!=='frosty'||!Boneco.tem('frosty'))return;const l=formaLuz(),F=folhaLuta('frosty'),A=ATLAS[F],bo=new Boneco('frosty',{luz:l,glifo:!l}),s=new Recorte(F,1.74*A.ch/A.corpo,{boneco:bo,glifo:l?null:'g_bfrosty',mancha:.42});s.mesh.frustumCulled=false;s.pos(0,-60,0);this.bon={s,bo,k:9,q:0,v:{s,px:0,x:0,y:0,z:0}}},
-  brande(dx,dz){const B=this.bon,u=this.eu,g=-Math.atan2(dz,dx),px=.0125;if(B){const bo=B.bo;B.k=0;B.fl=!u.fl;B.s.flip=B.fl;B.v.px=B.v.x=u.x;B.v.z=u.z;bo.pose(0);bo.pose(1);bo.ang=bo.a1;bo.tp=9;bo.pose(2);bo.passo(.02);B.s.quadro(2);Gfx.arma(B.v,bo,{g:'geada',d:u.fl?-1:1,campo:1,semLua:1})}
-    const L=(r,cor,at,k,y)=>Gfx.lua(u.x+dx*.45,y,u.z+dz*.45,r,cor,{chao:1,giro:g,dir:1,vx:dx*k,vz:dz*k,px,esp:.5,dur:.42,atraso:at,ordem:8});L(1.42,'gelo',.07,2.8,.66);L(1.05,'umbra',.11,1.9,.62);
-    Gfx.brota(u.x+dx*.9,u.z+dz*.9,6,dx*1.7,0xbfeaff,{dz:dz*1.7,s:.34,larg:.5,atraso:.16});Gfx.neveFina(u.x+dx*1.1,.6,u.z+dz*1.1,9)},
+  brande(dx,dz){const B=this.bon,u=this.eu,g=-Math.atan2(dz,dx)*180/Math.PI,px=.0125;if(B){const bo=B.bo;B.k=0;B.fl=!u.fl;B.s.flip=B.fl;B.v.px=B.v.x=u.x;B.v.z=u.z;bo.pose(0);bo.pose(1);bo.ang=bo.a1;bo.tp=9;bo.pose(2);bo.passo(.02);B.s.quadro(2);Gfx.arma(B.v,bo,{g:'geada',d:u.fl?-1:1,campo:1,semLua:1})}
+    const L=(r,cor,at,k,y)=>Gfx.lua(u.x+dx*.45,y-dz*.4,u.z+.12,r,cor,{giro:g,dir:1,vx:dx*k,vy:-dz*k*.9,px,esp:.5,dur:.42,atraso:at,ordem:8});L(1.42,'gelo',.07,2.4,.95);L(1.05,'umbra',.11,1.6,.95);
+    if(Math.abs(dx)>.5)Gfx.brota(u.x+dx*.8,u.z,6,Math.sign(dx)*1.6,'gelo',{s:.34});Gfx.neveFina(u.x+dx*1.1,.9-dz*.9,u.z+.15,9)},
   brandePasso(dt){const B=this.bon,u=this.eu;if(!B)return;if(B.k>=.36){if(B.s.g.visible&&++B.q>3){B.s.g.visible=false;u.s.g.visible=!u.oculto}return}B.k+=dt;B.s.g.visible=true;u.s.g.visible=false;if(B.k>.27&&B.bo.i===2)B.s.quadro(0);B.bo.passo(dt,0);B.v.px=B.v.x=u.x;B.v.z=u.z;B.s.pos(u.x,0,u.z)},
   usa(e){const u=this.eu;if(e.x!=null)u.olha(e.x-u.x,e.z-u.z);
     if(e.t==='agua'){this.bt=.5;{const l=Math.hypot(e.x-u.x,e.z-u.z)||1;this.brande((e.x-u.x)/l,(e.z-u.z)/l)}this.congela(e.ix,e.iz);Gfx.bate(.12);return}

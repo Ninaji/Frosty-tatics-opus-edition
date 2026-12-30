@@ -12,12 +12,12 @@ class Vis{
   get cy(){return this.y+this.voa+this.alt*.48}
   get px(){return this.x+this.ox}
   get larg(){return this.u.lado==='h'?this.alt*.8:this.s.w*(this.s.A.mag||1)}
-  passo(dt){const u=this.u;this.f+=dt;if(this.um)this.s.luz(this.luzF==null?Jogo.brilho:this.luzF);if(this.reac>0&&(this.reac-=dt)<=0&&!this.morto)this.s.quadro(this.pose);if(this.siri)this.siriPasso(dt);const c=u.congelado;this.ox*=Math.exp(-9*dt);this.fl=Math.max(0,this.fl-dt*5);
-    const b=c||this.morto?0:Math.sin(this.f*2.4),y=this.y+(this.voa?this.voa+(c?0:Math.sin(this.f*1.7)*.12):0);this.s.sy=(1+b*.012)*(1-this.tomba*.35)*(1+this.vent*.08);this.s.sx=(1-b*.008)*(1-this.vent*.05);const bo=this.s.bo;if(bo){this.s.sx=this.s.sy=1;const vx=this.xa==null||!dt?0:(this.px-this.xa)/dt;this.xa=this.px;bo.tomba=this.tomba;bo.gira=this.ro;bo.passo(dt,vx,c);if(bo.golpe&&!this.arco){this.arco=1;Gfx.arma(this,bo,{g:this.fxg,n:this.fxn||0});this.fxn=(this.fxn||0)+1}else if(!bo.golpe)this.arco=null}this.s.esc();this.s.pos(this.px,y,this.z);
+  passo(dt){const u=this.u;this.f+=dt;if(this.um)this.s.luz(this.luzF==null?Jogo.brilho:this.luzF);if(this.reac>0&&(this.reac-=dt)<=0&&!this.morto)this.s.quadro(this.pose);if(this.siri)this.siriPasso(dt);const c=u.congelado;if(this.s.os)this.s.os.parado=!!c||this.morto;this.ox*=Math.exp(-9*dt);this.fl=Math.max(0,this.fl-dt*5);
+    const b=c||this.morto||this.s.os?0:Math.sin(this.f*2.4),y=this.y+(this.voa?this.voa+(c?0:Math.sin(this.f*1.7)*.12):0);this.s.sy=(1+b*.012)*(1-this.tomba*.35)*(1+this.vent*.08);this.s.sx=(1-b*.008)*(1-this.vent*.05);const bo=this.s.bo;if(bo){this.s.sx=this.s.sy=1;const vx=this.xa==null||!dt?0:(this.px-this.xa)/dt;this.xa=this.px;bo.tomba=this.tomba;bo.gira=this.ro;bo.passo(dt,vx,c);if(bo.golpe&&!this.arco){this.arco=1;Gfx.arma(this,bo,{g:this.fxg,n:this.fxn||0});this.fxn=(this.fxn||0)+1}else if(!bo.golpe)this.arco=null}this.s.esc();this.s.pos(this.px,y,this.z);
     this.s.mesh.rotation.z=bo?0:this.ro+this.tomba*(u.lado==='h'?-1.25:0);const al=u.gelo&&u.geloMax?u.gelo/u.geloMax*.42:0,g=c?1:al,U=this.s.U.uG;U.value+=(g-U.value)*Math.min(1,dt*10);if(this.fl>0)this.s.flash(this.fc[0],this.fc[1],this.fc[2],this.fl);else this.s.U.uF.value.w=0;
     const alvo=u.hp/u.hpMax;this.hp+=(alvo-this.hp)*Math.min(1,dt*12);if(this.hpL>this.hp)this.hpL=Math.max(this.hp,this.hpL-dt*.45);else this.hpL=this.hp;
     if(this.some_){this.s.U.uD.value+=dt*1.3;if(this.s.U.uD.value>1.1){this.s.g.visible=false;this.some_=false}}
-    for(const m of this.gelo){m.t+=dt;const k=easeBack(clamp(m.t/.22,0,1));m.M.scale.set(m.w*k,m.h*k,m.w*k);m.M.position.x=this.px+m.dx;m.M.position.z=this.z+m.dz}}
+    for(const m of this.gelo){m.t+=dt;m.U.p.value=clamp(m.t/.3,0,1);m.M.position.set(this.px,m.y,this.z+m.z);m.M.quaternion.copy(Gfx.cam.quaternion)}}
   cor(r,g,b,a=1){this.fc=[r,g,b];this.fl=a}
   q(i){this.pose=i;this.reac=0;this.s.quadro(i)}
   reage(i,d=.32){if(this.u.lado!=='h'||this.morto)return;this.reac=d;this.s.quadro(i)}
@@ -25,8 +25,9 @@ class Vis{
   gruda(){if(this.siri)return;const s=this.siri=Boneco.bicho('caranguejo',.65,{mancha:0,sombra:false});s.k=0;s.pulo=0;s.quadro(3);s.mesh.renderOrder=3}
   solta(){if(!this.siri)return;const s=this.siri;this.siri=null;s.some()}
   siriPasso(dt){const s=this.siri;s.k+=dt;s.pulo=Math.max(0,s.pulo-dt*4);if(!(this.u.preso>0)||this.morto){this.solta();return}s.pos(this.px+this.larg*.16,this.y+this.voa+this.alt*.6+Math.sin(s.k*5)*.03+s.pulo*.3,this.z+.12);const g=.9+Math.sin(s.k*7)*.12;if(s.gira)s.gira(g,27);else s.mesh.rotation.z=g}
-  congela(){this.descongela();const G=this.alt>3.4,n=G?15:7,w=this.larg*(G?1.25:1);for(let i=0;i<n;i++){const M=new THREE.Mesh(Gfx.geoCristal,Bat.matGelo),a=i/n*6.28,h=rnd(.35,.8)*this.alt*(G?.5:.62);M.position.y=h*.32;M.rotation.set(rnd(-.2,.3),rnd(0,6),-Math.cos(a)*.42);this.gelo.push({M,t:-i*.018,w:h*(G?.36:.55),h,dx:Math.cos(a)*w*.27,dz:Math.sin(a)*.42+.12});M.scale.set(.001,.001,.001);Gfx.scene.add(M)}}
-  descongela(){for(const m of this.gelo)Gfx.scene.remove(m.M);this.gelo=[]}
+  // cristais desenhados na frente de quem congela: crescem do chao e ficam ate quebrar
+  congela(){this.descongela();const G=this.alt>3.4,w=Math.max(1,this.larg)*(G?.55:.5),A=G?.42:.62;for(const[k,cor,z]of[[1,0x8fd4fa,.16],[.8,'gelo',.22]]){const o=Gfx.arco({fica:1,modo:2,x:this.px,y:w/1.0-.08,z:this.z+z,r:w/1.0,a0:Math.max(4,Math.round(w*(k<1?3.1:3.9))),a1:Math.min(1.9,this.alt*A*k*1.16/w),cauda:k<1?.85:.7,cor,px:.0145,ordem:4});this.gelo.push({M:o.M,U:o.U,t:k<1?-.06:0,y:w-.08,z})}}
+  descongela(){for(const m of this.gelo){Gfx.scene.remove(m.M);Gfx.larga(m.M.material)}this.gelo=[]}
 }
 const Bat={
   on:false,nums:[],avisos:[],lento:1,
@@ -35,7 +36,7 @@ const Bat={
   *lutar(op){
     this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||L[1];this.apert=UI.retrato?.58:1;
     this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed});
-    if(!this.matGelo){this.matGelo=new THREE.MeshLambertMaterial({color:0xa8e2ff,emissive:0x2a6fb0,transparent:true,opacity:.62,flatShading:true});this.matGelo.fixa=true}
+    
     this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.carimbo=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
     Cena.palco(op.palco);this.vis=new Map();const P=(UI.retrato?EMPE:LADOS.h)[this.b.herois.length-1];this.b.herois.forEach((u,i)=>this.poe(u,P[i]));this.entraInimigos();
     Gfx.vel=3;Gfx.foca({x:-1,y:2.3,z:0,d:19,yaw:-.16,pitch:.13,fov:30,rolo:0},1);this.on=true;Gfx.u.escuro.value=0;Som.musica(op.musica||'luta',.3);
@@ -162,10 +163,10 @@ const Bat={
   // ---------- frases curtas ----------
   bordao(u,ev,op={}){if(u.lado!=='h'||!u.vivo||this.op.mudo)return;const L=BORDOES[u.id]&&BORDOES[u.id][ev];if(!L)return;if(!op.sempre&&(this.falaT>0||Math.random()>(op.p||.55)))return;const ab=u.id==='baleia'&&Jogo.flags.fB,F=L.filter(f=>typeof f==='string'||(f[1]==='depois'?ab:!ab));if(!F.length)return;const n=this.ulF===undefined?0:this.ulF;let f=F[Math.random()*F.length|0];if(f===n&&F.length>1)f=F[(F.indexOf(f)+1)%F.length];this.ulF=f;const t=typeof f==='string'?f:f[0];this.falaT=5.5;this.balao=this.balao.filter(b=>b.u!==u);this.balao.push({u,t,k:0,d:1.5+t.length*.035})},
   // rastro e gelo tambem compilam programa: aparecem uma vez, invisiveis, no quadro de entrada
-  aquece(){const v=[...this.vis.values()].find(v=>v.s&&v.s.bo)||[...this.vis.values()][0];if(v&&v.s&&v.s.nome)this.rastro(v);const M=new THREE.Mesh(Gfx.geoCristal,this.matGelo);M.scale.setScalar(.001);Gfx.scene.add(M);Gfx.fxs.push({M,t:0,d:.1,f(){}})},
+  aquece(){const v=[...this.vis.values()].find(v=>v.s&&v.s.bo)||[...this.vis.values()][0];if(v&&v.s&&v.s.nome)this.rastro(v);},
   rastro(v){const s=new Recorte(v.s.nome,v.s.hc,{boneco:v.s.bo?Boneco.foto(v.s.bo):null,mancha:0,sombra:false,tint:v.s.m.color.getHex()});s.quadro(v.pose);s.sx=v.s.sx;s.esc();s.pos(v.px,v.y,v.z-.02);s.flash(.45,.75,1,.75);s.m.opacity=.42;s.m.alphaTest=.1;let t=0;Gfx.fxs.push({M:s.g,t:0,d:.2,f:k=>{s.m.opacity=.42*(1-k)}});s.g.geometry=GEO_Q;s.g.material=s.m},
   flecha(v,a,d,cor,pes){const x0=v.px-.9,y0=v.y+1.15,z0=v.z,x1=a.px+.3,y1=a.cy;Som.toca('flecha');Cor.roda(anima(d,k=>{for(let i=0;i<3;i++)Gfx.p({x:lerp(x0,x1,k)+i*.18,y:lerp(y0,y1,k),z:lerp(z0,a.z,k),vx:-1,s:pes?.34:.22,s1:.02,cor,vida:.22,tipo:'brilho'});Gfx.p({x:lerp(x0,x1,k),y:lerp(y0,y1,k),z:lerp(z0,a.z,k),vx:-22,s:.42,s1:.3,cor:0xffffff,vida:.07,tipo:'risco',est:.05})},x=>x))},
-  impacto(w,G,i,q,j){const x=w.px,y=w.cy,z=w.z+.3,T=G.tipo;w.cor(1,1,1,.75);w.ox=-(.18+q*.1);const f=q===2?1.35:1;
+  impacto(w,G,i,q,j){const x=w.px,y=w.cy,z=w.z+.3,T=G.tipo;w.cor(1,1,1,.75);w.ox=-(.18+q*.1);if(w.s.os)w.s.os.tranco(.7+q*.35);const f=q===2?1.35:1;
     Gfx.pancada(x,y,z,G,w.fxg||'',i,q);
     if(T==='gelo')Som.toca('gelo',{tom:1+i*.1});else if(T==='sombra'){Som.toca('sombra');Gfx.bate(.3)}else if(T==='penumbra')Som.toca(i===2?'sombra':'gelo');else if(T==='agua')Som.toca('pano');else{if(G.anim==='rabada'){Som.toca('pano');Gfx.bate(.34)}Som.toca(G.anim==='corte'?'espeta':'batida')}
     Gfx.onda(x,y,z,{r:q===2?2.1:1.2,cor:q===2?0xffffff:0x90b8ff,dur:.3});this.trava=Math.max(this.trava||0,q===2?.085:.045)},
