@@ -8,6 +8,8 @@ const Jogo_={
   async carrega(prog){this.falha=false;try{await this.baixa(this.imagens.filter(i=>!Gfx.imgs[i]),8,p=>{this.parte=p;prog&&prog(p)});this.pronto=true}catch(e){this.falha=true;throw e}},
   // o vitral dos glifos desce por ultimo; ate la a tela usa o corpo da Frosty
   vidro(){return this.vd=this.vd||this.baixa(['v_apagado','v_aceso'].filter(i=>!Gfx.imgs[i]),2).catch(()=>{this.vd=null})},
+  // o da forma final so desce depois que ela acontece
+  vidroLuz(){return this.vl=this.vl||this.baixa(['v_luz'].filter(i=>!Gfx.imgs[i]),1).catch(()=>{this.vl=null})},
   quadro(dt){ // logica e desenho de um quadro; dt em segundos
     dt=Math.min(dt,.05);UI.T+=dt;UI.dt=dt;In.antes();if(Abertura.on){Abertura.passo(dt);return}UI.navega();let k=1;if(Bat.trava>0){Bat.trava-=dt;if(!Bat.meio())k=.05}const s=dt*k;
     Cor.passo(s);if(Campo.on&&!Menu.on)Campo.passo(s);if(Bat.on)Bat.passo(s);Gfx.passo(s);

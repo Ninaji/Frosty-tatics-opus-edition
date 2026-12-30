@@ -20,7 +20,7 @@ const andante=(id,x,z,o={})=>{const um=id==='frosty'&&!formaLuz()&&Gfx.imgs.g_wf
 const Campo={
   on:false,trava:0,
   abre(id,em){
-    const M=this.M=MAPAS[id];this.id=id;Jogo.mapa=id;Gfx.limpa();Cena.luzes=[];Gfx.luz(LUZES[M.luz&&M.luz()||id]);this.on=true;this.trava=0;this.ents=[];this.balao=null;this.dest=null;
+    const M=this.M=MAPAS[id];this.id=id;Jogo.mapa=id;if(formaLuz()&&typeof Jogo_!=='undefined')Jogo_.vidroLuz();Gfx.limpa();Cena.luzes=[];Gfx.luz(LUZES[M.luz&&M.luz()||id]);this.on=true;this.trava=0;this.ents=[];this.balao=null;this.dest=null;
     this.L=M.g.map(r=>[...r]);this.h=this.L.length;this.w=Math.max(...this.L.map(r=>r.length));this.L.forEach(r=>{while(r.length<this.w)r.push(M.fora||'#')});const E=[];
     for(let z=0;z<this.h;z++)for(let x=0;x<this.w;x++){const c=this.L[z][x];if(M.e&&M.e[c]){E.push([M.e[c],x+.5,z+.5,c]);this.L[z][x]=M.sob&&M.sob[c]||M.base||'.'}}
     this.constroi(M);const p=em||M.ini;let P=p;if(typeof p==='string'){const e=E.find(q=>q[3]===p);P=e?[e[1]+(e[0].dx||0),e[2]+(e[0].dz||1)]:[3,3]}
