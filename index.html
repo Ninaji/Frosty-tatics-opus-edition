@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Frost Tatics opus 5.6 edition</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="JRPG da Frosty em Cinéria, com Claudia, Baleia e um cavalo que decide tudo: desenhe os golpes, congele, quebre e apare.">
+<style>
+html,body{margin:0;height:100%;background:#070b20;overflow:hidden;color:#eef3ff;font:500 18px/1.4 "Trebuchet MS",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#ui{cursor:default}
+#carga{position:fixed;inset:0;display:grid;place-content:center;gap:16px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#1a2a66,#070b20 70%)}
+#carga h1{margin:0;font-size:44px;font-weight:600;line-height:1.05}
+#trilho{width:min(320px,76vw);height:8px;margin:auto;background:#0b1030;border:1px solid #6f8fd0}
+#barra{height:100%;width:0;background:#a8e4ff}
+#aviso{margin:0;min-height:52px;max-width:420px}
+</style>
+</head>
+<body>
+<canvas id="cena"></canvas>
+<canvas id="ui" tabindex="0"></canvas>
+<div id="carga"><h1>Frost Tatics</h1><div id="trilho"><div id="barra"></div></div><p id="aviso">Afiando a Geada Eterna. Melhor com som.</p></div>
+<script src="js/three.min.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/dados-som.js"></script>
+<script src="js/data.js"></script>
+<script src="js/vozes.js"></script>
+<script src="js/core.js"></script>
+<script src="js/plat.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/pecas-dados.js"></script>
+<script src="js/pecas.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/batalha.js"></script>
+<script src="js/batui.js"></script>
+<script src="js/kanji.js"></script>
+<script src="js/traco.js"></script>
+<script src="js/ultimos.js"></script>
+<script src="js/campo.js"></script>
+<script src="js/mapas.js"></script>
+<script src="js/historia.js"></script>
+<script src="js/capa.js"></script>
+<script src="js/telas.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
