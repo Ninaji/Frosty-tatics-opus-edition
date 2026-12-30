@@ -84,7 +84,7 @@ Object.assign(Bat,{
     X.save();X.lineJoin='round';X.lineCap='round';const ent=clamp(D.vis/.22,0,1);
     const linha=(P,a,b)=>{X.beginPath();for(let i=a;i<=b;i++)i===a?X.moveTo(P[i][0],P[i][1]):X.lineTo(P[i][0],P[i][1])};
     // a cena escurece em volta do desenho, para o caminho claro aparecer sobre qualquer inimigo
-    D.ve=D.fase==='traca'?ent:Math.max(0,(D.ve||0)-dt*3.2);if(D.ve>0){const rx=Math.max(210,D.x1-D.cx+130),ry=Math.max(190,D.y1-D.cy+130);X.save();X.globalAlpha=D.ve;X.translate(D.cx,D.cy);X.scale(rx,ry);const g=X.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(4,7,26,.74)');g.addColorStop(.62,'rgba(4,7,26,.64)');g.addColorStop(1,'rgba(4,7,26,0)');X.fillStyle=g;X.fillRect(-1,-1,2,2);X.restore()}
+    D.ve=D.fase==='traca'?ent:Math.max(0,(D.ve||0)-dt*3.2);if(D.ve>0){const rx=Math.max(210,D.x1-D.cx+130),ry=Math.max(190,D.y1-D.cy+130);X.save();X.globalAlpha=D.ve*(D.veu??1);X.translate(D.cx,D.cy);X.scale(rx,ry);const g=X.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(4,7,26,.74)');g.addColorStop(.62,'rgba(4,7,26,.64)');g.addColorStop(1,'rgba(4,7,26,0)');X.fillStyle=g;X.fillRect(-1,-1,2,2);X.restore()}
     if(D.fase==='traca'){X.globalAlpha=ent;
       D.N.forEach((S,j)=>{if(j<D.s)return;const at=j===D.s&&!D.corte,N=S.P.length,a=at?Math.max(0,S.u-1):0;linha(S.P,a,N-1);X.lineWidth=at?44:22;X.strokeStyle=`rgba(5,9,30,${at?.6:.34})`;X.stroke();
         if(!at){linha(S.P,0,N-1);X.lineWidth=6;X.strokeStyle='rgba(232,242,255,.88)';X.setLineDash([1,13]);X.stroke();X.setLineDash([]);return}
@@ -101,7 +101,7 @@ Object.assign(Bat,{
       if(!D.dicaK&&D.s===0&&!D.N[0].tocou&&this.ajudaD('traco'))UI.t(In.mao==='tecla'?'SETAS na direção do traço':'DESENHE por cima, sem soltar',clamp(D.cx,210,UI.W-210),y+34,{s:23,p:800,al:'center',c:`rgb(${cor})`,a:ent})}
     X.globalAlpha=1;
     // a tinta de quem desenha
-    for(const S of D.N){if(!S.pts.length||D.daFila&&S.corre==null)continue;if(S.corre!=null){S.corre+=dt;this.lamina(S,cor);continue}const e=(S.nota==null?1:.55+.45*S.nota)*(D.fase==='guarda'?Math.max(0,1-D.k/.3):1);this.tinta(S.pts,cor,e,1)}
+    for(const S of D.N){if(!S.pts.length||D.daFila&&S.corre==null||D.apaga&&D.N.indexOf(S)<D.apaga)continue;if(S.corre!=null){S.corre+=dt;this.lamina(S,cor);continue}const e=(S.nota==null?1:.55+.45*S.nota)*(D.fase==='guarda'?Math.max(0,1-D.k/.3):1);this.tinta(S.pts,cor,e,1)}
     D.N.forEach(S=>{if(S.kf==null)return;S.kf+=dt;const k=S.kf/.75;if(k<1&&!D.kan&&!D.esc&&D.N.length>1){const p=S.P[S.P.length-1],[t,c]=Traco.faixa(S.nota);UI.t(t,clamp(p[0],110,UI.W-110),p[1]-34-k*20,{s:S.nota>=.9?30:24,p:800,al:'center',c:c||`rgb(${cor})`,a:1-k*k})}});
     if(D.kj!=null){D.kj+=dt;const k=D.kj/.85;if(k<1){const a=Math.sin(Math.min(1,k*1.6)*Math.PI*.5)*(1-k*k),z=1.06+k*.3;X.save();X.translate(D.cx,D.cy);X.scale(z,z);X.translate(-D.cx,-D.cy);for(const[w,c]of[[34,`rgba(${cor},${.5*a})`],[17,`rgba(255,255,255,${a})`]])for(const S of D.N){linha(S.P,0,S.P.length-1);X.lineWidth=w;X.strokeStyle=c;X.stroke()}X.restore();}}
     this.licao(D,cor,ent);

@@ -33,7 +33,7 @@ const Campo={
   constroi(M){
     this.arv=Cena.arv=[];Cena.est=this.id==='vaurin'?'r':M.est||'p';
     const G=Gfx,T=this,m=8,ml=new Malha(),L=this.L,W=this.w,H=this.h,at=(x,z)=>T.t(x,z),eh=(s)=>(x,z)=>s.includes(at(x,z)),md=(f,x,z)=>{let a=0;for(const[i,j]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])a+=f(x+i,z+j)?1:0;return a/5};
-    const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca=eh(M.trilha||',L'),vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>'~fw='.includes(at(x,z))&&dentro(x,z);
+    const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca=eh(M.trilha||',L'),vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>{if(M.margem){const n=.3*Math.sin(z*1.9+x*.7)+.14*Math.sin(z*4.7-x*3.1),m=.3*Math.sin(x*2.1-z*.6)+.14*Math.sin(x*5.1+z*2.7);x+=n;z+=m}return'~fw='.includes(at(x,z))&&dentro(x,z)};
     if(M.piso){this.chaoM=null;Cena.piso(ml,this,M.piso)}else this.chaoM=Cena.chao(-m,-m,W+m*2,H+m*2,M.chao,(x,z)=>({b:md(ca,x,z)*.98,v:md(vo,x,z),a:md(ag,x,z)}),2.5);
     if(M.vazioFora||L.some(r=>r.includes('o')||r.includes('_')))Cena.estrelas(-m*2,-m*2,W+m*4,H+m*4);if(L.some(r=>/[~fw=]/.test(r.join(''))))Cena.agua(-m,-m,W+m*2,H+m*2,M.agua);
     const roc=(x,z)=>dentro(x,z)?L[z][x]==='#':!M.vazioFora&&!M.aberto&&z<H;Cena[M.reta?'muralha':'penhasco'](ml,roc,{x0:-4,x1:W+4,z0:-3,z1:H,t:M.rocha,topo:M.rtopo,h:M.rh,cor:M.rcor,piso:(x,z)=>dentro(x,z)&&L[z][x]!=='#'});
@@ -41,7 +41,7 @@ const Campo={
     // arvores sobre a rocha e fora do mapa
     if(M.mata)for(let z=-3;z<H;z++)for(let x=-4;x<W+4;x++){const r=dentro(x,z)?L[z][x]==='#':z<H;if(!r||hash(x,z,11)>(M.mataD||.32))continue;let tapa=false;for(let k=1;k<6;k++)for(let d=-1;d<2;d++)if(dentro(x+d,z-k)&&L[z-k][x+d]!=='#')tapa=true;if(tapa)continue;const borda=z+1<H&&dentro(x,z+1)&&L[z+1][x]!=='#';if(borda)continue;Cena.planta(ml,M.mata[hash(x,z,12)*M.mata.length|0],x+.5,1.9,z+.5,{tint:M.tint,e:.95})}
     const cr=[];for(let z=-2;z<H;z++)for(let x=-3;x<W+3;x++){const c=dentro(x,z)?L[z][x]:'#';if(c==='C')for(let k=0;k<3;k++)cr.push([x+.2+hash(x,z,k)*.6,-.08,z+.3+hash(z,x,k)*.5,.35+hash(x,z,k+5)*.95,(hash(x,z,k+9)-.5)*.8,[0xffffff,0xc0ffe8,0xc8b8ff][k]]);else if(M.cristais&&c==='#'&&hash(x,z,21)<.3)cr.push([x+.5,1.7,z+.5,.5+hash(x,z,22)*1.2,(hash(x,z,23)-.5)*.6,0xb0f0e8])}if(cr.length)Cena.cristais(cr);
-    Cena.ml=ml;if(M.monta)M.monta(ml,this);Cena.ml=null;this.pecas(ml);ml.poe();for(const k of Jogo.flags['gelo:'+this.id]||[])this.congela(k[0],k[1],true);
+    Cena.ml=ml;if(M.margem)Cena.margem(ml,this);if(M.monta)M.monta(ml,this);Cena.ml=null;this.pecas(ml);ml.poe();for(const k of Jogo.flags['gelo:'+this.id]||[])this.congela(k[0],k[1],true);
   },
   // ---- entidades ----
   poeEnt(d,x,z,c){

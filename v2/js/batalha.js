@@ -65,9 +65,9 @@ const Bat={
   vira(P,a){if(a.p==='espelho'){const X=P.N.map(n=>n.x);P.esp=(Math.min(...X)+Math.max(...X))/2}return P},
   entraInimigos(){const I=this.b.inimigos,P=(UI.retrato?EMPEI:LADOS.i)[Math.min(3,I.length-1)];I.forEach((u,i)=>this.poe(u,P[i]))},
   // quanto o mais alto de pe passa do que a camera normal mostra
-  sobra(){let m=0;if(this.b)for(const e of this.b.inimigos){const v=e.vivo&&this.v(e);if(v)m=Math.max(m,v.voa+v.alt*ESTICA*1.04)}return Math.max(0,m-5)},
+  sobra(){let m=0;if(this.b)for(const e of this.b.inimigos){const v=e.vivo&&this.v(e);if(v)m=Math.max(m,v.voa+v.alt*ESTICA*1.04+(e.d.sob||0))}return Math.max(0,m-5)},
   // na hora de escolher a carta: os pes do grupo ficam acima das cartas e da descricao, e a cabeça do maior inimigo ainda cabe em cima
-  camMenu(c){if(!this.b)return;const H=UI.H,R=UI.retrato,as=Gfx.cam.aspect,F=as<1.2?Math.min(2.2,1.3/as):1,baixo=1-2*(H-(this.alturaCartas||(R?420:188))-6)/H,cima=R?.62:.84,s=Math.sin(c.pitch),q=Math.cos(c.pitch),T=Math.tan(c.fov*Math.PI/360),zf=Math.max(...this.b.herois.filter(h=>h.vivo).map(h=>this.v(h).z)),al=this.b.inimigos.filter(e=>e.vivo).map(e=>{const v=this.v(e);return[v.voa+v.alt*ESTICA*1.02,v.z]});
+  camMenu(c){if(!this.b)return;const H=UI.H,R=UI.retrato,as=Gfx.cam.aspect,F=as<1.2?Math.min(2.2,1.3/as):1,baixo=1-2*(H-(this.alturaCartas||(R?420:188))-6)/H,cima=R?.62:.84,s=Math.sin(c.pitch),q=Math.cos(c.pitch),T=Math.tan(c.fov*Math.PI/360),zf=Math.max(...this.b.herois.filter(h=>h.vivo).map(h=>this.v(h).z)),al=this.b.inimigos.filter(e=>e.vivo).map(e=>{const v=this.v(e);return[v.voa+v.alt*ESTICA*1.02+(e.d.sob||0)*.6,v.z]});
     // altura do alvo que poe os pes exatamente na linha das cartas, para uma distancia d
     const pe=(y,d)=>(-y*q-zf*s)/((d+y*s-zf*q)*T),topo=(y,d)=>Math.max(...al.map(([h,z])=>((h-y)*q-z*s)/((d-(h-y)*s-z*q)*T)));
     for(let k=0;k<40;k++){const d=c.d*F,l=baixo*T,y=-(l*(d-zf*q)+zf*s)/(q+l*s);if(pe(c.y,d)<baixo)c.y=y;if(topo(c.y,d)<=cima)return;c.d+=.35}},

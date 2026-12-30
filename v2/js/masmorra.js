@@ -63,6 +63,7 @@ Object.assign(Campo,{
   pecas(ml){const L=this.L,ac={},ge=[];for(let z=0;z<this.h;z++)for(let x=0;x<this.w;x++){const c=L[z][x];if(c==='='||c==='_')this.tabua(ml,x,z);if(NIVEL_AC[c])(ac[NIVEL_AC[c]]=ac[NIVEL_AC[c]]||[]).push([x,z]);if(c==='i')ge.push([x,z])}
     for(const k in Jogo.flags)if(k.startsWith('cx:'+this.id+':')&&Jogo.flags[k]==='agua'){const p=Jogo.flags[k+':em'];if(p&&L[p[1]]&&L[p[1]][p[0]]==='w'){L[p[1]][p[0]]='=';this.tabua(ml,p[0],p[1],1)}}
     const nv=Jogo.flags[fk('nv',this.id)]||0;for(const n in ac)if(+n>nv)this.acidos[n]=Cena.acidoM(ac[n],this.M.acCor);
+    if(this.M.margem)for(const n in this.acidos)Cena.poca(this.acidos[n],ac[n]);
     if(ge.length){for(const[x,z]of ge)ml.face('t_gelo',[[x,.03,z+1],[x+1,.03,z+1],[x+1,.03,z],[x,.03,z]],[[x*.3,-(z+1)*.3],[(x+1)*.3,-(z+1)*.3],[(x+1)*.3,-z*.3],[x*.3,-z*.3]],{cor:0xd8ecff})}},
   tabua(ml,x,z,cx){if(cx&&Arte.tem('c_caixa')){Cena.caixote(ml,x+.5,-.9,z+.5,.94);return}for(let i=0;i<3;i++)ml.caixa('t_tabua',x+.5,-.09,z+.17+i*.33,1.02,.1,.3,{s:.7,cor:[0xd8c0a8,0xc8b098,0xe0c8b0][(x*7+i+z)%3]})},
   lugarAc(n){for(let z=0;z<this.h;z++)for(let x=0;x<this.w;x++)if(NIVEL_AC[this.L[z][x]]===n)return[x+.5,z+.5]},
