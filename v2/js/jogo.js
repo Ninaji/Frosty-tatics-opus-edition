@@ -45,7 +45,9 @@ const Jogo={
   migra(o){const n=nivelDe(o.xp||0),T={nilo:'claudia',mira:'baleia'};o.v=2;for(const m of o.membros)m.id=T[m.id]||m.id;for(const k in T)if(o.flags[k]){o.flags[T[k]]=o.flags[k];delete o.flags[k]}
     o.glifos=[['rajada',2],['branca',3],['nevasca',5],['crepusculo',7]].filter(g=>g[1]<=n).map(g=>g[0]);o.runas=o.runas||[];o.flags.dicaGlifo=o.flags.veio1=1;const f=o.membros.find(m=>m.id==='frosty');if(f)f.runas=[];
     if(o.mapa==='instante'||o.flags.fim){o.mapa='trono';o.em=null;for(const k of['fim','zintro','z1','z2','zb1','zb2','zB_'])delete o.flags[k]}return o},
-  abre(){const o=this.tem();if(!o)return false;this.novo();for(const k of this.CH)if(o[k]!==undefined)this[k]=o[k];return true},
+  abre(){const o=this.tem();if(!o)return false;this.novo();for(const k of this.CH)if(o[k]!==undefined)this[k]=o[k];this.conserta();return true},
+  // uma cena de chefe que comecou e nao acabou volta a existir no mapa: recarregar no meio dela nunca tranca o caminho
+  conserta(){const f=this.flags;for(const c of'abcdefhi')if(f[c+'B_']&&(!f[c+'Bf']||c==='i'&&!f.fim))delete f[c+'B_'];const F_={fM_:'fMf',hM_:'hMf',iM_:'iMf'};for(const k in F_)if(f[k]&&!f[F_[k]])delete f[k]},
   gravaCfg(){Plat.set('cfg',this.cfg)},abreCfg(){Object.assign(this.cfg,Plat.get('cfg')||{})},
 };
 const clampJ=v=>Math.max(0,Math.min(1,v));
