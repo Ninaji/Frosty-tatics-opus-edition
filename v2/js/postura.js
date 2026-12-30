@@ -1,6 +1,6 @@
 // Postura (反): o inimigo gasta uma acao esperando um tipo de golpe. Quem bater com ele recebe metade do dano de volta, num golpe que da para aparar.
 // As regras moram no core; aqui ficam o simbolo ao lado do nome, as cartas marcadas e a volta.
-const POSTURAS={gelo:{k:'氷',n:'gelo',d:'Devolve gelo: metade do dano volta em quem bater com gelo.',c:'150,222,255',h:0x9fe4ff,tipo:'floco'},agua:{k:'水',n:'água',d:'Devolve água: metade do dano volta em quem bater com água.',c:'92,190,255',h:0x58b8ff,tipo:'ponto'},quebra:{k:'砕',n:'quebra',d:'Devolve quebra: metade do dano volta em quem tentar quebrar.',c:'255,206,120',h:0xffd070,tipo:'caco'}};
+const POSTURAS={gelo:{k:'氷',n:'gelo',d:'Devolve gelo',c:'150,222,255',h:0x9fe4ff,tipo:'floco'},agua:{k:'水',n:'água',d:'Devolve água',c:'92,190,255',h:0x58b8ff,tipo:'ponto'},quebra:{k:'砕',n:'quebra',d:'Devolve quebra',c:'255,206,120',h:0xffd070,tipo:'caco'}};
 {const um0=Bat.um,ui0=Bat.ui;
 Object.assign(Bat,{
   // este golpe voltaria deste inimigo, contando o que ja esta na fila?
@@ -8,12 +8,12 @@ Object.assign(Bat,{
   *devolve(u,g){const b=this.b,{ev,V}=b.fechaGolpe(u,g);if(ev.length)this.mostra(ev);for(const q of V){const e=q.e;if(!u.vivo||!e.vivo||b.estado())continue;const v=this.v(e),P=POSTURAS[e.ultPost];yield* espera(.12);Som.toca('carga',{vol:.5,tom:1.4});v.cor(...P.c.split(',').map(n=>n/255),.9);Gfx.lua(v.px+v.larg*.25,v.cy,v.z+.4,1.3,e.ultPost==='quebra'?'ouro':'gelo',{dur:.35,esp:.3});
     yield* this.investe(e,v,[{a:{nome:'Devolvido',volta:q.v,cor:P.h,t:[.95],alvo:'um',mult:0},alvos:[u]}],0,1);this.camBase()}},
   um(e,o){const P=POSTURAS[e.p],v=P||e.t==='posturaCaiu'?this.v(e.u):null;if(e.t==='postura'){v.postK=0;Som.toca('sino',{tom:.8});Gfx.onda(v.px,.08,v.z,{chao:1,r:2,cor:P.h,dur:.5});for(let i=0;i<12;i++)Gfx.p({x:v.px+rnd(-.5,.5)*v.larg,y:rnd(0,v.alt),z:v.z+rnd(-.2,.5),vy:rnd(1,3),s:rnd(.14,.34),s1:.03,cor:P.h,vida:rnd(.5,1),tipo:P.tipo,vr:5});return}
-    if(e.t==='absorveu'){v.cor(...P.c.split(',').map(n=>n/255),.8);v.postK=0;Som.toca('bloqueio',{tom:1.3});Gfx.faisca(v.px+v.larg*.25,v.cy,v.z+.4,9,P.h);this.num(v,'Vai voltar',{s:28,c:'#ff96a8'});return}
-    if(e.t==='posturaCaiu'){Som.toca('caco',{vol:.7});Gfx.caco(v.px,v.cy+v.alt*.3,v.z+.3,12,.8);this.num(v,'Postura no chão!',{s:30,c:COR.ouro,d:1.4});return}
+    if(e.t==='absorveu'){if(!this.robo)Dica.conta('postura',0);v.cor(...P.c.split(',').map(n=>n/255),.8);v.postK=0;Som.toca('bloqueio',{tom:1.3});Gfx.faisca(v.px+v.larg*.25,v.cy,v.z+.4,9,P.h);this.num(v,'Vai voltar',{s:28,c:'#ff96a8'});return}
+    if(e.t==='posturaCaiu'){if(!this.robo)Dica.conta('postura',1);Som.toca('caco',{vol:.7});Gfx.caco(v.px,v.cy+v.alt*.3,v.z+.3,12,.8);this.num(v,'Postura no chão!',{s:30,c:COR.ouro,d:1.4});return}
     return um0.call(this,e,o)},
   ui(){ui0.call(this);const D=this.dicaSelo;this.dicaSelo=null;if(!D)return;const o={s:20,p:700},w=Math.min(UI.W-20,UI.larg(trad(D.t),o)+32),x=clamp(D.x-w/2,10,UI.W-w-10);UI.painel(x,D.y,w,36,{});UI.t(D.t,x+w/2,D.y+25,{...o,al:'center',max:w-24})},
   // o tipo que volta, com o sinal de proibido por cima. Fica apagado quando a fila ja derruba a postura
-  seloPost(e,x,y,r){const X=UI.x,P=POSTURAS[e.post],cai=this.b.acoes.length&&!this.prev(e).post,v=this.v(e);v.postK=(v.postK??0)+UI.dt;const k=1+Math.max(0,1-v.postK*4)*.3;X.save();X.globalAlpha*=cai?.4:1;this.sinalPost(e.post,x,y,r*k);X.restore();const m=In.ptr;if(m&&m.x>=0&&Math.hypot(m.x-x,m.y-y)<r+9)this.dicaSelo={t:cai?'A fila já derruba a postura.':P.d,x,y:y+r+8}},
+  seloPost(e,x,y,r){const X=UI.x,P=POSTURAS[e.post],cai=this.b.acoes.length&&!this.prev(e).post,v=this.v(e);v.postK=(v.postK??0)+UI.dt;const k=1+Math.max(0,1-v.postK*4)*.3;X.save();X.globalAlpha*=cai?.4:1;this.sinalPost(e.post,x,y,r*k);X.restore();const m=In.ptr;if(m&&m.x>=0&&Math.hypot(m.x-x,m.y-y)<r+9)this.dicaSelo={t:cai?'A fila derruba':P.d,x,y:y+r+8}},
   sinalPost(tipo,x,y,r){const X=UI.x,q=r*.62;X.save();X.fillStyle='rgba(8,10,30,.92)';X.beginPath();X.arc(x,y,r+2,0,7);X.fill();if(tipo==='gelo')UI.floco(x,y,q*1.12,true);else if(tipo==='agua'){X.fillStyle='#5cbeff';X.beginPath();X.moveTo(x,y-q*1.1);X.bezierCurveTo(x+q*.5,y-q*.3,x+q*.85,y+q*.1,x+q*.7,y+q*.5);X.arc(x,y+q*.42,q*.7,.1,3.04);X.bezierCurveTo(x-q*.85,y+q*.1,x-q*.5,y-q*.3,x,y-q*1.1);X.fill();X.fillStyle='rgba(255,255,255,.75)';X.beginPath();X.arc(x-q*.25,y+q*.45,q*.16,0,7);X.fill()}else UI.martelo(x-q*.12,y-q*.12,q*1.02);
     X.lineCap='butt';for(const[l,c]of[[r*.42,'rgba(8,10,30,.85)'],[r*.23,'#ff4d62']]){X.lineWidth=l;X.strokeStyle=c;X.beginPath();X.arc(x,y,r,0,7);X.moveTo(x-r*.7,y-r*.7);X.lineTo(x+r*.7,y+r*.7);X.stroke()}X.restore()},
   // tarja na carta que voltaria

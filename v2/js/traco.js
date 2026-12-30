@@ -98,7 +98,7 @@ Object.assign(Bat,{
       if(D.longe>0)D.longe-=dt;
       // tinta que resta
       const w=170,x=D.cx-w/2,y=Math.min(UI.H-60,D.y1+44),k=clamp(1-D.t/D.lim,0,1);X.beginPath();X.moveTo(x,y);X.lineTo(x+w,y);X.lineWidth=9;X.strokeStyle='rgba(5,9,30,.7)';X.stroke();if(k>0){X.beginPath();X.moveTo(D.cx-w/2*k,y);X.lineTo(D.cx+w/2*k,y);X.lineWidth=5;X.strokeStyle=k<.28?'#ff8a96':`rgb(${cor})`;X.stroke()}
-      if((Jogo.flags.lutas||0)<7&&D.s===0&&!D.N[0].tocou)UI.t(In.mao==='tecla'?'SETAS OU WASD na direção do traço':In.mao==='toque'?'DESENHE com o dedo, de onde quiser':'SEGURE na estrela e DESENHE por cima',clamp(D.cx,210,UI.W-210),y+34,{s:23,p:800,al:'center',c:`rgb(${cor})`,a:ent})}
+      if(!D.dicaK&&D.s===0&&!D.N[0].tocou&&this.ajudaD('traco'))UI.t(In.mao==='tecla'?'SETAS na direção do traço':'DESENHE por cima, sem soltar',clamp(D.cx,210,UI.W-210),y+34,{s:23,p:800,al:'center',c:`rgb(${cor})`,a:ent})}
     X.globalAlpha=1;
     // a tinta de quem desenha
     for(const S of D.N){if(!S.pts.length||D.daFila&&S.corre==null)continue;if(S.corre!=null){S.corre+=dt;this.lamina(S,cor);continue}const e=(S.nota==null?1:.55+.45*S.nota)*(D.fase==='guarda'?Math.max(0,1-D.k/.3):1);this.tinta(S.pts,cor,e,1)}
@@ -179,7 +179,7 @@ Object.assign(Bat,{
   riscosUI(dt){const D=this.riscos;if(!D)return;const X=UI.x,J=Traco.jan();X.save();X.lineCap='round';let vivo=0,prox=1;if(D.esp&&!D.fim)this.vidro(D);this.guarda(D,J);
     for(const n of D.N){const cor=n.rew?COR_TRACO.volta:COR_TRACO.mal,c=Math.cos(n.a),s=Math.sin(n.a),V=Traco.V,W=15*n.g;
       if(n.q<0){vivo=1;const f=n.T-D.t;if(f>.82)continue;const h=Traco.ponta(n,D.t),al=clamp((.82-f)*6,0,1),P=k=>[n.x+c*k,n.y+s*k],A=-V*.86;X.globalAlpha=al;
-        if(prox&&(Jogo.flags.lutas||0)<7&&n.i===0){const m=D.N.length>1,tc=In.mao==='tecla';UI.t(tc?'APERTE a direção da linha branca quando a ponta chegar. Espaço só bloqueia':m?'SEGURE e siga a linha, ou CORTE em cada marca':'CORTE a ponta quando ela chegar na marca',UI.retrato?UI.W/2:UI.W*.5,UI.retrato?Math.min(UI.H*.8,Math.max(...D.N.map(q=>Math.max(q.p[1],q.z[1])))+64):UI.H-46,{s:23,p:800,al:'center',max:UI.W-30,c:`rgb(${cor})`})}
+        if(prox&&!D.esp&&n.i===0&&this.ajudaD('apara'))UI.t(this.fraseD('apara'),UI.retrato?UI.W/2:UI.W*.5,UI.retrato?Math.min(UI.H*.8,Math.max(...D.N.map(q=>Math.max(q.p[1],q.z[1])))+64):UI.H-46,{s:26,p:800,al:'center',max:UI.W-30,c:`rgb(${cor})`});
         const fita=(a,b,w,k)=>{const p=P(a),q=P(b);X.fillStyle=k;X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0]-s*w,q[1]+c*w);X.lineTo(q[0]+c*w*2.6,q[1]+s*w*2.6);X.lineTo(q[0]+s*w,q[1]-c*w);X.closePath();X.fill()};
         if(n.rew){const b=P(V*.62),a=P(h);X.lineWidth=W*.9;X.strokeStyle=`rgba(${cor},.4)`;const z=P(h+V*.6);X.beginPath();X.moveTo(a[0],a[1]);X.lineTo(z[0],z[1]);X.setLineDash([16,12]);X.stroke();X.setLineDash([])}
         fita(Math.max(A,h-330),h,W*1.6,`rgba(${cor},.3)`);fita(Math.max(A,h-280),h,W,`rgb(${cor})`);fita(Math.max(A,h-170),h,W*.45,'#fff');prox=0;continue}

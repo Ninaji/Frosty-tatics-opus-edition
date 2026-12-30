@@ -82,7 +82,7 @@ const Bat={
   *vezHeroi(u){
     const b=this.b,v=this.v(u);if(!this.refaz)this.mostra(b.inicioTurno(u));this.refaz=0;this.camBase(UI.retrato?{x:-.15,y:1.3,d:13.4,yaw:.02,menu:1}:{x:-.1,y:1.15,d:12.8,yaw:.04,menu:1});Som.toca('vez',{vol:.35});v.q(0);
     while(1){
-      if(this.dicas)this.dicas(this,u);
+      if(this.dicas)this.dicas(this,u);this.filtraGuia();
       this.menu={u,fase:'golpe',res:null};UI.foco.golpes=UI.foco['g:'+u.id]||'c0';
       if(this.robo){const r=b.comPrevisto(()=>this.robo(this,u));yield* espera(.05);this.menu.res=r}
       yield* ate(()=>this.menu.res);const r=this.menu.res;this.menu=null;

@@ -48,20 +48,20 @@ const passaDo=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2); // chega, passa um p
 // ---- filme: a cena em que a pessoa desenha no meio, com o tempo lento, e a cena responde ----
 class Filme{
   // o: v quem bate, g golpe, QT quando cada traço comeca, TX o nome de cada um, riscos(i), cores, ve velocidade
-  constructor(B,o){Object.assign(this,o);this.B=B;this.t=0;this.n=o.QT.map(()=>.6);this.fe={};this.bar=0;this.tI=-1;this.tr=null;this.dx=0;this.slo=1;this.fa=0;this.fim=99}
+  constructor(B,o){Object.assign(this,o);this.B=B;this.t=0;this.n=o.QT.map(()=>.6);this.fe={};this.bar=0;this.tI=-1;this.tr=null;this.dx=0;this.slo=1;this.fa=0;this.fim=99;this.dk='cena:'+(o.nome||o.g);this.aj=B.ajudaD(this.dk)}
   K(a,c){return clamp((this.t-a)/(c-a),0,1)}
   faz(k,t,f){if(!this.fe[k]&&this.t>=t){this.fe[k]=1;f()}}
   // batida da asa: com w, bate nessa velocidade; sem w, para aberta e so treme
   asa(dt,w){if(w)this.fa+=w*dt;else this.fa+=(Math.round(this.fa/6.2832)*6.2832-this.fa)*Math.min(1,7*dt);return w?this.fa:this.fa+.2*Math.sin(this.t*17)}
   fala(w,t){const B=this.B;B.balao=B.balao.filter(b=>b.u!==w.u);B.balao.push({u:w.u,t,k:0,d:1.15})}
   static area(P,o={}){const a=Traco.area(),k=Math.min(1.1,(a.x1-a.x0)/680,(a.y1-a.y0)/330),x=(a.x0+a.x1)/2+(UI.retrato?0:40)+(o.x||0)*k,y=(a.y0+a.y1)/2+(o.y||0)*k;return[{i:0,c:o.reto?0:1,p:P.map(([m,w])=>[x+m*k,y+w*k])}]}
-  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);UI.t(this.nome||GOLPES[this.g].nome,W/2,h*.68,{s:UI.retrato?26:28,p:800,al:'center',c:'#fff',a:this.bar});if(this.tr)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
+  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);UI.t(this.nome||GOLPES[this.g].nome,W/2,h*.68,{s:UI.retrato?26:28,p:800,al:'center',c:'#fff',a:this.bar});if(this.tr&&this.aj)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
   *roda(acaba,passo){const B=this.B;B.banner=null;const jg={ui:()=>this.faixas(),info:()=>null};B.jogo=jg;
     try{while(this.t<acaba){const d0=(yield)||0;let k=this.ve;B.jogo=jg;
-      if(!this.tr&&this.tI<this.QT.length-1&&this.t>=this.QT[this.tI+1]){this.tI++;Som.abafa(true);this.tr=B.traca(this.g,()=>({x:0,y:1.3,z:0}),this.v,{N:this.riscos(this.tI),cor:this.cores[this.tI]});this.tr.next()}
+      if(!this.tr&&this.tI<this.QT.length-1&&this.t>=this.QT[this.tI+1]){this.tI++;Som.abafa(true);this.tr=B.traca(this.g,()=>({x:0,y:1.3,z:0}),this.v,{N:this.riscos(this.tI),cor:this.cores[this.tI]});this.tr.next();if(B.desenho)B.desenho.dicaK=this.dk}
       if(this.tr){k=.05;const r=this.tr.next(d0);Gfx.u.sat.value=.8;if(r.done){const D=r.value;this.n[this.tI]=D.total;D.fase='some';D.N[0].corre=0;D.k=0;this.tr=null;Som.abafa(false);Gfx.u.sat.value=1.08;Gfx.bate(.1+.2*D.total);if(this.feito)this.feito(this.tI,D.total)}}
       const dt=d0*k*this.slo;this.t+=dt;this.bar=this.t<this.fim?clamp(this.bar+d0*3,0,1):Math.max(0,this.bar-d0*3);Gfx.u.faixa.value=lerp(.16,.42,this.bar);passo(this.t,dt,d0)}}
-    finally{Gfx.u.faixa.value=.16;B.jogo=null;B.notaAt=null;Som.abafa(false);Gfx.u.sat.value=1.08}}
+    finally{if(this.n.length&&!B.robo)Dica.conta(this.dk,this.n.reduce((a,c)=>a+c,0)/this.n.length>=.5);Gfx.u.faixa.value=.16;B.jogo=null;B.notaAt=null;Som.abafa(false);Gfx.u.sat.value=1.08}}
 }
 // cor da poeira de cada chao
 const TERRA={cais:0xc8b8b0,esgoto:0x9fe0a0,montanha:0xf0f6ff,neve:0xf0f6ff,deserto:0xf0d8a8,nexovar:0xd8c0a8,conves:0xd8c0a8,bosque:0xd0a080,tsunari:0xe0b090};
@@ -80,6 +80,6 @@ class Montagem{
   limpa(){this.X.setTransform(1,0,0,1,0,0);this.X.clearRect(0,0,this.W,this.H);return this.X}
   // x, y: mundo. o ponto (ox, oy) do quadro cai ali
   poe(x,y,z){this.t.needsUpdate=true;this.r.g.visible=true;this.r.pos(x+(this.W/2-this.ox)*this.e,y-(this.H-this.oy)*this.e*ESTICA,z);if(this.r.b)this.r.b.position.x=(this.ox-this.W/2)*this.e}
-  rastro(cor){const c=Plat.makeCanvas(this.W,this.H);c.getContext('2d').drawImage(this.c,0,0);const t=new THREE.CanvasTexture(c),s=new Recorte('montagem',this.H*this.e,{boneco:{W:this.W,H:this.H,D:{h:this.H},t,tm:null,pose(){},some(){t.dispose()}},mancha:0,sombra:false});s.g.position.copy(this.r.g.position);s.g.position.z-=.03;s.mesh.position.y=this.r.mesh.position.y;s.flash(...cor,.75);s.m.alphaTest=.1;s.m.opacity=.4;Gfx.fxs.push({M:s.g,t:0,d:.22,f:k=>{s.m.opacity=.4*(1-k)}});s.g.geometry=GEO_Q;s.g.material=s.m}
+  rastro(cor){const c=Plat.makeCanvas(this.W,this.H);c.getContext('2d').drawImage(this.c,0,0);const t=new THREE.CanvasTexture(c),s=new Recorte('montagem',this.H*this.e,{boneco:{W:this.W,H:this.H,D:{h:this.H},t,tm:null,pose(){},some(){t.dispose()}},mancha:0,sombra:false});s.g.position.copy(this.r.g.position);s.g.position.z-=.03;s.sx=this.r.sx;s.esc();s.mesh.position.y=this.r.mesh.position.y;s.flash(...cor,.75);s.m.alphaTest=.1;s.m.opacity=.4;Gfx.fxs.push({M:s.g,t:0,d:.22,f:k=>{s.m.opacity=.4*(1-k)}});s.g.geometry=GEO_Q;s.g.material=s.m}
   some(){this.r.some()}
 }

@@ -163,12 +163,12 @@ const CONVERSAS={
 };
 // ---------- dicas dentro das lutas ----------
 const TUT={
-  gelar(B,u){const e=B.b.vivos('i')[0];if(!e)return;const c=e.congelado,G=B.b.golpesDe(u);if(c){B.guia={t:'CONGELADO! Agora escolha Asa Negra. Golpes com martelo QUEBRAM quem está congelado.'};UI.foco['g:'+u.id]='c'+G.indexOf('negra')}else if(e.gelo>0){B.guia={t:'Falta '+(e.geloMax-e.gelo)+' floco. Ao atacar, desenhe por cima da linha: quanto melhor o traço, mais forte o golpe.'}}else B.guia={t:'Geada põe 1 floco de gelo. Encha os flocos do lobo para congelar. O que você escolhe entra na fila e sai quando ele for agir: é aí que você desenha.'}},
-  dupla(B,u){if(u.id==='claudia'&&!B.dd){B.dd=1;B.guia={t:'Claudia chama o cavalo: com 3 de fôlego, o Conselho atropela todo mundo e QUEBRA quem está congelado. O Coice faz isso em um só.'}}else if(!B.de){B.de=1;B.guia={t:'As duas entram na fila: desenhe tudo em seguida, e aí ele revida. O golpe vem como um risco vermelho. Corte a ponta dele na marca e você APARA: não leva dano e ainda gela quem bateu.'}}else B.guia=null},
-  chefe(B,u){if(!B.dc){B.dc=1;B.guia={t:'Aparar enche a luz. Quebrar enche a umbra. Com as duas cheias, solte a PENUMBRA: ela congela todo mundo.'}}else if(B.b.inimigos.some(e=>e.carga)){B.guia={t:'Ele está carregando um golpe enorme! Complete os flocos e congele antes do turno dele.'}}else B.guia=null},
-  baleia(B,u){if(u.id==='baleia'&&!B.dm){B.dm=1;B.guia={t:'Baleia molha, cura e quebra. Em quem está molhado, o próximo floco vale 2. Ao servir o chá, siga a curva com calma.'}}else if(!B.dn){B.dn=1;B.guia={t:'O Besouro tem couraça: congele primeiro, quebre depois.'}}else B.guia=null},
-  vael(B,u){if(!B.dv){B.dv=1;B.guia={t:'Vaelroot tem três estações. A cada queda, o grupo recupera um pouco de vida.'}}else B.guia=null},
-  arauto(B,u){if(!B.da){B.da=1;B.guia={t:'Os golpes dele ECOAM: tudo o que vier, vem de novo. Apare duas vezes.'}}else B.guia=null},
-  nyx(B,u){if(!B.dy){B.dy=1;B.guia={t:'Nyxariel tem três rostos. Quando ela carregar, congele, ou use o Veto da Claudia para cancelar.'}}else B.guia=null},
-  vorth(B,u){if(!B.dx){B.dx=1;B.guia={t:'Casca Paradoxal: ele só sofre dano inteiro congelado ou depois de uma PENUMBRA, luz e umbra juntas.'}}else B.guia=null},
+  gelar(B,u){const e=B.b.vivos('i')[0];if(!e)return;const c=e.congelado,G=B.b.golpesDe(u);if(c){B.guia={t:'CONGELADO! O martelo quebra: use Asa Negra.'};UI.foco['g:'+u.id]='c'+G.indexOf('negra')}else if(e.gelo>0){B.guia={t:'Falta '+(e.geloMax-e.gelo)+' floco. Desenhe bem por cima da linha.'}}else B.guia={t:'Encha os flocos com Geada para congelar.'}},
+  dupla(B,u){if(u.id==='claudia'&&!B.dd){B.dd=1;B.guia={t:'O Coice da Claudia quebra congelados.'}}else if(!B.de){B.de=1;B.guia={t:'As duas atacam em fila. Depois, apare.'}}else B.guia=null},
+  chefe(B,u){if(!B.dc){B.dc=1;B.guia={t:'Luz e umbra cheias: solte a PENUMBRA.'}}else if(B.b.inimigos.some(e=>e.carga)){B.guia={t:'Ele está carregando! Congele antes do turno dele.'}}else B.guia=null},
+  baleia(B,u){if(u.id==='baleia'&&!B.dm){B.dm=1;B.guia={t:'Baleia molha: o próximo floco vale 2.'}}else if(!B.dn){B.dn=1;B.guia={t:'Couraça: congele primeiro, quebre depois.'}}else B.guia=null},
+  vael(B,u){if(!B.dv){B.dv=1;B.guia={t:'Vaelroot tem três estações.'}}else B.guia=null},
+  arauto(B,u){if(!B.da){B.da=1;B.guia={t:'Os golpes ecoam: apare duas vezes.'}}else B.guia=null},
+  nyx(B,u){if(!B.dy){B.dy=1;B.guia={t:'Quando ela carregar, congele ou use Veto.'}}else B.guia=null},
+  vorth(B,u){if(!B.dx){B.dx=1;B.guia={t:'Dano inteiro só congelado ou na PENUMBRA.'}}else B.guia=null},
 };

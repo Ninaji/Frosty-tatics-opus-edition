@@ -2,11 +2,11 @@
 // Quem estiver na vez solta o seu. Nao gasta a vez. Todos abrem a Casca Paradoxal, porque juntam luz e umbra.
 const ULTIMOS={
   frosty:{nome:'Everfrost Breaker',pre:'Técnica suprema!',grito:['EVERFROST','BREAKER!'],tg:.88,dv:0,cena:1.5,desc:'Desenhe a constelação de glifos num traço só. Fere e congela todos.',im:'i_penumbra',fx:.52,fy:.3,c:'#8a5cff',
-    fala:[[0,'Runas de luz, gravem-se nesta sombra.']],dica:'DESENHE a constelação sem soltar',tecla:'Teclado: setas ou WASD na direção do traço'},
+    fala:[[0,'Runas de luz, gravem-se nesta sombra.']],dica:'Desenhe sem soltar',tecla:'Setas na direção do traço'},
   claudia:{nome:'Royal Cavalry Charge',pre:'Golpe final!',grito:['ROYAL CAVALRY','CHARGE!'],tg:.82,dv:0,cena:1.9,desc:'Desenhe o kanji do rei e risque a investida. O cavalo QUEBRA tudo no fim.',im:'i_investida',fx:.45,fy:.3,gx:.4,gr:.565,gy:.24,c:'#ffb060',
-    fala:[[.25,'N-não é por sua causa que eu tô chamando, tá?'],[3.8,'Vem, parceiro!']],dica:'DESENHE o rei e solte a investida',tecla:'Teclado: setas ou WASD na direção do traço'},
+    fala:[[.25,'N-não é por sua causa que eu tô chamando, tá?'],[3.8,'Vem, parceiro!']],dica:'Desenhe o rei',tecla:'Setas na direção do traço'},
   baleia:{nome:'Gira-Gira Tea Maelstrom',pre:'Golpe final!',grito:['GIRA-GIRA','TEA MAELSTROM!'],tg:.95,dv:2.85,cena:3.1,desc:'Desenhe o redemoinho de dentro para fora. A maré molha e gela todos, e cura o grupo.',im:'i_mare',fx:.5,fy:.3,c:'#58c8ff',
-    fala:[[0,'Hmm, aguinha...'],[2.85,'Ué? O que eu tava fazendo mesmo?'],[6,'Ah, é!']],dica:'DESENHE o redemoinho, de dentro para fora',tecla:'Teclado: setas ou WASD, acompanhando a curva'},
+    fala:[[0,'Hmm, aguinha...'],[2.85,'Ué? O que eu tava fazendo mesmo?'],[6,'Ah, é!']],dica:'Desenhe de dentro para fora',tecla:'Setas acompanhando a curva'},
 };
 Object.assign(Bat,{
   *ultimo(u){
@@ -18,9 +18,9 @@ Object.assign(Bat,{
     this.legenda=null;v.q(3);this.camEm(v,{d:7,k:1,y:1.7,yaw:-.12,vel:14});const vz=Som.temVoz(u.id+'_2'),tg=vz?U.tg:.5;Som.voz(u.id+'_2');this.grito={im:u.id==='frosty'&&formaLuz()?'i_luz':U.imG||U.im,fx:(UI.retrato&&U.gr)||(U.gx??U.fx),fy:U.gy??U.fy,sai:tg+(vz?.62:.42),pre:U.pre,L:U.grito,c:U.c,k:0,tg,d:tg+(vz?1.75:1.35)};yield* espera(tg);Som.toca('impacto');Gfx.bate(.6);this.clarao(1,1,1,.55);yield* espera(vz?.5:.32);yield* this['fim_'+u.id](u,v,s);
     this.palavra={t:this.nota(s),k:0};yield* anima(.4,k=>{Gfx.u.sat.value=lerp(.62,1.08,k)});v.q(0);yield* this.pausaReacao();const I=this.b.vivos('i');if(I.some(e=>e.congelado))this.aviso(I.every(e=>e.congelado||e.d.degelo)?'Tudo congelado. Hora de QUEBRAR!':'Congelou. Hora de QUEBRAR!',COR.gelo)},
   nota(s){return Traco.faixa(s)[0]},
-  dicaUlt(U,R){UI.t(U.dica,UI.W/2,R?UI.H*.215:92,{s:R?28:34,p:800,al:'center',c:'#fff'});if(UI.teclado())UI.t(U.tecla,UI.W/2,(R?UI.H*.215:92)+30,{s:20,p:700,al:'center',c:U.c==='#8a5cff'?'#d9c8ff':U.c,max:UI.W-30})},
+  dicaUlt(U,R){UI.t(U.dica,UI.W/2,R?UI.H*.215:92,{s:R?28:34,p:800,al:'center',c:'#fff'});if(In.mao==='tecla')UI.t(U.tecla,UI.W/2,(R?UI.H*.215:92)+30,{s:20,p:700,al:'center',c:U.c==='#8a5cff'?'#d9c8ff':U.c,max:UI.W-30})},
   // desenho grande, no meio da tela
-  *jogoUlt(u,v,N,lim,extra){const R=UI.retrato,U=ULTIMOS[u.id];this.jogo={ui:()=>{const D=this.desenho;if(D&&D.fase==='traca')this.dicaUlt(U,R);if(extra)extra(D)}};const D=yield* this.traca('ult',()=>({x:0,y:1,z:0}),v,{N,lim,cx:UI.W/2,cy:UI.H/2});D.fase='some';for(const s of D.N)s.corre=0;return D.total},
+  *jogoUlt(u,v,N,lim,extra){const R=UI.retrato,U=ULTIMOS[u.id],dk='ult:'+u.id,aj=this.ajudaD(dk);this.jogo={ui:()=>{const D=this.desenho;if(D)D.dicaK=dk;if(D&&D.fase==='traca'&&aj)this.dicaUlt(U,R);if(extra)extra(D)}};const D=yield* this.traca('ult',()=>({x:0,y:1,z:0}),v,{N,lim,cx:UI.W/2,cy:UI.H/2});D.fase='some';for(const s of D.N)s.corre=0;if(!this.robo)Dica.conta(dk,D.total>=.5);return D.total},
   // ---- Frosty: a constelacao dos glifos, num risco so. mais glifos acesos, desenho mais rico ----
   *jogo_frosty(u,v){
     const n0=Math.round(5+4*Jogo.brilho),n=n0===6?7:n0,R=UI.retrato,cx=UI.W/2-(R?0:40),cy=UI.H*(R?.52:.53),rx=R?215:250,ry=R?225:200,st=n%2?(n===5?2:n===7?3:4):3,P=[];for(let i=0;i<n;i++){const a=-1.57+i*st*6.283/n;P.push([cx+Math.cos(a)*rx*(1+(i%2?-.12:0)),cy+Math.sin(a)*ry*(1+(i%3===1?-.1:0))])}if(n%2)P.push(P[0].slice());
