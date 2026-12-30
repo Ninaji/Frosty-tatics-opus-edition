@@ -35,7 +35,7 @@ const GOLPES={
   // em dupla: gastam a vez das duas
   carga:{nome:'Carga Glacial',dupla:['frosty','claudia'],custo:3,alvo:'todos',mult:[.8,1.7],gelo:2,quebraFim:1,tipo:'gelo',anim:'investida',desc:'2 flocos em todos, e QUEBRA quem congelar.'},
   gelado:{nome:'Chá Gelado',dupla:['frosty','baleia'],custo:3,alvo:'todos',mult:[.5,.6],gelo:1,curaG:.3,tipo:'gelo',anim:'magia',desc:'2 flocos em todos e cura 30% do grupo.'},
-  servico:{nome:'Serviço de Quarto',dupla:['claudia','baleia'],custo:2,alvo:'um',mult:[.7,.7,1.5],quebraFim:1,molha:1,atrasa:.5,tipo:'fisico',anim:'rabada',desc:'QUEBRA quem está congelado e atrasa o alvo.'},
+  servico:{nome:'Teamwork Orchestration',dupla:['claudia','baleia'],custo:2,alvo:'todos',mult:[.7,1.1],quebraFim:1,molha:1,atrasa:.25,tipo:'fisico',anim:'rabada',desc:'Acerta todos: QUEBRA quem está congelado, molha e atrasa.'},
   banquete:{nome:'Banquete',custo:3,alvo:'aliados',tipo:'cura',anim:'servir',cura:.3,regen:3,revive:.35,ponto:1,desc:'Cura, levanta quem caiu e regenera.'},
 };
 const ITENS={

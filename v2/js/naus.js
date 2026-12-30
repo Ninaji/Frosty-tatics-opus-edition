@@ -39,7 +39,7 @@ Object.assign(Cena,{
     this['nau_'+tipo]({P,k,m,X,Y,B,V,U,pl,rol,enx,cx3,vela,bandeira,plan,J,T_,G,mexe,o});
     m.poe();
     if(P.helice){const[hx,hy,n,r]=P.helice,H=new THREE.Group(),q=new Malha(),b=NAU_P[n],w=19*k;for(let i=0;i<3;i++){const a=i*2.0944,c=Math.cos(a),s=Math.sin(a),p=(e,d)=>[e*w,c*d*k,s*d*k];q.face(b[0],[p(-1,14),p(1,14),p(1,78),p(-1,78)],[U(n,b[1],b[2]+b[4]),U(n,b[1]+b[3],b[2]+b[4]),U(n,b[1]+b[3],b[2]),U(n,b[1],b[2])],T_)}Gfx.scene=H;q.poe();Gfx.scene=G;H.position.set(X(hx),Y(hy),0);G.add(H);mexe.push((t,dt)=>{H.rotation.x+=dt*11})}
-    if(P.anel){const[ax,ay,ar]=P.anel;this.anel3(X(ax),Y(ay),0,ar*k,{yaw:P.anelYaw,em:[x,y,z,f],w:.03*l/8+.05})}
+    if(P.anel){const[ax,ay,ar]=P.anel;this.anel3(X(ax),Y(ay),0,ar*k,{yaw:o.anelYaw??P.anelYaw,em:[x,y,z,f],w:.03*l/8+.05})}
     Gfx.scene=s0;G.scale.x=f;if(o.giro)G.rotation.y=o.giro;G.position.set(x,y,z);s0.add(G);
     const ca=Math.cos(o.giro||0),sa=Math.sin(o.giro||0),mu=(px,py,pz)=>{const a=X(px)*f;return[x+a*ca+pz*sa,y+Y(py),z-a*sa+pz*ca]};
     for(const[px,py,c]of P.luz){const q=mu(px,py,(c?B:0)+.5);this.luzes.push({x:q[0],y:q[1],z:q[2],cor:0xffb060,f:o.apagada?.3:.7,r:4.2,pisca:1})}
@@ -62,7 +62,7 @@ Object.assign(Cena,{
     pl(m,'nT',-B*.35,T_,3,.05);rol('nK',692,425,822,492,0,'x',J);rol('nK',704,340,742,430,0,'y');pl(m,'nK',.02,J,2,.05);pl(m,'nR',B*.35,T_,2,.04);pl(m,'nG',-B*.86,T_,2,.04);
     // mastros, velas, cordame e gurupes
     for(const[n,a,b,y0,y1,mx]of[['nM1',659,690,60,470,674],['nM2',1101,1128,130,470,1114]]){rol(n,a,y0,b,y1,0,'y');pl(m,n,0,T_)}
-    vela('nV1',690,34);vela('nV2',1130,-28);bandeira('nB1');bandeira('nB2');enx('nE1',.04,B*.86);enx('nE2',.04,B*.86);pl(m,'nP',0,T_,4,.03)},
+    vela('nV1',690,34);if(!q.o.semProa)vela('nV2',1130,-28);bandeira('nB1');bandeira('nB2');enx('nE1',.04,B*.86);enx('nE2',.04,B*.86);pl(m,'nP',0,T_,4,.03)},
   nau_lancha(q){const{P,k,m,X,Y,B,pl,rol,enx,cx3,vela,bandeira,J,T_}=q;
     rol('lK',262,1072,372,1132,0,'x',J);rol('lK',282,1000,318,1080,0,'y');pl(m,'lK',.02,J,2,.05);pl(m,'lL',-B*.2,J,3,.03);pl(m,'lS',B*.2,T_,4,.06);
     rol('lM',503,860,524,1166,0,'y');pl(m,'lM',0,T_);vela('lV',516,22);bandeira('lB');enx('lE',.03,B*.8);pl(m,'lW',B*.3,T_,4,.05);const s=70*k;cx3('lX',[640,1117,708,1163],X(674),Y(1163),-B*.1,s,s*.9,s);pl(m,'lG',-B*.86,T_);

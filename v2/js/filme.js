@@ -59,8 +59,8 @@ class Filme{
   *roda(acaba,passo){const B=this.B;B.banner=null;const jg={ui:()=>this.faixas(),info:()=>null};B.jogo=jg;
     try{while(this.t<acaba){const d0=(yield)||0;let k=this.ve;B.jogo=jg;
       if(!this.tr&&this.tI<this.QT.length-1&&this.t>=this.QT[this.tI+1]){this.tI++;Som.abafa(true);this.tr=B.traca(this.g,()=>({x:0,y:1.3,z:0}),this.v,{N:this.riscos(this.tI),cor:this.cores[this.tI]});this.tr.next();if(B.desenho)B.desenho.dicaK=this.dk}
-      if(this.tr){k=.05;const r=this.tr.next(d0);Gfx.u.sat.value=.8;if(r.done){const D=r.value;this.n[this.tI]=D.total;D.fase='some';D.N[0].corre=0;D.k=0;this.tr=null;Som.abafa(false);Gfx.u.sat.value=1.08;Gfx.bate(.1+.2*D.total);if(this.feito)this.feito(this.tI,D.total)}}
-      const dt=d0*k*this.slo;this.t+=dt;this.bar=this.t<this.fim?clamp(this.bar+d0*3,0,1):Math.max(0,this.bar-d0*3);Gfx.u.faixa.value=lerp(.16,.42,this.bar);passo(this.t,dt,d0)}}
+      if(this.tr){k=.05;const r=this.tr.next(d0);Gfx.u.sat.value=.8;if(r.done){const D=r.value;this.n[this.tI]=D.total;D.fase='some';for(const q of D.N)q.corre=0;D.k=0;this.tr=null;Som.abafa(false);Gfx.u.sat.value=1.08;Gfx.bate(.1+.2*D.total);if(this.feito)this.feito(this.tI,D.total)}}
+      let dt=d0*k*this.slo;if(this.tr&&this.ate)dt=Math.max(0,Math.min(dt,this.ate[this.tI]-this.t));this.t+=dt;this.bar=this.t<this.fim?clamp(this.bar+d0*3,0,1):Math.max(0,this.bar-d0*3);Gfx.u.faixa.value=lerp(.16,.42,this.bar);passo(this.t,dt,d0)}}
     finally{if(this.n.length&&!B.robo)Dica.conta(this.dk,this.n.reduce((a,c)=>a+c,0)/this.n.length>=.5);Gfx.u.faixa.value=.16;B.jogo=null;B.notaAt=null;Som.abafa(false);Gfx.u.sat.value=1.08}}
 }
 // cor da poeira de cada chao
