@@ -11,10 +11,10 @@ const Capa={
     else if(this.est==='toca'){if(v.currentTime===this.ult)this.trav+=dt;else{this.trav=0;this.ult=v.currentTime}if(v.ended||v.duration&&v.currentTime>v.duration-.06||this.trav>1.2){this.est='funde';this.f=0;try{v.pause()}catch(e){}}}
     else if(this.est==='funde'&&(this.f+=dt/.9)>=1){this.est='parado';this.parou=this.t}
   },
-  para(){this.est='parado';if(this.m0<0)this.m0=this.t;this.parou=this.t},
+  para(){if(this.est==='espera')this.m0=this.t;this.est='parado';this.parou=this.t},
   // tempo desde que a cena apareceu; o letreiro entra antes do menu
-  k(){return this.m0<0?-1:this.t-this.m0},
-  pula(){if(this.m0>=0)this.m0=Math.min(this.m0,this.t-3)},
+  k(){return this.est==='espera'?-1:this.t-this.m0},
+  pula(){if(this.est!=='espera')this.m0=Math.min(this.m0,this.t-3)},
   // em pe, o corte fica em volta da Frosty e da lua; deitado, os pes ficam logo acima do menu
   lugar(W,H,R){let z,x,y;if(R){z=W/912;x=-534*z;y=H*.105}else{z=Math.max(W/1920,H/1080);x=(W-1920*z)*(W<1100?.46:.5);y=clamp(H-132-857*z,H-1080*z,0)}return{z,x,y,p:(a,b)=>[x+a*z,y+b*z]}},
   desenha(W,H,R){
