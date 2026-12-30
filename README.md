@@ -29,6 +29,7 @@ Na luta, o que você escolhe entra na fila (X ou o botão Desfazer tira a últim
 - `js/kanji.js`: traços, leitura e significado de cada kanji, e o hiragana. 
 - `js/pecas.js`, `js/pecas-dados.js`: personagens montadas em peças e animadas no pixel da arte.
 - `js/capa.js`: tela de título em movimento.
+- `js/abertura.js`: abertura em vídeo da jornada nova (`vid/abertura.mp4`).
 - `js/ultimos.js`: o golpe máximo de cada uma.
 - `js/vozes.js`: frases da luta e a lista de falas gravadas.
 - `js/batalha.js`, `js/batui.js`: animação e interface da luta.
