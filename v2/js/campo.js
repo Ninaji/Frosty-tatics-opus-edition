@@ -59,7 +59,7 @@ const Campo={
     if(d.t==='obj'&&d.monta){const B=new Malha();d.monta(B,x,z,this);B.poe()}
     this.ents.push(e);return e},
   solta(B,x,z){const G=new THREE.Group(),S=Gfx.scene,n=S.children.length;B.poe();for(const m of S.children.slice(n)){G.add(m)}G.position.set(x,0,z);S.add(G);return G},
-  tira(e){e.fora=true;if(e.a)e.a.s.some();if(e.s)e.s.some();if(e.m)Gfx.scene.remove(e.m);this.ents=this.ents.filter(q=>q!==e)},
+  tira(e){e.fora=true;if(e.poca){Gfx.scene.remove(e.poca);e.poca=null}if(e.lz)e.lz.f=0;if(e.a)e.a.s.some();if(e.s)e.s.some();if(e.m)Gfx.scene.remove(e.m);this.ents=this.ents.filter(q=>q!==e)},
   ent(c){return this.ents.find(e=>e.c===c)},
   // ---- gelo no mapa ----
   congela(x,z,quieto){const pil=[[x,z]],visto=new Set(),L=this.L;let n=0;while(pil.length){const[i,j]=pil.shift(),k=i+','+j;if(visto.has(k)||j<0||i<0||j>=this.h||i>=this.w||L[j][i]!=='f')continue;visto.add(k);L[j][i]='g';const d=n++*(quieto?0:.045);const g=new THREE.PlaneGeometry(1.16,1.16),m=new THREE.MeshLambertMaterial({map:Gfx.tex('t_gelo',1),color:0xe8f6ff});const u=g.attributes.uv;for(let q=0;q<4;q++)u.setXY(q,(i+u.getX(q)*1.16)*.3,(j-u.getY(q)*1.16)*.3);const M=new THREE.Mesh(g,m);M.rotation.x=-Math.PI/2;M.rotation.z=(hash(i,j)-.5)*.14;M.position.set(i+.5,-.05+hash(i,j)*.02,j+.5);M.receiveShadow=true;Gfx.scene.add(M);if(!quieto){M.scale.setScalar(.001);let t=-d;const f=dt=>{t+=dt;if(t>0){const s=easeBack(Math.min(1,t/.3));M.scale.setScalar(Math.max(.001,s));if(t-dt<=0){Gfx.neveFina(i+.5,.2,j+.5,7);Gfx.caco(i+.5,.1,j+.5,2,.35)}if(t>.32)Gfx.anim.splice(Gfx.anim.indexOf(f),1)}};Gfx.anim.push(f)}
