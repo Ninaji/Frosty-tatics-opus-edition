@@ -41,7 +41,7 @@ void main(){vec2 u=v;
   passa(m,alvo){this.tela.material=m;this.r.setRenderTarget(alvo);this.r.render(this.cenaT,this.camT)},
   borra(de,p,q,n,k){let s=de;for(let i=0;i<n;i++){this.mBor.uniforms.a.value=s.texture;this.mBor.uniforms.d.value.set((1+i*.6)*k/p.width,0);this.passa(this.mBor,q);this.mBor.uniforms.a.value=q.texture;this.mBor.uniforms.d.value.set(0,(1+i*.6)*k/p.height);this.passa(this.mBor,p);s=p}},
   desenha(){
-    const R=this.r,U=this.u;R.setRenderTarget(this.A);R.render(this.scene,this.cam);
+    const R=this.r,U=this.u;if(!this.quente)this.aquece();R.setRenderTarget(this.A);R.render(this.scene,this.cam);
     this.borra(this.A,this.B1,this.B2,this.q?2:1,1);this.mClaro.uniforms.a.value=this.A.texture;this.passa(this.mClaro,this.G1);this.borra(this.G1,this.G1,this.G2,this.q?3:2,1.2);
     U.a.value=this.A.texture;U.b.value=this.B1.texture;U.g.value=this.G1.texture;U.t.value=this.t%100;this.passa(this.mFim,null);
   },
@@ -63,7 +63,12 @@ void main(){vec2 u=v;
   anim:[],neb:null,nebV:new THREE.Vector2(18,42),
   projeta(x,y,z){const p=new V3(x,y,z).project(this.cam);return{x:(p.x*.5+.5)*UI.W,y:(.5-p.y*.5)*UI.H,z:p.z}},
   // ---- cena ----
-  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>x.dispose())})}this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1],this.cacos);this.pLimpa();this.fxs=[]},
+  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>this.larga(x))})}this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1],this.cacos);this.pLimpa();this.fxs=[];this.quente=0},
+  // quando o ultimo material de um programa morre, a placa de video joga o programa fora e compila de novo na vez seguinte: era a engasgada.
+  // por isso fica guardado um material de cada programa; o efeito de golpe e aquecido a cada cena, antes do primeiro quadro, porque depende das luzes
+  progs:new Map(),fica:new Set(),larga(m){const P=this.r&&this.r.properties&&this.r.properties.get(m).programs;if(P&&P.forEach)P.forEach((p,k)=>{if(!this.progs.has(k)){this.progs.set(k,m);this.fica.add(m)}});if(!this.fica.has(m))m.dispose()},
+  aquece(){if(this.quente||!this.A)return;this.quente=1;const f=this.fxs;this.fxs=[];this.corte(0,0,0);this.onda(0,0,0);this.feixe(new V3(0,0,0),new V3(1,0,0));this.arcoEspada({s:{h:1},px:0,y:0,z:0},{arco:{a0:0,k:0,r:1},a1:90,H:1,mao:()=>[0,0]});
+    const R=this.r,a=R.getRenderTarget();for(const x of this.fxs){x.M.visible=true;x.M.frustumCulled=false}R.setRenderTarget(this.A);R.render(this.scene,this.cam);R.setRenderTarget(a);for(const x of this.fxs){this.scene.remove(x.M);if(!x.M.geometry.fixa)x.M.geometry.dispose();this.larga(x.M.material)}this.fxs=f},
   luz(o){ // ambiente, sol e neblina
     const S=this.scene;S.background=new THREE.Color(o.fundo);this.neb=[o.n0||18,o.n1||42];S.fog=new THREE.Fog(o.neb||o.fundo,...this.neb);this.hemi=new THREE.HemisphereLight(o.ceu,o.chao,o.amb);S.add(this.hemi);
     const L=this.sol=new THREE.DirectionalLight(o.sol,o.solF);this.solDir=new V3(...(o.dir||[-7,13,6]));L.castShadow=true;L.shadow.mapSize.set(this.q>1?2048:1024,this.q>1?2048:1024);const c=L.shadow.camera,e=o.area||13;c.left=-e;c.right=e;c.top=e;c.bottom=-e;c.near=1;c.far=40;L.shadow.bias=-.0012;L.shadow.normalBias=.03;L.shadow.radius=3;S.add(L,L.target);
@@ -167,7 +172,7 @@ Object.assign(Gfx,{
     const M=new THREE.Mesh(this.geoMancha,m);M.position.copy(a).lerp(b,.5);M.renderOrder=8;this.scene.add(M);const dir=b.clone().sub(a).normalize();this.fxs.push({M,t:0,d:o.dur||.4,f:u=>{m.uniforms.p.value=u;m.uniforms.t.value=this.t;const z=this.cam.position.clone().sub(M.position).normalize(),y=z.clone().cross(dir).normalize();z.copy(dir).cross(y);const B=new THREE.Matrix4().makeBasis(dir,y,z);M.quaternion.setFromRotationMatrix(B);M.scale.set(L/2,(o.larg||.6),1)}});
   },
   fxPasso(dt){
-    for(let i=this.fxs.length-1;i>=0;i--){const f=this.fxs[i];f.t+=dt;if(f.t<0)continue;f.M.visible=true;if(f.t>=f.d){this.scene.remove(f.M);if(!f.M.geometry.fixa)f.M.geometry.dispose();f.M.material.dispose();this.fxs.splice(i,1)}else f.f(f.t/f.d)}
+    for(let i=this.fxs.length-1;i>=0;i--){const f=this.fxs[i];f.t+=dt;if(f.t<0)continue;f.M.visible=true;if(f.t>=f.d){this.scene.remove(f.M);if(!f.M.geometry.fixa)f.M.geometry.dispose();this.larga(f.M.material);this.fxs.splice(i,1)}else f.f(f.t/f.d)}
     const C=this.cacos,D=this._d||(this._d=new THREE.Object3D());let n=0;for(let i=this.cs.length-1;i>=0;i--){const c=this.cs[i];c.t+=dt;if(c.t>c.v){this.cs.splice(i,1);continue}c.vy-=17*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;if(c.y<.08){c.y=.08;c.vy*=-.42;c.vx*=.65;c.vz*=.65;c.wx*=.6;c.wy*=.6}c.rx+=c.wx*dt;c.ry+=c.wy*dt;D.position.set(c.x,c.y,c.z);D.rotation.set(c.rx,c.ry,0);const s=c.s*Math.min(1,(c.v-c.t)*3);D.scale.set(s,s,s);D.updateMatrix();C.setMatrixAt(n++,D.matrix)}C.count=n;C.instanceMatrix.needsUpdate=true;
   },
   // ---- receitas de efeito ----

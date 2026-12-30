@@ -4,11 +4,11 @@ JRPG da Frosty em português. História completa, "O Segundo Congelado", mais o 
 
 ## Rodar
 
-Não tem etapa de build. Sirva a pasta por qualquer servidor estático e abra no navegador:
+Jogue em https://ninaji.github.io/Frosty-tatics-opus-edition/
+
+Não tem etapa de build. Para rodar no seu computador, sirva a pasta por qualquer servidor estático e abra no navegador:
 
     python3 -m http.server 8000
-
-Para o GitHub Pages, publique o conteúdo desta pasta na raiz do branch escolhido. O arquivo `.nojekyll` já está aqui.
 
 ## Controles
 
@@ -26,8 +26,8 @@ Na luta, o que você escolhe entra na fila (X ou o botão Desfazer tira a últim
 - `js/data.js`: heroínas, golpes, árvore de glifos, inimigos e lutas. É aqui que se mexe no balanço.
 - `js/core.js`: regras do combate e a fila de ações, sem tela.
 - `js/traco.js`: o golpe desenhado, a nota do traço, a defesa por corte e o rewind. O desenho de cada golpe está em `DESENHOS`.
-- `js/kanji.js`: traços, leitura e significado de cada kanji, e o hiragana. Gerado por `tools/kanji.py`.
-- `js/pecas.js`, `js/pecas-dados.js`: personagens montadas em peças e animadas no pixel da arte. Dados gerados por `tools/pecas.py`.
+- `js/kanji.js`: traços, leitura e significado de cada kanji, e o hiragana. 
+- `js/pecas.js`, `js/pecas-dados.js`: personagens montadas em peças e animadas no pixel da arte.
 - `js/capa.js`: tela de título em movimento.
 - `js/ultimos.js`: o golpe máximo de cada uma.
 - `js/vozes.js`: frases da luta e a lista de falas gravadas.
@@ -37,7 +37,6 @@ Na luta, o que você escolhe entra na fila (X ou o botão Desfazer tira a últim
 - `js/telas.js`: diálogo, menus, árvore de glifos, título e Ecos sem Fim.
 - `js/gfx.js`, `js/cena.js`: three.js, pós-processamento e cenários.
 - `js/plat.js`: carregamento, entrada e som.
-- `tools/`: gerador da trilha (`musica.py`), dos efeitos (`efeitos.py`), recorte das folhas (`atlas.py`, `heroinas.py`, `umbra.py`, `glifos.py`), pixel art (`pixel.py`, `mapa.py`, `luta_pixel.py`, `pecas.py`), espadas (`espadas.py`), simulador de balanço (`sim.js`) e os robôs que jogam o jogo inteiro (`passeio.js`, `maos.js`). Nada disso é preciso para jogar.
 
 Para trocar uma voz, substitua o arquivo em `snd/voz/` pelo mesmo nome: `<heroína>_1.mp3` é a chamada e `<heroína>_2.mp3` é o grito do golpe.
 
