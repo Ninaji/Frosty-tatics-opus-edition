@@ -4,12 +4,12 @@ const Hist={
   roda:false,cx:null,im:null,preto:0,
   vai(f){if(this.roda)return;this.roda=true;this.pula=false;Cor.roda((function*(){yield* f();Hist.roda=false;Hist.pula=false;Hist.cx=null;Campo.camO=null})())},
   // ---- fala ----
-  *diz(q,t,o={}){if(this.pula&&!o.fica)return;const c=this.cx={q,t,k:0,o,nome:o.nome||NOMES[q]||''};let bl=0;const v={frosty:1.15,claudia:1.12,baleia:1.28,cavalo:.55,rodape:1.9,nyx1:.95,nyx2:.72,nyx3:1,lia:1.5,abel:.7,brasa:.85,odalia:.9,vaelroot:.6,arauto:.5,vorthrax:.4}[q]||1,vel=Jogo.cfg.rapido?140:58;
+  *diz(q,t,o={}){if(this.pula&&!o.fica)return;t=trad(t);const c=this.cx={q,t,k:0,o,nome:o.nome||NOMES[q]||''};let bl=0;const v={frosty:1.15,claudia:1.12,baleia:1.28,cavalo:.55,rodape:1.9,nyx1:.95,nyx2:.72,nyx3:1,lia:1.5,abel:.7,brasa:.85,odalia:.9,vaelroot:.6,arauto:.5,vorthrax:.4}[q]||1,vel=Jogo.cfg.rapido?140:58;
     while(1){const dt=(yield)||0;const n0=Math.floor(c.k);c.k=Math.min(t.length,c.k+dt*vel);if(Math.floor(c.k)>n0&&(bl-=1)<=0&&/[a-zà-ú]/i.test(t[n0]||'')){bl=3;Som.toca('fala',{tom:v,vol:.3,varia:.12})}
       if(this.pula)break;if(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)||Bat.robo){if(c.k<t.length&&!Bat.robo)c.k=t.length;else{Som.toca('mover',{vol:.4});break}}}
     this.cx=null},
-  *narra(t,o={}){if(this.pula)return;this.nt={t,k:0,o};let p=0;while(1){p+=(yield)||0;this.nt.k=p;if(this.pula||Bat.robo&&p>.1)break;if(p>.5&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break;if(p>(o.d||2.4+t.length*.055))break}this.nt=null},
-  *escolha(q,t,ops){const c=this.cx={q,t,k:t.length,o:{},nome:NOMES[q]||'',ops,r:null};UI.foco.escolha='e0';if(Bat.robo){this.cx=null;return Bat.robo.escolhe?Bat.robo.escolhe(t):0}while(c.r==null)yield;this.cx=null;return c.r},
+  *narra(t,o={}){if(this.pula)return;t=trad(t);this.nt={t,k:0,o};let p=0;while(1){p+=(yield)||0;this.nt.k=p;if(this.pula||Bat.robo&&p>.1)break;if(p>.5&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break;if(p>(o.d||2.4+t.length*.055))break}this.nt=null},
+  *escolha(q,t,ops){t=trad(t);const c=this.cx={q,t,k:t.length,o:{},nome:NOMES[q]||'',ops,r:null};UI.foco.escolha='e0';if(Bat.robo){this.cx=null;return Bat.robo.escolhe?Bat.robo.escolhe(t):0}while(c.r==null)yield;this.cx=null;return c.r},
   *fade(a,d=.45){const p=this.preto;yield* anima(this.pula?.05:d,k=>{this.preto=lerp(p,a,k)})},
   *imagem(n,o={}){this.im=n?{n,k:0,a:0,o}:null;if(n)yield* anima(this.pula?.05:.8,k=>{if(this.im)this.im.a=k})},
   *some_im(){if(this.im){const i=this.im;yield* anima(this.pula?.05:.6,k=>{i.a=1-k});this.im=null}},

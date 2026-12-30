@@ -1,6 +1,6 @@
 // Estado da jornada e gravacao.
 const Jogo={
-  cfg:{dif:'normal',tempo:'normal',calmo:false,musica:.7,efeito:.9,voz:1,q:2,treme:1},
+  cfg:{dif:'normal',tempo:'normal',calmo:false,musica:.7,lingua:'pt',efeito:.9,voz:1,q:2,treme:1},
   // runas: as achadas pelo mundo (acendem de graca). glifos: os que a pessoa acendeu com tracos
   novo(){Object.assign(this,{membros:[{id:'frosty',hp:null,runas:[],forja:0}],xp:0,estil:0,itens:{pocao:3,brasa:1,cha:1},max_:{pocao:3,brasa:1,cha:1},runas:[],glifos:[],flags:{lutas:0},branca:0,negra:0,cont:{quebras:0,aparou:0},mapa:'sopro',em:null,tempoT:0})},
   herois(){return this.membros},heroi(id){return this.membros.find(m=>m.id===id)},

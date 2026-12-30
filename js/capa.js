@@ -35,7 +35,7 @@ const Capa={
   letreiro(W,H,R){
     const X=UI.x,im=Gfx.imgs.k_logo,L=this.lugar(W,H,R),chifre=L.p(960,412)[1],lh=R?Math.min(W*.93/this.LW,chifre-14):Math.min(chifre-16,H*.375),lw=lh*this.LW,x=R?(W-lw)/2:L.p(960,0)[0]-lw*.575,y=R?chifre-10-lh:Math.max(6,chifre-8-lh),k=this.est==='parado'&&this.m0===0?this.k()+.9:this.k(),e=easeOut(clamp((k-1)/.7,0,1));if(e<=0)return;
     const c=x+lw*.575,d=y+lh*.42,g=X.createRadialGradient(c,d,lh*.1,c,d,lh*.8);g.addColorStop(0,`rgba(6,16,58,${.5*e})`);g.addColorStop(.6,`rgba(6,16,58,${.3*e})`);g.addColorStop(1,'rgba(6,16,58,0)');X.fillStyle=g;X.fillRect(c-lh,d-lh,lh*2,lh*2);
-    const z=1.14-.14*e;X.save();X.globalAlpha=e;X.translate(x+lw/2,y+lh/2);X.scale(z,z);X.drawImage(im,-lw/2,-lh/2,lw,lh);X.restore();
+    const z=1.14-.14*e;X.save();X.globalAlpha=e;X.translate(x+lw/2,y+lh/2);X.scale(z,z);X.drawImage(im,-lw/2,-lh/2,lw,lh);const en=Lingua.en&&Gfx.imgs.k_logo_en;if(en)X.drawImage(en,lw*(310/1200-.5),lh*(603/698-.5),lw*812/1200,lh*47/698);X.restore();
     // a lamina pega luz uma vez quando o letreiro assenta, e de novo a cada tanto
     const s=((k-1.7)%9)/.9;if(k>1.7&&s<1&&s>0){const u=x+lw*(.24+.74*s),v=y+lh*.405,r=lh*.17,q=X.createRadialGradient(u,v,0,u,v,r);q.addColorStop(0,'rgba(220,242,255,.75)');q.addColorStop(.25,'rgba(140,205,255,.35)');q.addColorStop(1,'rgba(90,160,255,0)');X.save();X.globalCompositeOperation='lighter';X.fillStyle=q;X.fillRect(u-r,v-r*.55,r*2,r*1.1);X.restore()}}
 };

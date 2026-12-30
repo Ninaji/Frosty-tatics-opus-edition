@@ -1,6 +1,10 @@
 # Frost Tatics: opus 5.6 edition
 
-JRPG da Frosty em português. História completa, "O Segundo Congelado", mais o modo Ecos sem Fim.
+JRPG da Frosty, em português e inglês. História completa, "O Segundo Congelado", mais o modo Ecos sem Fim.
+
+O jogo está em português e em inglês. O botão fica no alto do título e em Opções, troca na hora, e na primeira visita vale a língua do navegador. As vozes são em japonês nas duas.
+
+*Playable in English: use the button at the top of the title screen, or Options.*
 
 ## Rodar
 
@@ -35,6 +39,7 @@ Na luta, o que você escolhe entra na fila (X ou o botão Desfazer tira a últim
 - `js/batalha.js`, `js/batui.js`: animação e interface da luta.
 - `js/campo.js`, `js/mapas.js`: exploração e mapas em texto.
 - `js/historia.js`: roteiro e final.
+- `js/ingles.js`: o jogo em inglês. A chave é o texto em português, então um texto novo só precisa de uma linha ali; frases montadas com números ficam em `EN_R`.
 - `js/telas.js`: diálogo, menus, árvore de glifos, título e Ecos sem Fim.
 - `js/gfx.js`, `js/cena.js`: three.js, pós-processamento e cenários.
 - `js/plat.js`: carregamento, entrada e som.

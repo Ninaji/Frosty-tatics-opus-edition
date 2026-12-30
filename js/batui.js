@@ -21,7 +21,7 @@ Object.assign(Bat,{
   placa(e){
     const v=this.v(e),b0=this.b;if(!v)return;const p=this.pt(v.px,v.y+v.voa+v.alt*1.07*ESTICA,v.z),X=UI.x,ch=e.d.chefe,D=e.d;let w=ch?260:112,x=clamp(p.x-w/2,10,UI.W-w-10),y=Math.max(ch?(UI.retrato?UI.H*.25:104):64,p.y-26);if(ch&&!UI.retrato)y=Math.max(y,this.guia&&this.menu&&this.menu.fase!=='item'?270:104);
     if(ch&&!UI.retrato&&this.banner&&!this.cut&&Math.abs(x+w/2-UI.W/2)<w/2+190)y=Math.max(y,156);
-    if(ch)UI.t(e.nome,x,y-6,{s:25,f:'g',c:'#ffe8d0'});
+    if(ch){const o={s:25,f:'g',c:'#ffe8d0'};UI.t(e.nome,Math.max(6,Math.min(x,UI.W-10-UI.larg(e.nome,o))),y-6,o)}
     UI.barra(x,y,w,ch?13:9,v.hp,['#ff9a90','#d8324a'],{v2:v.hpL,esc:e.escudo/e.hpMax});
     if(e.geloMax){const n=e.geloMax,lado=ch&&!UI.retrato,r=ch?lado?10:11:9,g=r*2+5,x0=x+(lado?w+20:ch?r:w/2-(n-1)*g/2),yy=y+(lado?6:ch?28:23),pul=v.pulsa>0;X.fillStyle='rgba(6,10,32,.62)';UI.forma(x0-r-5,yy-r-3,(n-1)*g+r*2+10,r*2+6,6);X.fill();if(pul)v.pulsa-=UI.dt;const V=b0.acoes.length?this.prev(e):e,vg=V===e?e.gelo:V.congelado?n:Math.max(e.gelo,V.gelo),prev=(this.menu&&this.menu.fase==='alvo'&&this.menu.mira===e?this.previa(this.menu.g,e):0);
       for(let i=0;i<n;i++){const c=e.congelado||i<e.gelo,pf=!c&&i<vg,pr=pf||!c&&i<vg+prev;UI.floco(x0+i*g,yy,r*(pul&&i===e.gelo-1?1+v.pulsa*1.6:1),c||pf||pr&&Math.sin(UI.T*10)>-.2,pr?'#7fc8f0':e.congelado?'#fff':null)}}
@@ -68,7 +68,7 @@ Object.assign(Bat,{
         let rx=x+cw-18;const bz=by;{const by=kj?bz-28:bz,k2=kj&&br&&(D.gelo||D.molha);if(kj)rx=x+(k2?50:22);if(br){UI.martelo(rx-2,by-2,11,pronto?'#fff':'#ffd890');rx-=28}const ng=(D.gelo||0)*(D.mult?D.mult.length-(D.quebraFim?1:0):0);if(ng){if(ng>3||D.alvo==='todos'&&ng>1){UI.t('×'+ng,rx+(kj?20:6),by+7,{s:19,p:800,al:'right',c:COR.gelo});rx-=26;UI.floco(kj?rx+58:rx+2,by,9,true)}else for(let k=0;k<ng;k++)UI.floco(rx-k*20,by,9,true)}else if(D.geloPerf){UI.floco(rx,by,9,false);rx-=24}if(D.molha){X.fillStyle='#8fd8ff';X.beginPath();X.moveTo(rx,by-10);X.quadraticCurveTo(rx+9,by+2,rx,by+8);X.quadraticCurveTo(rx-9,by+2,rx,by-10);X.fill()}
         if(D.cura)kj?UI.t('cura',x+12,by+7,{s:19,p:800,c:COR.bem}):UI.t('cura',x+cw-12,by+7,{s:19,p:800,al:'right',c:COR.bem})}}
       if(ac){if(m.fase==='alvo'&&m.g!==g){m.fase='golpe'}if(off){Som.toca('nao');this.avisos=[{t:'Falta fôlego. Golpes básicos recuperam 1.',c:COR.mal,k:0,d:1.3}]}else this.escolhe(m,g)}});
-    if(foco&&foco!=='@itens'){const w=R?W-20:Math.min(700,W-300);if(!R){UI.painel(18,y0-46,w,38,{fio:0,c:8});UI.t(GOLPES[foco].desc,32,y0-20,{s:21,max:w-28})}else{UI.t(GOLPES[foco].desc,W/2,fy-22,{s:20,al:'center',max:w})}}
+    if(foco&&foco!=='@itens'){const w=R?W-20:Math.min(700,W-300);if(!R){UI.painel(18,y0-46,w,38,{fio:0,c:8});UI.t(GOLPES[foco].desc,32,y0-20,{s:21,max:w-28})}else{const L=UI.linhas(GOLPES[foco].desc,w,{s:20});L.forEach((l,i)=>UI.t(l,W/2,fy-(b.penumbra?34:22)-(L.length-1-i)*23,{s:20,al:'center'}))}}
     if(b.penumbra&&m.fase!=='alvo'){const pw=R?236:290,px=R?W-pw-8:W-16-pw,py=R?fy-24:H-190;if(UI.botao('pen',ULTIMOS[u.id].nome.toUpperCase()+(R||!UI.teclado()?'':'  (C)'),px,py,pw,46,{s:R?20:22})||In.come('c'))m.res={penumbra:1}}
     if(m.fase==='alvo')this.alvos(m,R);
     if(m.fase==='golpe'&&UI.foco.golpes)UI.foco['g:'+u.id]=/^(pen|desf)$/.test(UI.foco.golpes)?'c0':UI.foco.golpes;
