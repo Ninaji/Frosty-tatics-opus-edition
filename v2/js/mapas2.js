@@ -144,6 +144,6 @@ Object.assign(MAPAS,{
 // mureta redonda, com tampo
 function anelP(m,x,z,r0,r1,h,t,o={}){const N=28,P=(i,r,y)=>{const a=i/N*6.2832;return[x+Math.cos(a)*r,y,z+Math.sin(a)*r]},s=.55;for(let i=0;i<N;i++){const u=i*.33*s,v=(i+1)*.33*s;m.face(t,[P(i+1,r1,0),P(i,r1,0),P(i,r1,h),P(i+1,r1,h)],[[v,0],[u,0],[u,h*s],[v,h*s]],o);m.face(t,[P(i,r0,0),P(i+1,r0,0),P(i+1,r0,h),P(i,r0,h)],[[u,0],[v,0],[v,h*s],[u,h*s]],o);m.face(t,[P(i+1,r1,h),P(i,r1,h),P(i,r0,h),P(i+1,r0,h)],[[v,0],[u,0],[u,.4*s],[v,.4*s]],{cor:0xffffff})}}
 // barco simples, de tabua, com mastro e vela enrolada
-function barco(m,x,z,l,pe){const w=pe?1.1:l,d=pe?l:1.7,b={s:.7,cor:0xc09080,costas:1};m.caixa('t_conves',x,-.25,z,w,.42,d,{s:.6,cor:0x9a7060,costas:1});m.caixa('t_tabua',x,.17,z-d/2+.07,w,.2,.12,b);m.caixa('t_tabua',x,.17,z+d/2-.07,w,.2,.12,b);m.caixa('t_tabua',x-w/2+.07,.17,z,.12,.24,d,b);m.caixa('t_tabua',x+w/2-.07,.17,z,.12,.24,d,b);if(!pe){m.caixa('t_tabua',x+.2,.17,z,.14,3.1,.14,{s:.5});m.caixa('t_reboco',x+.2,2.5,z,l*.55,.3,.3,{s:.6,cor:0xf0e6d0,costas:1})}}
+function barco(m,x,z,l,pe){const t=pe?'bote':l>5?'veleiro':'pesca';Cena.nau(x,-.16,z,l,t,{giro:pe?-Math.PI/2:0,flip:t==='pesca'})}
 function objVelaryn(){const c=cap();if(c===1)return!F('reg')?'Registre-se no Bonfire Nexus':!F('aBf')?'Vá às docas, a leste':'Volte ao balcão do Nexus';if(c===2)return!F('baleia')?'A água da casa de chá ficou verde':!F('bBf')?'Desça pelo ralo da praça':'Volte ao balcão do Nexus';return OBJV[c]?OBJV[c]():''}
 const OBJV={};
