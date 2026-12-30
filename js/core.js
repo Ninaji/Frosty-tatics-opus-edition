@@ -2,7 +2,7 @@
 // A cena de batalha (batalha.js) e o simulador (tools/sim.js) usam as mesmas funcoes.
 if(typeof require!=='undefined'&&typeof HEROES==='undefined')Object.assign(globalThis,require('./data.js'));
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DIFS={historia:{nome:'História',hp:.75,atk:.6},normal:{nome:'Normal',hp:1,atk:1},dificil:{nome:'Difícil',hp:1.2,atk:1.35}};
+const DIFS={historia:{nome:'História',hp:.75,atk:.6,acoes:1},normal:{nome:'Normal',hp:1,atk:1,acoes:2},dificil:{nome:'Difícil',hp:1.2,atk:1.35,acoes:3}};
 const FOLEGO_MAX=6,ASA_MAX=5;
 function atributos(id,nivel,runas,forja,luz){
   const b=HEROES[id],k=nivel-1,r=new Set(runas||[]);
@@ -22,6 +22,7 @@ class Batalha{
     if(op.emboscada){this.herois.forEach(h=>h.av*=.35);this.inimigos.forEach(e=>{if(e.geloMax)this.gela(e,1)})}
     if(op.surpresa)this.inimigos.forEach(e=>e.av*=.4);
   }
+  get acoesI(){return this.op.acoes||this.dif.acoes||1} // quantas vezes cada inimigo age na vez dele
   novo(u){return Object.assign({uid:++this.uid,av:0,gelo:0,geloMax:0,congelado:false,escudo:0,molhado:false,preso:0,forca:0,regen:0,provoca:0,vivo:true,usouTeimosia:false},u,{av:10000/u.spd*(.9+this.rng()*.2),vivo:u.hp>0})}
   entra(id,adj){
     const d=typeof id==='string'?INIMIGOS[id]:id,k=this.nivel-1,e=this.novo({lado:'i',id:d.idBase||id,d,nome:d.nome,hpMax:0,hp:1,atk:d.atk*(d.chefe?1:1+.13*k)*(nivelBase(this.nivel))*this.dif.atk*(1-(this.op.alivio||0)),def:d.def,spd:d.spd,runas:new Set(),passo:0,geloMax:d.gelo,resfria:0,escudoC:!!d.escudoC});
@@ -146,17 +147,25 @@ class Batalha{
     if(id==='baleia')for(const h of this.herois){if(!h.vivo){h.vivo=true;h.hp=Math.round(h.hpMax*(.25+.3*s));h.av=10000/h.spd;ev.push({t:'levantou',u:h})}else{const c=Math.round(Math.min(h.hpMax-h.hp,h.hpMax*(.28+.37*s)));h.hp+=c;ev.push({t:'cura',u:h,v:c});h.escudo=Math.max(h.escudo,Math.round(h.hpMax*.1))}h.regen=Math.max(h.regen,2)}
     return ev}
   // ---- inimigos ----
-  decide(e){ // escolhe o ataque. devolve {a, alvos, carregando}
-    if(e.congelado)return{descongela:1};
-    if(e.carga){const a=e.carga;e.carga=null;return{a,alvos:this.mira(e,a),solta:1}}
-    const L=e.d.at;let i;
+  // a vez inteira do inimigo: uma lista de acoes, escolhidas de antemao para a guarda virar uma linha so.
+  // congelado, ele gasta uma acao descongelando. {a, alvos, carregando | solta | descongela}
+  planeja(e){const n=this.acoesI,P=[];if(e.congelado)P.push({descongela:1});while(P.length<n)P.push(this.decide(e,P));return P}
+  decide(e,P){
+    const ja=f=>P.some(f);if(e.carga&&!ja(d=>d.solta||d.descongela)){const a=e.carga;return{a,alvos:this.mira(e,a),solta:1}}
+    const L=e.d.at,ruim=a=>a.carga?ja(d=>d.carregando||d.solta):!a.t.length&&ja(d=>d.a&&!d.a.t.length);let i;
     if(e.d.ordem){i=e.d.ordem[e.passo%e.d.ordem.length]}else i=this.rng()<.6?0:Math.floor(this.rng()*L.length);
     e.passo++;let a=L[i];
     if(a.alvo==='cura'&&!this.vivos('i').some(x=>x.hp<x.hpMax*.75))a=L[0];
     if(a.alvo==='escudo'&&!this.vivos('i').some(x=>!x.escudo))a=L[0];
-    if(a.carga){e.carga=a;return{a,carregando:1}}
+    if(ruim(a))a=L.find(x=>x.t.length&&!x.carga)||L[0];
+    if(a.carga)return{a,carregando:1};
     return{a,alvos:this.mira(e,a)};
   }
+  // chegou a hora da acao: a carga vale a partir daqui, e quem caiu troca de alvo. devolve false se nao ha o que fazer
+  comeca(e,d){
+    if(!e.vivo||this.estado())return false;if(d.descongela)return true;
+    if(d.carregando){e.carga=d.a;return true}if(d.solta)e.carga=null;
+    d.alvos=d.alvos.filter(x=>x&&x.vivo);if(!d.alvos.length)d.alvos=this.mira(e,d.a).filter(x=>x);return d.alvos.length>0}
   mira(e,a){
     if(a.alvo==='todos')return this.vivos('h');
     if(a.alvo==='cura'){const v=this.vivos('i').sort((x,y)=>x.hp/x.hpMax-y.hp/y.hpMax);return[v[0]]}

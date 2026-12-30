@@ -122,15 +122,22 @@ Object.assign(Bat,{
 Object.assign(Traco,{
   V:640, // velocidade da ponta, em pixels por segundo
   jan(){const m=Jogo.cfg.tempo;return m==='generoso'?{p0:.15,p1:.12,b0:.34,b1:.19}:{p0:.1,p1:.085,b0:.23,b1:.13}},
-  // cada golpe tem sempre o mesmo caminho, para dar para aprender; as vezes comeca de baixo. m: marca no meio do trecho; o risco chega de lado, vindo do inimigo
-  defesa(a,pos){const q0=pos(),p=Gfx.projeta(q0.x,q0.y,q0.z),r=semente(a.nome),R=UI.retrato,A=this.area(),T=a.t.slice(),n=T.length,L=(a.alvo==='todos'?186:n>4?150:166)*(R?.84:1),lado=r()<.5?-1:1;let v=Math.random()<.5?-1:1;const C=[[0,0]];
-    for(let i=0;i<n;i++){const f=n>1?.46+r()*.32:(r()-.5)*1.1,l=L*(.92+r()*.2),u=C[i];C.push([u[0]+lado*Math.sin(f)*l,u[1]+v*Math.cos(f)*l]);v=-v}
+  // cada golpe tem sempre o mesmo caminho, para dar para aprender; as vezes comeca de baixo. m: marca no meio do trecho; o risco chega de lado, vindo do inimigo.
+  // S: um ataque, ou varios seguidos. Varios viram uma linha so: o fim de um e o comeco do outro
+  defesa(S,pos){S=Array.isArray(S)?S:[S];const q0=pos(),p=Gfx.projeta(q0.x,q0.y,q0.z),R=UI.retrato,A=this.area(),T=[],pt=[],n=S.reduce((s,a)=>s+a.t.length,0),F=[],Le=[],G=[],FI=[];let lado=1,t0=0;
+    S.forEach((a,j)=>{const r=semente(a.nome),m=a.t.length,L=(a.alvo==='todos'?186:n>4?150:166)*(R?.84:1),l0=r()<.5?-1:1;if(!j)lado=l0;
+      // entre um ataque e outro sobra tempo para ler o proximo: o mesmo aviso de sempre, sem a parte parada
+      const d=j?T[T.length-1]+Math.max(clamp(a.t[0]*.72,.56,.86),a.finta?a.t[0]-a.finta+.22:0)-a.t[0]:0;
+      for(let i=0;i<m;i++){F.push(n>1?.46+r()*.32:(r()-.5)*1.1);Le.push(L*(.92+r()*.2));T.push(a.t[i]+d);pt.push(j);G.push(a.carga&&i===m-1?1.5:a.alvo==='todos'?1.3:1)}FI.push(a.finta?a.finta+d:0)});
+    // muitos trechos: o ziguezague fecha para caber na tela sem encolher a altura de cada um
+    const lar=F.reduce((s,f,i)=>s+Math.sin(Math.abs(f))*Le[i],0),max=(A.x1-A.x0-52)*.98,fe=n>1?Math.min(1,max/lar):1;let v=Math.random()<.5?-1:1;const C=[[0,0]];
+    for(let i=0;i<n;i++){const f=n>1?Math.asin(Math.min(1,Math.sin(F[i])*fe)):F[i],u=C[i];C.push([u[0]+lado*Math.sin(f)*Le[i],u[1]+v*Math.cos(f)*Le[i]]);v=-v}
     const X=C.map(c=>c[0]),Y=C.map(c=>c[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),g=26,k=Math.min(1,(A.x1-A.x0-g*2)/(x1-x0||1),(A.y1-A.y0-g*2)/(y1-y0||1)),cx=clamp(p.x-26-(x0+x1)/2*k,A.x0+g-x0*k,A.x1-g-x1*k),cy=clamp(p.y-6-(y0+y1)/2*k,A.y0+g-y0*k,A.y1-g-y1*k),Q=C.map(c=>[cx+c[0]*k,cy+c[1]*k]);
-    const N=T.map((t,i)=>this.trecho({i,T:t,p:Q[i],z:Q[i+1],g:a.carga&&i===n-1?1.5:a.alvo==='todos'?1.3:1},1));if(a.finta)N[0].pulo=Math.max(.2,a.finta);return{T,N}},
+    const N=T.map((t,i)=>{const q=this.trecho({i,T:t,pt:pt[i],p:Q[i],z:Q[i+1],g:G[i]},1);if(!i||pt[i-1]!==pt[i]){const f=FI[pt[i]];if(f)q.pulo=Math.max(.2,f)}return q});return{T,N}},
   // completa um trecho: marca, sentido da mao e angulo do risco (de: 1 vem do inimigo, -1 volta para ele)
   trecho(n,de){const dx=n.z[0]-n.p[0],dy=n.z[1]-n.p[1],l=Math.hypot(dx,dy)||1;n.l=l;n.dx=dx/l;n.dy=dy/l;n.x=(n.p[0]+n.z[0])/2;n.y=(n.p[1]+n.z[1])/2;const v=(n.dy<0?-1:1)*de;n.a=Math.atan2(-n.dx*v,n.dy*v);return n},
   // rewind: o mesmo caminho, do fim para o comeco, com a ponta voltando por onde veio
-  volta(P,f=.8){const U=Math.max(...P.T),h=P.T.length-1,T=P.T.map((t,i)=>.72+(U-P.T[h-i])*f);return{T,N:P.N.map(n=>this.trecho({i:h-n.i,T:T[h-n.i],p:n.z,z:n.p,g:n.g,rew:1},-1)).sort((a,b)=>a.i-b.i)}},
+  volta(P,f=.8){const U=Math.max(...P.T),h=P.T.length-1,T=P.T.map((t,i)=>.72+(U-P.T[h-i])*f);return{T,N:P.N.map(n=>this.trecho({i:h-n.i,T:T[h-n.i],pt:n.pt,p:n.z,z:n.p,g:n.g,rew:1},-1)).sort((a,b)=>a.i-b.i)}},
   // onde a mao de quem segura deve estar em cada instante: na marca quando o risco chega, na emenda entre um e outro
   guia(N,t){const K=[[Math.max(.05,N[0].T-.42),N[0].p]];N.forEach((n,i)=>{K.push([n.T,[n.x,n.y]],[N[i+1]?(n.T+N[i+1].T)/2:n.T+.16,n.z])});if(t<K[0][0])return null;for(let i=1;i<K.length;i++)if(t<K[i][0]){const[a,p]=K[i-1],[b,q]=K[i],u=(t-a)/(b-a);return[lerp(p[0],q[0],u),lerp(p[1],q[1],u),Math.atan2(q[1]-p[1],q[0]-p[0]),Math.hypot(q[0]-p[0],q[1]-p[1])*u]}return null},
   ponta(n,t){const V=this.V,f=n.T-t;if(n.pulo!=null&&f>.34)return -V*(.34+Math.max(0,n.pulo-t)*1.1);return -V*f},
@@ -151,15 +158,17 @@ Object.assign(Bat,{
           ant=r}
         if(!In.ptr.down){baixo=false;ant=null}
         for(const n of N)if(n.q<0&&t>n.T+J.b1){fecha(n,null);if(baixo)preso++}}
-      while(h<P.T.length){const n=N.find(n=>n.i===h);if(n.q<0||t<P.T[h])break;st.segue=h<P.T.length-1;f(h,n.q,n.n);h++}
+      while(h<P.T.length){const n=N.find(n=>n.i===h);if(n.q<0||t<P.T[h])break;st.segue=h<P.T.length-1;if(f(h,n.q,n.n)===true){st.N=N.filter(m=>m.q>=0);st.segue=false;st.fim=1;return P}h++}
     }st.fim=1;return P},
   // o caminho da guarda: todos os trechos ja aparecem, o da vez mais forte; um brilho anda por ele no ritmo certo
-  guarda(D,J){const X=UI.x,L=D.N.filter(n=>n.q<0);if(!L.length)return;const n0=L[0],m=D.N.length>1,ent=clamp(D.t/.16,0,1),cor=n0.rew?COR_TRACO.volta:'255,255,255',v=(p,q)=>{X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()},gume=(x,y,g,r)=>{X.save();X.translate(x,y);X.rotate(g);X.beginPath();X.moveTo(r*1.5,0);X.lineTo(-r*.6,-r);X.lineTo(-r*.6,r);X.closePath();X.fill();X.restore()};X.save();X.lineJoin='round';
-    X.globalAlpha=ent*.66;X.strokeStyle='rgb(5,9,30)';X.lineWidth=26;for(const n of L)v(n.p,n.z);
-    for(let i=L.length-1;i>=0;i--){const n=L[i],vez=!i,f=n.T-D.t,on=vez&&f<J.p0&&f>-J.p1,g=Math.atan2(n.dy,n.dx),c=Math.cos(n.a),s=Math.sin(n.a),r=on?17:vez?13:8;X.globalAlpha=ent*(vez?1:Math.max(.46,.74-i*.1));X.strokeStyle=X.fillStyle=on?'#fff':`rgba(${cor},.85)`;X.lineWidth=on?9:vez?7:4.5;X.setLineDash([9,8]);v(n.p,n.z);X.setLineDash([]);
+  guarda(D,J){const X=UI.x,L=D.N.filter(n=>n.q<0);if(!L.length||D.fim)return;const n0=L[0],m=D.N.length>1,longe=n=>Math.pow(.6,Math.abs((n.pt||0)-(n0.pt||0))),ent=clamp(D.t/.16,0,1),cor=n0.rew?COR_TRACO.volta:'255,255,255',v=(p,q)=>{X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()},gume=(x,y,g,r)=>{X.save();X.translate(x,y);X.rotate(g);X.beginPath();X.moveTo(r*1.5,0);X.lineTo(-r*.6,-r);X.lineTo(-r*.6,r);X.closePath();X.fill();X.restore()};X.save();X.lineJoin='round';
+    X.strokeStyle='rgb(5,9,30)';X.lineWidth=26;for(const n of L){X.globalAlpha=ent*.66*longe(n);v(n.p,n.z)}
+    for(let i=L.length-1;i>=0;i--){const n=L[i],vez=!i,f=n.T-D.t,on=vez&&f<J.p0&&f>-J.p1,g=Math.atan2(n.dy,n.dx),c=Math.cos(n.a),s=Math.sin(n.a),r=on?17:vez?13:8;X.globalAlpha=ent*(vez?1:Math.max(.46,.74-i*.1)*longe(n));X.strokeStyle=X.fillStyle=on?'#fff':`rgba(${cor},.85)`;X.lineWidth=on?9:vez?7:4.5;X.setLineDash([9,8]);v(n.p,n.z);X.setLineDash([]);
       gume(n.z[0]-n.dx*9,n.z[1]-n.dy*9,g,vez?8:6);if(!m)gume(n.p[0]+n.dx*9,n.p[1]+n.dy*9,g+Math.PI,8);
       // a marca: um losango no meio do trecho, onde o risco vai passar
       X.beginPath();X.moveTo(n.x+c*r*1.5,n.y+s*r*1.5);X.lineTo(n.x-s*r,n.y+c*r);X.lineTo(n.x-c*r*1.5,n.y-s*r*1.5);X.lineTo(n.x+s*r,n.y-c*r);X.closePath();X.fillStyle=on?'#fff':'rgb(8,14,44)';X.fill();X.lineWidth=vez?3.5:2.5;X.stroke()}
+    // onde comeca a proxima acao do inimigo
+    for(const n of L)if(n.i&&D.N[n.i-1]&&D.N[n.i-1].pt!==n.pt){const[x,y]=n.p;X.globalAlpha=ent*Math.max(.55,longe(n));X.fillStyle='rgb(8,14,44)';X.strokeStyle='#ffd070';X.lineWidth=3.5;X.beginPath();X.arc(x,y,11,0,7);X.fill();X.stroke()}
     const b=m&&Traco.guia(D.N,D.t);if(b){const l=Math.min(b[3],46);X.globalAlpha=ent;for(const[w,k]of[[17,'rgba(140,222,255,.45)'],[8,'#fff']]){X.lineWidth=w;X.strokeStyle=k;X.lineCap='round';v([b[0]-Math.cos(b[2])*l,b[1]-Math.sin(b[2])*l],b)}}X.restore()},
   riscosUI(dt){const D=this.riscos;if(!D)return;const X=UI.x,J=Traco.jan();X.save();X.lineCap='round';let vivo=0,prox=1;this.guarda(D,J);
     for(const n of D.N){const cor=n.rew?COR_TRACO.volta:COR_TRACO.mal,c=Math.cos(n.a),s=Math.sin(n.a),V=Traco.V,W=15*n.g;
