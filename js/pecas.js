@@ -27,9 +27,10 @@ class Boneco{
   // peca a peca, do fundo para a frente
   monta(){
     const W=this.W,H=this.H,tr=this.du&&this.tp<this.du*this.troca,q=this.D.q[tr?this.de:this.i],t=this.ta*this.ritmo+this.fase,s=Math.sin,fx=this.fx,fy=this.fy,at=this.at,mk=this.mk,gt=this.tomba||this.gira;let b=this.b,bm=this.bm;if(gt){if(!this.tmp){this.tmp=new Uint32Array(W*H);if(bm)this.tmpm=new Uint32Array(W*H)}b=this.tmp;bm=bm&&this.tmpm}b.fill(0);if(bm)bm.fill(0);
-    const cy=Math.round(.75*s(t)+.2+clamp(this.co.x,-3,4)),hy=Math.round(.7*s(t-.7)),A=this.ang-(this.tomba||0)*48,da=q.a!=null?((A-q.a+540)%360+360)%360-180:0;
+    // a cabeca so desce em relacao ao tronco: subindo, abriria um vao no pescoco
+    const cy=Math.round(.75*s(t)+.2+clamp(this.co.x,-3,4)),hy=s(t-.7)>.7?1:0,A=this.ang-(this.tomba||0)*48,da=q.a!=null?((A-q.a+540)%360+360)%360-180:0;
     // a arma no golpe: a vassoura passa por cima da cabeca, a lanca recua e dispara
-    let ga=this.arma.x,dxa=0;if(this.golpe){const e=this.e||0;if(this.id==='baleia')ga=tr?-190*e:190*(1-e);else if(this.id==='claudia')dxa=Math.round(tr?10*Math.min(1,e*3):-9*Math.sin(3.14*e)+4*(1-e))}
+    let ga=this.arma.x,dxa=0;if(this.golpe){const e=this.e||0;if(this.id==='baleia')ga=tr?-190*e:190*(1-e);else if(this.id==='claudia')dxa=Math.round(tr?10*Math.min(1,e*3):10*(1-e)*(1-e))}
     for(const[n,x0,y0,w,h,ax,ay,px0,py0]of q.p){
       let g=0,x=x0+fx,dy=(PERNA.test(n)?0:cy)+fy;const px=px0+fx,y=y0,py=py0;if(CABECA.has(n))dy+=hy;
       switch(n){
