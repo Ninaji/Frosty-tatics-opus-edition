@@ -45,7 +45,7 @@ const Bat={
     
     this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.carimbo=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
     this.mus=op.musica||'luta';this.selos=[];Cena.palco(op.palco);this.vis=new Map();const P=(UI.retrato?EMPE:LADOS.h)[this.b.herois.length-1];this.b.herois.forEach((u,i)=>this.poe(u,P[i]));this.entraInimigos();
-    Gfx.vel=3;Gfx.foca({x:-1,y:2.3,z:0,d:19,yaw:-.16,pitch:.13,fov:30,rolo:0},1);this.on=true;Gfx.u.escuro.value=0;Som.musica(op.musica||'luta',.3);
+    Gfx.vel=3;Gfx.foca({x:-1,y:2.3,z:0,d:19,yaw:-.16,pitch:.13,fov:30,rolo:0},1);this.on=true;Gfx.u.escuro.value=0;Som.musica(this.mus,.3,{em:MUSICAS[this.mus].volta||0});
     this.b.herois.forEach(u=>{const v=this.v(u);if(!u.vivo)return;v.x=v.hx+6;Cor.roda(anima(.55,k=>{v.x=lerp(v.hx+6,v.hx,k)},easeOut))});
     if(op.abre)yield* op.abre(this);else{const n=this.b.inimigos.find(e=>e.d.chefe);this.camBase();yield* espera(.35);if(n){Som.toca('chefe');this.titulo={t:n.nome,k:0};yield* anima(1.7,k=>{this.titulo.k=k},x=>x);this.titulo=null}else if(op.emboscada){this.aviso('Emboscada! Todos começam com 1 floco.',COR.gelo);yield* espera(.6)}else yield* espera(.25)}
     this.camBase();

@@ -47,17 +47,22 @@ const Som={
     const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;
     const c=this.ctx=new AC();this.gm=c.createGain();this.ge=c.createGain();this.gv=c.createGain();const cp=c.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=4;cp.release.value=.18;
     this.fil=c.createBiquadFilter();this.fil.type='lowpass';this.fil.frequency.value=20000;this.gm.connect(this.fil).connect(cp);this.ge.connect(cp);this.gv.connect(cp);cp.connect(c.destination);this.volumes();
-    this.pacote();if(this.quer)this.musica(this.quer);c.resume&&c.resume().catch(()=>{})},
+    this.pacote();if(this.quer)this.musica(this.quer,.8,this.qo);c.resume&&c.resume().catch(()=>{})},
   volumes(){if(!this.ctx)return;this.gm.gain.setTargetAtTime(this.vol.musica*.8,this.ctx.currentTime,.05);this.ge.gain.setTargetAtTime(this.vol.efeito,this.ctx.currentTime,.05);if(this.gv)this.gv.gain.setTargetAtTime(this.vol.voz,this.ctx.currentTime,.05)},
   async carrega(n){if(this.buf[n])return this.buf[n];return this.buf[n]=(async()=>{const a=await this.baixa(n);delete this.cru[n];return this.ctx.decodeAudioData(a)})().catch(()=>null)},
   baixa(n){return this.cru[n]=this.cru[n]||Plat.blob(Raiz.u('snd/'+n+'.mp3')).then(b=>b.arrayBuffer())},
   // baixa tudo em segundo plano; so da para decodificar depois do primeiro toque da pessoa
   async antes(){for(const n of[...EFEITOS,...Object.keys(MUSICAS).map(k=>'m_'+k)])if(!this.buf[n])await this.baixa(n).catch(()=>{delete this.cru[n]})},
   pacote(){for(const n of EFEITOS)this.carrega(n)},
-  async musica(n,fade=.8){this.quer=n;if(!this.ctx||this.nome===n)return;this.nome=n;const c=this.ctx,v=this.atual;this.atual=null;
+  // volta: depois da entrada, o laco recomeca dali. o.em: comeca nesse ponto. o.seco: entra e sai sem rampa
+  async musica(n,fade=.8,o={}){this.quer=n;this.qo=o;if(!this.ctx||this.nome===n)return;this.nome=n;const c=this.ctx,v=this.atual;this.atual=null;
     if(v){v.g.gain.setTargetAtTime(0,c.currentTime,fade/3);setTimeout(()=>{try{v.s.stop()}catch(e){}},fade*2500)}
-    if(!n)return;const b=await this.carrega('m_'+n);if(!b||this.nome!==n)return;const s=c.createBufferSource(),g=c.createGain(),M=MUSICAS[n];s.buffer=b;if(M.laco){s.loop=true;s.loopStart=M.ini;s.loopEnd=M.ini+M.dur}
-    g.gain.value=0;g.gain.setTargetAtTime(1,c.currentTime,v?fade/3:.05);s.connect(g).connect(this.gm);s.start(0,M.laco?M.ini:0);this.atual={s,g,t0:c.currentTime}},
+    if(!n)return;const b=await this.carrega('m_'+n);if(!b||this.nome!==n)return;const s=c.createBufferSource(),g=c.createGain(),M=MUSICAS[n];s.buffer=b;if(M.laco){s.loop=true;s.loopStart=M.ini+(M.volta||0);s.loopEnd=M.ini+M.dur}
+    if(o.seco)g.gain.value=1;else{g.gain.value=0;g.gain.setTargetAtTime(1,c.currentTime,v?fade/3:.05)}s.connect(g).connect(this.gm);s.start(0,(M.laco?M.ini:0)+(o.em||0));this.atual={s,g,n,t0:c.currentTime-(o.em||0)}},
+  // segundos desde que a musica n entrou; null se ela nao esta tocando
+  tempo(n){const a=this.atual;return this.ctx&&a&&a.n===n&&this.ctx.state==='running'?this.ctx.currentTime-a.t0:null},
+  // corta na hora, sem rampa
+  cala(){const v=this.atual;this.atual=null;this.nome=this.quer=null;if(v)try{v.g.gain.setValueAtTime(0,this.ctx.currentTime);v.s.stop(this.ctx.currentTime+.02)}catch(e){}},
   // falas gravadas (js/vozes.js diz quais existem). sem arquivo, o jogo segue so com a legenda
   // fala gravada: abaixa a musica enquanto dura. so uma por vez. t0: segundo em que comeca
   temVoz(n){return !!this.ctx&&VOZES.includes(n)&&this.vol.voz>0},
