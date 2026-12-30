@@ -52,7 +52,7 @@ const Menu={
     this.ri?this.copia(R,x,y,w,h):this.arvore(R,x,y,w,h)},
   // vitral dos glifos: apagado por baixo; cada glifo aceso abre um facho de luz, e ela esta sempre acesa
   vitral(){const I=Gfx.imgs,L=this.LUGAR,k=Object.keys(L).filter(g=>Jogo.aceso(g)).join()+formaLuz()+!!I.v_luz;if(this.vk===k&&this.vc)return this.vc;const M=I.v_apagado.width,novo=()=>Plat.makeCanvas(M,M),m=novo(),x=m.getContext('2d'),luz=(u,v,r,q=.62)=>{const g=x.createRadialGradient(u*M,v*M,0,u*M,v*M,r*M);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(q,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,M,M)};
-    luz(.5,.22,.15,.6);luz(.5,.4,.13,.5);if(formaLuz()){luz(.8,.4,.3,.6);luz(.6,.1,.12,.6)}for(const g in L)if(Jogo.aceso(g))luz(L[g][0],L[g][1],GLIFOS[g].g?.17:.14);const n=Object.keys(L).filter(g=>!GLIFOS[g].fim);if(n.every(g=>Jogo.aceso(g))){x.fillStyle='#000';x.fillRect(0,0,M,M)}
+    luz(.5,.22,.15,.6);luz(.5,.4,.13,.5);if(formaLuz()){luz(.8,.4,.3,.6);luz(.5,.1,.2,.6)}for(const g in L)if(Jogo.aceso(g))luz(L[g][0],L[g][1],GLIFOS[g].g?.17:.14);const n=Object.keys(L).filter(g=>!GLIFOS[g].fim);if(n.every(g=>Jogo.aceso(g))){x.fillStyle='#000';x.fillRect(0,0,M,M)}
     x.globalCompositeOperation='source-in';x.drawImage(formaLuz()&&I.v_luz||I.v_aceso,0,0,M,M);const c=this.vc||(this.vc=novo()),y=c.getContext('2d');y.drawImage(I.v_apagado,0,0,M,M);y.drawImage(m,0,0);this.vk=k;return c},
   arvore(R,x,y,w,h){const X=UI.x,S=R?Math.min(w-20,h*.6):h-76,ax=R?x+(w-S)/2:x+14,ay=y+(R?62:64),L=this.LUGAR,P=k=>[ax+L[k][0]*S,ay+L[k][1]*S];
     const g=X.createRadialGradient(ax+S/2,ay+S*.46,20,ax+S/2,ay+S*.46,S*.62);g.addColorStop(0,'rgba(70,60,150,.55)');g.addColorStop(1,'rgba(8,10,34,0)');X.fillStyle=g;X.fillRect(ax,ay,S,S);
