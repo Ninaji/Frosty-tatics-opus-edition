@@ -30,6 +30,7 @@ class Boneco{
     this.ac+=dt;const rapido=this.tp<.5||Math.abs(this.asa.v)>30||this.tomba>0&&this.tomba<1;if(this.ac>=(rapido?1/24:1/12)){this.ac=0;this.monta()}}
   // peca a peca, do fundo para a frente
   monta(){
+    if(this.gente&&this.tomba>.88)return this.deita();
     const W=this.W,H=this.H,tr=this.du&&this.tp<this.du*this.troca,q=this.D.q[tr?this.de:this.i],t=this.ta*this.ritmo+this.fase,s=Math.sin,fx=this.fx,fy=this.fy,at=this.at,mk=this.mk,gt=this.tomba||this.gira;let b=this.b,bm=this.bm;if(gt){if(!this.tmp){this.tmp=new Uint32Array(W*H);if(bm)this.tmpm=new Uint32Array(W*H)}b=this.tmp;bm=bm&&this.tmpm}b.fill(0);if(bm)bm.fill(0);
     // a cabeca so desce em relacao ao tronco: subindo, abriria um vao no pescoco
     const cy=Math.round(.75*s(t)+.2+clamp(this.co.x,-3,4)),hy=s(t-.7)>.7?1:0,A=this.ang-(this.tomba||0)*48,da=q.a!=null?((A-q.a+540)%360+360)%360-180:0;
@@ -58,7 +59,7 @@ class Boneco{
     x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W-1,Math.ceil(x1));y1=Math.min(H-1,Math.ceil(y1));
     for(let Y=y0;Y<=y1;Y++){const dy=Y+.5-py;let d=(H-1-Y)*W+x0;for(let X=x0;X<=x1;X++,d++){const dx=X+.5-px,u=Math.floor(c*dx+s*dy+px)-x,v=Math.floor(-s*dx+c*dy+py)-y;if(u<0||v<0||u>=w||v>=h)continue;const k=(ay+v)*aw+ax+u,q=p[k];if(q>>>24){b[d]=q;if(bm)bm[d]=m?m[k]:0}}}}
   // queda e inclinacao do corpo inteiro, em volta dos pes, ainda no pixel da arte
-  vira(a,b,am,bm){const W=this.W,H=this.H,g=this.gira-this.tomba*1.52,c=Math.cos(g),s=Math.sin(g),px=W/2,p0=this.eixo||3;let lx=0,ly=0;b.fill(0);if(bm)bm.fill(0);
+  vira(a,b,am,bm){const W=this.W,H=this.H,g=this.gira-this.tomba*1.52*(this.id==='frosty'?-1:1),c=Math.cos(g),s=Math.sin(g),px=W/2,p0=this.eixo||3;let lx=0,ly=0;b.fill(0);if(bm)bm.fill(0);
     // caida, fica deitada inteira em cima do chao e no meio da celula
     if(this.tomba>0){let m=1e9,x0=1e9,x1=-1e9;const L=[];for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++)if(a[k]){const u=x+.5-px,v=y+.5-p0,X=c*u-s*v,Y=s*u+c*v;L.push(Y);if(X<x0)x0=X;if(X>x1)x1=X}if(L.length){L.sort((a,b)=>a-b);m=L[L.length*.05|0];ly=Math.max(0,1-p0-m)*this.tomba;lx=-(x0+x1)/2*this.tomba}}
     for(let y=0,d=0;y<H;y++)for(let x=0;x<W;x++,d++){const X=x+.5-px-lx,Y=y+.5-p0-ly,u=Math.floor(c*X+s*Y+px),v=Math.floor(-s*X+c*Y+p0);if(u<0||v<0||u>=W||v>=H)continue;const k=v*W+u;if(a[k]){b[d]=a[k];if(bm)bm[d]=am[k]}}}
@@ -73,3 +74,20 @@ class Boneco{
   // copia parada, para o rastro de quem passa
   static foto(bo){const t=new THREE.DataTexture(new Uint8Array(bo.t.image.data),bo.W,bo.H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;return{W:bo.W,H:bo.H,D:bo.D,t,tm:null,pose(){},some(){t.dispose()}}}
 }
+// quem cai fica deitado de verdade, peça por peça: [pose, peça, giro, x, y do pivo a partir do meio do chao, estica x, estica y]. asa: [perto ou longe, ponto]
+const POSE_I={espera:0,preparar:1,golpe:2,pronta:3,dano:4,defesa:5};
+const DEITADA={
+frosty:[["asa",1,[-2.6885867608594367,-35.39749486770022]],["asa",0,[-0.6885867608594367,-33.39749486770022]],["espera","cabelo",-26,-14.1,-48.3,1,1],["dano","saia_fundo",-80,2,-17,1,1],["dano","canela_d",-88,24.1,-18.5,1,1],["dano","coxa_d",-84,3,-19,1,1],["dano","saia_d",-54,4,-23,1,1],["dano","canela_e",-112,24.7,-6.6,1,1],["dano","coxa_e",-104,4,-11,1,1],["dano","torso",-66,1.5,-10.0,1,1],["dano","saia_centro",-74,3,-17,1,1],["dano","saia_e",-122,5,-10,1,1],["dano","braco_d_baixo",-36,-7.0,-33.7,1,1],["dano","braco_d_cima",-36,-7.1,-42.3,1,1],["dano","rosto",-46,-16.1,-34.3,1,1],["dano","orelha",-46,-16.1,-34.3,1,1],["dano","chifre_e",-46,-16.1,-34.3,1,1],["dano","chifre_d",-46,-16.1,-34.3,1,1],["dano","franja",-46,-16.1,-34.3,1,1],["dano","braco_e_baixo",-16,-27.4,-10.3,1,1],["dano","braco_e_cima",-16,-18.1,-21.3,1,1]],
+claudia:[["espera","cabelo",-58,46,-17,0.62,1.05],["dano","perna_d",72,-37,-20,1,1],["dano","perna_e",97,-39,-12,1,1],["espera","saia",84,2,-20,0.5,1.0],["dano","torso",80,0,-19,0.85,1],["dano","braco_d",30,26,-18,1,1],["dano","cabeca",56,24,-23,1,1],["dano","braco_e",-14,17,-23,1,1],["golpe","lanca",2,8,-4,1.1,1]],
+baleia:[["dano","cabelo",-12,56,-18,0.8,0.55],["espera","cauda",-122,-24,-13,1,1],["dano","perna_d",74,-37,-20,1,1],["espera","perna_e",98,-39,-13,1,1],["espera","saia",84,2,-20,0.5,1.0],["dano","torso",84,0,-19,0.85,1],["dano","braco_d",36,26,-15,0.9,1],["dano","cabeca",56,24,-24,1,1],["dano","braco_e",-14,17,-24,1,1],["dano","touca",74,82,-14,0.9,0.9],["golpe","item",29,-12,-8,1,0.9]]};
+Object.assign(Boneco.prototype,{
+  deita(){const W=this.W,H=this.H,b=this.b,bm=this.bm,X=W/2,Y=H-this.fb-5,s=Math.sin(this.ta*1.5+this.fase),D=this.D;b.fill(0);if(bm)bm.fill(0);
+    for(const[po,n,g,x,y,ex,ey]of DEITADA[this.id]){
+      if(po==='asa'){const A=pixels('q_asa');if(A)this.cola(b,bm,A,null,18*80,((this.asaP?2:0)+(n?1:0))*77,80,77,Math.round(X+g[0]-23),Math.round(Y+g[1]-56),0);continue}
+      const k=D.q[POSE_I[po]].p.find(q=>q[0]===n);if(!k)continue;const sobe=/^(torso|cabeca|rosto|orelha|chifre|franja|braco_d)/.test(n)?s*.6:0;this.colaM(b,bm,this.at,this.mk,k[5],k[6],k[3],k[4],k[7]-k[1],k[8]-k[2],g,X+x,Y+y-sobe,ex,ey)}
+    if(this.es){const T=this.qe<7?ESPADAS[this.qe]:ESPADA,n=T.length,E=T[((Math.round(183*n/360)%n)+n)%n];this.cola(b,bm,this.qe<7?this.es2:this.es,null,E[0],E[1],E[2],E[3],Math.round(X-18)+E[4],Math.round(Y-2)+E[5],0)}
+    this.t.needsUpdate=true;if(this.tm)this.tm.needsUpdate=true},
+  // uma peça com giro e esticada em volta do pivo
+  colaM(b,bm,A,M,ax,ay,w,h,lx,ly,g,tx,ty,ex,ey){const W=this.W,H=this.H,p=A.p,aw=A.w,m=M&&M.p,r=g*Math.PI/180,c=Math.cos(r),s=Math.sin(r);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[u,v]of[[0,0],[w,0],[0,h],[w,h]]){const X=(u-lx)*ex,Y=(v-ly)*ey,a=c*X-s*Y+tx,e=s*X+c*Y+ty;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,e);y1=Math.max(y1,e)}
+    x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W-1,Math.ceil(x1));y1=Math.min(H-1,Math.ceil(y1));for(let Y=y0;Y<=y1;Y++){const dy=Y+.5-ty;let d=(H-1-Y)*W+x0;for(let X=x0;X<=x1;X++,d++){const dx=X+.5-tx,u=Math.floor((c*dx+s*dy)/ex+lx),v=Math.floor((-s*dx+c*dy)/ey+ly);if(u<0||v<0||u>=w||v>=h)continue;const k=(ay+v)*aw+ax+u;if(p[k]>>>24){b[d]=p[k];if(bm)bm[d]=m?m[k]:0}}}},
+});

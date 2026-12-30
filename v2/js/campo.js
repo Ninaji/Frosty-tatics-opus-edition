@@ -90,7 +90,7 @@ const Campo={
     for(const e of[...this.ents]){if(e.a)e.a.passo(dt,e.vel||0);if(e.t==='luta')this.ronda(e,dt,livre);if(e.eco&&e.a){e.a.s.m.opacity=.45+.2*Math.sin(Gfx.t*2+e.x)}if((e.t==='gatilho'||e.t==='saida'||e.t==='brilho')&&livre&&!e.fora){const w=e.w||1,h=e.h||1;if(Math.abs(u.x-e.x)<w/2+.2&&Math.abs(u.z-e.z)<h/2+.2){if(e.t==='saida')Hist.vai(e.f||(function*(){yield* Hist.troca(e.para,e.em)}));else if(e.t==='brilho'){this.tira(e);if(e.id)Jogo.flags[e.id]=1;Hist.vai(function*(){yield* Hist.ganha(e)})}else{if(e.id)Jogo.flags[e.id]=1;this.tira(e);Hist.vai(e.f)}}}}
     this.mecanismos(dt,livre);
     for(const s of this.arv){let t=false;for(const a of this.her){const dz=s.z-a.z;if(dz>0&&dz<3.4&&Math.abs(s.x-a.x)<s.w*.5)t=true}const o=t?.3:1;s.m.opacity+=(o-s.m.opacity)*Math.min(1,dt*8);s.m.alphaTest=s.m.opacity<.95?.12:.4}
-    this.nomeT+=dt;Jogo.tempoT+=dt;
+    if(!Hist.pr)this.nomeT+=dt;Jogo.tempoT+=dt;
   },
   ronda(e,dt,livre){const u=this.eu,D=e.D;if(e.s.os&&D.voa)e.s.os.voo=1;const d=Math.hypot(e.x-u.x,e.z-u.z);e.k+=dt;const y=(D.voa||0)+(D.voa?Math.sin(e.k*2)*.1:0);let vx=0,vz=0,v=0;if(e.esp>0)e.esp-=dt;
     if(livre&&!e.parado){if(d<(e.vista||4.6)&&!(e.esp>0)){if(e.est!=='caca'){e.est='caca';e.alerta=.7;Som.toca('alerta')}v=e.alerta>0?0:3.15;vx=(u.x-e.x)/d;vz=(u.z-e.z)/d}else{e.est='ronda';const a=Math.sin(e.k*.45+e.ox)*2.2,tx=e.ox+a-e.x,tz=e.oz+Math.sin(e.k*.3)*.5-e.z,l=Math.hypot(tx,tz);if(l>.15){vx=tx/l;vz=tz/l;v=1.1}}}
@@ -130,7 +130,7 @@ const Campo={
       if(In.ptr.click){In.ptr.campo=true;In.ptr.click=false;this.seg=0}
     }
     for(const e of this.ents)if(e.t==='luta'&&e.alerta>0){const p=Gfx.projeta(e.x,e.s.h*1.15+(e.D.voa||0),e.z);UI.t('!',p.x,p.y,{s:52,f:'g',al:'center',c:'#ff8a80'})}
-    if(this.nomeT<3.2){const k=this.nomeT,a=Math.min(1,k*2,(3.2-k)*1.6),y=H*.3;X.save();X.globalAlpha=a*.7;const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(5,6,20,0)');g.addColorStop(.5,'rgba(5,6,20,.9)');g.addColorStop(1,'rgba(5,6,20,0)');X.fillStyle=g;X.fillRect(0,y-62,W,100);X.restore();UI.t(this.M.nome,W/2,y,{s:UI.retrato?46:66,f:'g',al:'center',c:'#fff3d8',a,max:W-30});UI.t(this.M.sub,W/2,y+28,{s:22,al:'center',c:COR.gelo,a})}
+    if(this.nomeT<3.2&&!Hist.pr){const k=this.nomeT,a=Math.min(1,k*2,(3.2-k)*1.6),y=H*.3;X.save();X.globalAlpha=a*.7;const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(5,6,20,0)');g.addColorStop(.5,'rgba(5,6,20,.9)');g.addColorStop(1,'rgba(5,6,20,0)');X.fillStyle=g;X.fillRect(0,y-62,W,100);X.restore();UI.t(this.M.nome,W/2,y,{s:UI.retrato?46:66,f:'g',al:'center',c:'#fff3d8',a,max:W-30});UI.t(this.M.sub,W/2,y+28,{s:22,al:'center',c:COR.gelo,a})}
   },
   // os dois conjuntos de teclas, lado a lado
   teclasUI(a){const W=UI.W,w=Math.min(W-24,720),n=W<700,h=n?148:104,x=W/2-w/2,y=UI.H-h-18;UI.painel(x,y,w,h,{a:a*.94,l:COR.ouro});this.linhasTeclas(x+22,y+16,w-44,n?60:38,a)},
