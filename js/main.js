@@ -7,7 +7,7 @@ const Jogo_={
   async baixa(L,n,prog){const T=L.length;let k=0;L=L.slice();await Promise.all(Array.from({length:n},async()=>{while(L.length){const i=L.shift();for(let v=0;!Gfx.imgs[i];v++)try{Gfx.imgs[i]=await Plat.image('img/'+i+'.webp')}catch(e){if(v>1)throw e;await new Promise(r=>setTimeout(r,600*(v+1)))}prog&&prog(++k/T)}}))},
   async carrega(prog){this.falha=false;try{await this.baixa(this.imagens.filter(i=>!Gfx.imgs[i]),8,p=>{this.parte=p;prog&&prog(p)});this.pronto=true}catch(e){this.falha=true;throw e}},
   quadro(dt){ // logica e desenho de um quadro; dt em segundos
-    dt=Math.min(dt,.05);UI.T+=dt;UI.dt=dt;In.antes();if(Abertura.on){Abertura.passo(dt);return}UI.navega();let k=1;if(Bat.trava>0){Bat.trava-=dt;k=.05}const s=dt*k;
+    dt=Math.min(dt,.05);UI.T+=dt;UI.dt=dt;In.antes();if(Abertura.on){Abertura.passo(dt);return}UI.navega();let k=1;if(Bat.trava>0){Bat.trava-=dt;if(!Bat.meio())k=.05}const s=dt*k;
     Cor.passo(s);if(Campo.on&&!Menu.on)Campo.passo(s);if(Bat.on)Bat.passo(s);Gfx.passo(s);
   },
   pinta(){if(Abertura.on){const X=UI.x;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,X.canvas.width,X.canvas.height);X.setTransform(UI.k,0,0,UI.k,0,0);UI.antes();Abertura.ui();UI.depois();In.depois();return}

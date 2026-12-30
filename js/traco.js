@@ -136,7 +136,7 @@ Object.assign(Traco,{
   ponta(n,t){const V=this.V,f=n.T-t;if(n.pulo!=null&&f>.34)return -V*(.34+Math.max(0,n.pulo-t)*1.1);return -V*f},
 });
 Object.assign(Bat,{
-  *corta(P,f){const J=Traco.jan(),auto=Jogo.cfg.tempo==='auto'||!!this.robo,N=P.N;let t=0,h=0,ant=null,cor=0,baixo=false,preso=0;const st=this.riscos={N,t:0,mao:[]};for(const n of N){n.q=-1;n.k=0}In.come('ok');In.come('volta');for(const d of['cima','baixo','esq','dir'])In.come(d);In.ptr.click=false;In.risco.length=0;
+  *corta(P,f){const J=Traco.jan(),auto=Jogo.cfg.tempo==='auto'||!!this.robo,N=P.N;let t=0,h=0,ant=null,cor=0,baixo=false,preso=0;const st=this.riscos={N,t:0,mao:[],segue:P.T.length>1};for(const n of N){n.q=-1;n.k=0}In.come('ok');In.come('volta');for(const d of['cima','baixo','esq','dir'])In.come(d);In.ptr.click=false;In.risco.length=0;
     const fecha=(n,e)=>{n.err=e;n.tq=t;n.q=e==null?0:e>=-J.p1&&e<=J.p0?2:e>=-J.b1&&e<=J.b0?1:0;n.cedo=e!=null&&e>J.b0;n.n=n.q===2?1:n.q?1-clamp((Math.abs(e)-J.p1)/(J.b0-J.p1),0,1):0;Som.toca(n.q===2?'perfeito':n.q?'bom':'erra',{vol:n.q===2?.8:.5,varia:0,tom:1+n.i*.08})};
     while(h<P.T.length){const dt=(yield)||0;t+=dt;st.t=t;
       if(auto){for(const n of N)if(n.q<0&&t>=n.T){const q=this.robo?this.robo.q('df'):1;fecha(n,q===2?0:q?.16:null);n.ca=n.a+1.4}}
@@ -151,7 +151,7 @@ Object.assign(Bat,{
           ant=r}
         if(!In.ptr.down){baixo=false;ant=null}
         for(const n of N)if(n.q<0&&t>n.T+J.b1){fecha(n,null);if(baixo)preso++}}
-      while(h<P.T.length){const n=N.find(n=>n.i===h);if(n.q<0||t<P.T[h])break;f(h,n.q,n.n);h++}
+      while(h<P.T.length){const n=N.find(n=>n.i===h);if(n.q<0||t<P.T[h])break;st.segue=h<P.T.length-1;f(h,n.q,n.n);h++}
     }st.fim=1;return P},
   // o caminho da guarda: todos os trechos ja aparecem, o da vez mais forte; um brilho anda por ele no ritmo certo
   guarda(D,J){const X=UI.x,L=D.N.filter(n=>n.q<0);if(!L.length)return;const n0=L[0],m=D.N.length>1,ent=clamp(D.t/.16,0,1),cor=n0.rew?COR_TRACO.volta:'255,255,255',v=(p,q)=>{X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()},gume=(x,y,g,r)=>{X.save();X.translate(x,y);X.rotate(g);X.beginPath();X.moveTo(r*1.5,0);X.lineTo(-r*.6,-r);X.lineTo(-r*.6,r);X.closePath();X.fill();X.restore()};X.save();X.lineJoin='round';
