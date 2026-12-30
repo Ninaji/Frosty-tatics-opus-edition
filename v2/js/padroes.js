@@ -6,10 +6,9 @@ const PADROES={
   fios:{k:'切',n:'Corte os fios',d:'Segure o botão e risque de uma vez só, atravessando todos os fios antes que eles fechem.',t:'a seta de cada fio, na ordem.',c:'255,150,170'},
   esquiva:{k:'避',n:'Desvie',d:'O chão acende e a seta mostra a saída. Segure o botão: ela se inclina com você. Puxe para o lado da seta quando estiver quase cheio. No último instante, abre uma brecha.',t:'a direção da seta, quando estiver quase cheio.',c:'255,110,120'},
   silencio:{k:'静',n:'Silêncio',d:'Solte o botão do mouse e não clique em nada, nem nas iscas. Quem se mexe é ouvido.',t:'solte todas as teclas.',c:'190,215,255'},
-  contra:{k:'鏡',n:'Responda o kanji',d:'Ele escreve um elemento. Escolha o que vence e desenhe: água apaga fogo, terra bebe água, montanha segura vento, luz abre escuridão.',t:'setas para escolher e para desenhar.',c:'220,170,255'},
+  contra:{c:'220,170,255'}, // o duelo de escrita mora em escrita.js
   espelho:{k:'鏡',n:'Espelho',d:'A sua mão aparece do outro lado do vidro. Segure e risque ao contrário para apanhar a linha.',t:'aperte para cima ou para baixo quando a ponta chegar na marca. Espaço só bloqueia.',c:'200,190,255'},
 };
-const VENCE={'火':'水','水':'土','風':'山','闇':'光'};
 const SETA={cima:[0,-1],baixo:[0,1],esq:[-1,0],dir:[1,0]};
 // le a mao da pessoa, venha de onde vier: tecla, mouse ou dedo
 const Gesto={
@@ -54,12 +53,4 @@ Object.assign(Bat,{
     this.jogo.fant=()=>{const x=UI.W/2+190,y=UI.H*.47,X=UI.x;X.save();X.translate(x,y);X.scale(1.9,1.9);this.ratinho(0,0,0);X.restore();X.save();X.lineWidth=6;X.lineCap='round';X.strokeStyle='#ff8a96';X.beginPath();X.moveTo(x-30,y-30);X.lineTo(x+30,y+30);X.stroke();X.restore()};
     v.q(3);Som.toca('uivo');while(st.t<D){const dt=(yield)||0;st.t+=dt;if(st.t<0)continue;Gfx.bate(.03);if(auto){if(this.robo&&st.t>D*.5){st.q=this.robo.q('df');break}continue}if(mexeu()){st.q=st.t>D*.75?1:0;break}}
     Gesto.limpa();this.selo(st.q,UI.W/2,UI.H*.47,st.q===2?'NEM UM SOM':'OUVIU VOCÊ');if(st.q<2){Som.toca('alerta');v.q(3);yield* espera(.15)}bateu(st.q,st.q?.6:0);yield* espera(.3);Som.musica(this.mus||'luta',.4)},
-  // ---- o inimigo escreve, voce responde ----
-  *p_contra(e,v,d,bateu){const a=d.a,L=a.k||Object.keys(VENCE),E=L[Math.random()*L.length|0],R=VENCE[E],gen=Jogo.cfg.tempo==='generoso'?1.7:1,lim=(a.t[0]+2.4)*gen,O=[R];while(O.length<3){const k=['水','土','山','光','火'][Math.random()*5|0];if(!O.includes(k)&&k!==E)O.push(k)}O.sort(()=>Math.random()-.5);const st={t:0,s:1,r:null};Gesto.limpa();Som.toca('estrela');
-    const cx=i=>UI.W/2+(i-1)*(UI.retrato?176:210),cy=()=>UI.H*(UI.retrato?.66:.72),bw=UI.retrato?160:184,bh=132;
-    this.jogo={ui:Rt=>{const D=this.desenho;if(D&&D.fase==='traca')return;const X=UI.x,k=clamp(st.t/lim,0,1),K=KANJI[E],n=K.s.length,q=st.t/.09;this.tituloP('contra',Rt,1-k);UI.escurece(.3);const y=UI.H*(Rt?.42:.4),z=(Rt?170:190);UI.escrita(K.s.slice(0,Math.min(n,Math.ceil(q))),UI.W/2,y,z,'#ffb0c0');UI.t(K.n,UI.W/2,y+z*.72,{s:30,p:800,al:'center',c:'#ffb0c0'});O.forEach((o,i)=>{const x=cx(i)-bw/2,yy=cy()-bh/2,f=st.s===i;UI.painel(x,yy-(f?8:0),bw,bh,{fio:0,l:f?COR.ouro:'rgba(170,190,255,.7)',lw:f?3.4:1.6,c0:f?'rgba(70,94,176,.97)':undefined});UI.kanji(o,cx(i)-34,yy+58-(f?8:0),74,'#ffe2a0');UI.leitura(o,cx(i)+44,yy+48-(f?8:0),21);UI.t(KANJI[o].n,cx(i),yy+118-(f?8:0),{s:21,p:700,al:'center'})})}};
-    this.jogo.info=()=>({p:'contra',t:st.t,x:cx(O.indexOf(R)),y:cy(),des:!!(this.desenho&&this.desenho.fase==='traca')||st.r!=null});this.jogo.fant=()=>{const i=O.indexOf(R),k=st.t%1.3,g=easeOut(clamp(k/.7,0,1));this.fantasma(lerp(UI.W*.5,cx(i),g)+10,lerp(UI.H*.5,cy(),g)+14,k>.8&&k<1.05,{c:PADROES.contra.c})};
-    while(st.r==null&&st.t<lim){const dt=(yield)||0;st.t+=dt;if(Jogo.cfg.tempo==='auto'||this.robo){if(st.t>.6)st.r=R;continue}if(In.come('esq'))st.s=(st.s+2)%3;if(In.come('dir'))st.s=(st.s+1)%3;const P=In.ptr;if(P.x>=0&&In.mao!=='tecla')O.forEach((o,i)=>{if(Math.abs(P.x-cx(i))<bw/2&&Math.abs(P.y-cy())<bh/2){st.s=i;if(P.click){P.click=false;st.r=o}}});P.click=false;if(In.come('ok'))st.r=O[st.s]}
-    let q=0,nt=0;if(st.r===R){Som.toca('bom');const z=(UI.retrato?330:320)/109,x=UI.W*(UI.retrato?.5:.44),y=UI.H*(UI.retrato?.48:.52),N=KANJI[R].s.map(s=>({k:1,p:s.map(([a,b])=>[x+a*z,y+b*z])}));N.kan=R;const h=d.alvos.find(h=>h.vivo)||this.b.herois[0],D=yield* this.traca('ult',()=>({x:0,y:1,z:0}),this.v(h),{N,cx:x,cy:y});D.fase='some';for(const s of D.N)s.corre=0;nt=D.total;q=Traco.q(nt);yield* espera(.25)}else Som.toca('nao');
-    v.q(3);this.selo(q,UI.W/2,UI.H*.5,st.r===R?q===2?'RESPONDEU':'QUASE':st.r==null?'TARDE DEMAIS':'ELEMENTO ERRADO');bateu(q,nt);yield* espera(.35)},
 });

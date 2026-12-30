@@ -66,7 +66,12 @@ const Bat={
   entraInimigos(){const I=this.b.inimigos,P=(UI.retrato?EMPEI:LADOS.i)[Math.min(3,I.length-1)];I.forEach((u,i)=>this.poe(u,P[i]))},
   // quanto o mais alto de pe passa do que a camera normal mostra
   sobra(){let m=0;if(this.b)for(const e of this.b.inimigos){const v=e.vivo&&this.v(e);if(v)m=Math.max(m,v.voa+v.alt*ESTICA*1.04)}return Math.max(0,m-5)},
-  camBase(o){Gfx.vel=3.2;const Z=this.sobra();if(Z>.05)o=Object.assign({},o||{},{d:((o&&o.d)||15.2)+(o&&o.d?2.2:0)+Z*2.3,y:2.35+Z*.42});const G=!(Z>.05)&&this.b&&this.b.inimigos.some(e=>e.vivo&&e.d.h*(e.esc||1)>4.5);if(G&&o&&o.d)o=Object.assign({},o,{d:o.d+2.2,y:2.1});Gfx.foca(Object.assign({x:0,y:G?2.2:1.5,z:0,d:G?15.2:12.4,yaw:Math.sin(Gfx.t*.13)*.035,pitch:UI.retrato?.36:.24,fov:30,rolo:0},o||{}))},
+  // na hora de escolher a carta: os pes do grupo ficam acima das cartas e da descricao, e a cabeça do maior inimigo ainda cabe em cima
+  camMenu(c){if(!this.b)return;const H=UI.H,R=UI.retrato,as=Gfx.cam.aspect,F=as<1.2?Math.min(2.2,1.3/as):1,baixo=1-2*(H-(this.alturaCartas||(R?420:188))-6)/H,cima=R?.62:.84,s=Math.sin(c.pitch),q=Math.cos(c.pitch),T=Math.tan(c.fov*Math.PI/360),zf=Math.max(...this.b.herois.filter(h=>h.vivo).map(h=>this.v(h).z)),al=this.b.inimigos.filter(e=>e.vivo).map(e=>{const v=this.v(e);return[v.voa+v.alt*ESTICA*1.02,v.z]});
+    // altura do alvo que poe os pes exatamente na linha das cartas, para uma distancia d
+    const pe=(y,d)=>(-y*q-zf*s)/((d+y*s-zf*q)*T),topo=(y,d)=>Math.max(...al.map(([h,z])=>((h-y)*q-z*s)/((d-(h-y)*s-z*q)*T)));
+    for(let k=0;k<40;k++){const d=c.d*F,l=baixo*T,y=-(l*(d-zf*q)+zf*s)/(q+l*s);if(pe(c.y,d)<baixo)c.y=y;if(topo(c.y,d)<=cima)return;c.d+=.35}},
+  camBase(o){Gfx.vel=3.2;const Z=this.sobra();if(Z>.05)o=Object.assign({},o||{},{d:((o&&o.d)||15.2)+(o&&o.d?2.2:0)+Z*2.3,y:2.35+Z*.42});const G=!(Z>.05)&&this.b&&this.b.inimigos.some(e=>e.vivo&&e.d.h*(e.esc||1)>4.5);if(G&&o&&o.d)o=Object.assign({},o,{d:o.d+2.2,y:2.1});const c=Object.assign({x:0,y:G?2.2:1.5,z:0,d:G?15.2:12.4,yaw:Math.sin(Gfx.t*.13)*.035,pitch:UI.retrato?.36:.24,fov:30,rolo:0},o||{});if(c.menu)this.camMenu(c);delete c.menu;Gfx.foca(c)},
   camEm(v,o={}){const h=v.u&&v.u.lado==='h';Gfx.vel=o.vel||6;Gfx.foca({x:v.px*(o.k||.55),y:h?(o.y||1.75)*.68:Math.max((o.y||1.75)*.88,v.alt*.42+v.voa*.8),z:v.z*.4,d:h?(o.d||11.5)*.9:(o.d||11.5)+Math.max(0,v.alt+v.voa*1.3-3.4)*1.7,yaw:o.yaw||0,pitch:o.pitch||(UI.retrato?.28:.17),rolo:o.rolo||0})},
   aviso(t,c,d=1.7){this.avisos.push({t,c:c||COR.txt,k:0,d})},
   num(v,t,o={}){this.nums.push(Object.assign({x:v.px+rnd(-.2,.2),y:v.cy+v.alt*.25,z:v.z,t,k:0,vx:rnd(-.5,.5),d:o.d||.95},o))},
@@ -75,7 +80,7 @@ const Bat={
   meio(){const r=this.riscos;return!!(r&&r.segue&&!r.fim)},
   // ---------- turno do heroi ----------
   *vezHeroi(u){
-    const b=this.b,v=this.v(u);if(!this.refaz)this.mostra(b.inicioTurno(u));this.refaz=0;this.camBase(UI.retrato?{x:-.15,y:1.3,d:13.4,yaw:.02}:{x:-.1,y:1.15,d:12.8,yaw:.04});Som.toca('vez',{vol:.35});v.q(0);
+    const b=this.b,v=this.v(u);if(!this.refaz)this.mostra(b.inicioTurno(u));this.refaz=0;this.camBase(UI.retrato?{x:-.15,y:1.3,d:13.4,yaw:.02,menu:1}:{x:-.1,y:1.15,d:12.8,yaw:.04,menu:1});Som.toca('vez',{vol:.35});v.q(0);
     while(1){
       if(this.dicas)this.dicas(this,u);
       this.menu={u,fase:'golpe',res:null};UI.foco.golpes=UI.foco['g:'+u.id]||'c0';

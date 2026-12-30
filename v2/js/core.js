@@ -205,6 +205,8 @@ class Batalha{
   }
   // o tiro rebatido volta. quem voa cai depois de alguns
   rebate(e,h){const ev=[];if(!e.vivo)return ev;this.fere(e,h.atk*.8*(100/(100+e.def*2.2)),ev,{tipo:'fisico',contra:1,rebate:1});if(e.vivo&&e.d.ar&&!(e.aberta>0)){e.reb=(e.reb||0)+1;if(e.reb>=e.d.ar){e.reb=0;e.aberta=3;ev.push({t:'derrubou',u:e})}}return ev}
+  // o kanji escrito no duelo estoura no inimigo; limpo, ainda da asa e gelo
+  revida(e,h,k,limpo){const ev=[];if(!e.vivo)return ev;this.fere(e,h.atk*k*(100/(100+e.def*2.2)),ev,{tipo:'gelo',contra:1});if(limpo){this.asa('b',h.runas.has('pena')?2:1);if(e.vivo&&!e.d.degelo)ev.push({t:this.gela(e,1)?'congelou':'gelo',u:e})}return ev}
   passaTurnoInimigo(e){if(e.aberta>0)e.aberta--}
   estado(){if(!this.vivos('h').length)return'derrota';if(!this.vivos('i').some(e=>!/^roda/.test(e.id)))return this.fila.length?'fase':'vitoria';return null}
   proximaFase(){const id=this.fila.shift(),l=REFORCO[id]||[id];this.inimigos=[];l.forEach(i=>this.entra(i));this.inimigos.forEach(e=>e.av=10000/e.spd*(.7+.2*this.rng()));return this.inimigos}
