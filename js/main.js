@@ -6,6 +6,8 @@ const Jogo_={
   capa:['t_ruido','i_titulo','k_logo'],pronto:false,falha:false,parte:0,
   async baixa(L,n,prog){const T=L.length;let k=0;L=L.slice();await Promise.all(Array.from({length:n},async()=>{while(L.length){const i=L.shift();for(let v=0;!Gfx.imgs[i];v++)try{Gfx.imgs[i]=await Plat.image('img/'+i+'.webp')}catch(e){if(v>1)throw e;await new Promise(r=>setTimeout(r,600*(v+1)))}prog&&prog(++k/T)}}))},
   async carrega(prog){this.falha=false;try{await this.baixa(this.imagens.filter(i=>!Gfx.imgs[i]),8,p=>{this.parte=p;prog&&prog(p)});this.pronto=true}catch(e){this.falha=true;throw e}},
+  // o vitral dos glifos desce por ultimo; ate la a tela usa o corpo da Frosty
+  vidro(){return this.vd=this.vd||this.baixa(['v_apagado','v_aceso'].filter(i=>!Gfx.imgs[i]),2).catch(()=>{this.vd=null})},
   quadro(dt){ // logica e desenho de um quadro; dt em segundos
     dt=Math.min(dt,.05);UI.T+=dt;UI.dt=dt;In.antes();if(Abertura.on){Abertura.passo(dt);return}UI.navega();let k=1;if(Bat.trava>0){Bat.trava-=dt;if(!Bat.meio())k=.05}const s=dt*k;
     Cor.passo(s);if(Campo.on&&!Menu.on)Campo.passo(s);if(Bat.on)Bat.passo(s);Gfx.passo(s);
@@ -22,7 +24,7 @@ async function comeca(){
   try{Gfx.init({canvas:cg})}catch(e){av.textContent='Este navegador está sem WebGL. Ative a aceleração gráfica nas configurações e recarregue a página.';return}
   UI.x=cu.getContext('2d');In.liga(cu);
   const mede=Jogo_.mede=()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2),e=[.7,.85,1][Gfx.q]*Math.min(d,Gfx.q>1?1.5:1.25),lim=Math.min(1,1920/(w*e));UI.tam(w,h);cu.width=Math.round(w*d);cu.height=Math.round(h*d);UI.k=cu.width/UI.W;Gfx.tam(w*e*lim,h*e*lim)};addEventListener('resize',mede);mede();aplicaCfg();
-  document.getElementById('carga').remove();Titulo.abre();Jogo_.desce=()=>Jogo_.carrega().then(()=>{if(!Jogo.tem())Abertura.baixa();Som.antes()},()=>{});Jogo_.desce();
+  document.getElementById('carga').remove();Titulo.abre();Jogo_.desce=()=>Jogo_.carrega().then(async()=>{await Jogo_.vidro();if(!Jogo.tem())Abertura.baixa();Som.antes()},()=>{});Jogo_.desce();
   let ant=performance.now(),lento=0;const laco=t=>{const dt=(t-ant)/1000;ant=t;if(!document.hidden){if(dt>.034&&dt<.3)lento++;else lento=Math.max(0,lento-.5);if(lento>150&&Gfx.q>0&&!Titulo.on){lento=0;Jogo.cfg.q=Gfx.q-1;aplicaCfg()}try{Jogo_.quadro(dt);Jogo_.pinta()}catch(e){console.error(e);if(!laco.e){laco.e=1}}}requestAnimationFrame(laco)};requestAnimationFrame(laco);
   document.addEventListener('visibilitychange',()=>{if(Som.ctx)document.hidden?Som.ctx.suspend():Som.ctx.resume();ant=performance.now()});
 }
