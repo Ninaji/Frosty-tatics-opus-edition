@@ -5,7 +5,7 @@ Object.assign(LUZES,{
 });
 Object.assign(PALCOS,{
   // a luta com o dragao: laje partida, e o chao estrelado entrando pelas fendas
-  beira:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x62588e},luz:{fundo:0x1c0e48,neb:0x2c1860,ceu:0xd4ccf4,chao:0x3c3070,amb:.74,sol:0xfff4f0,solF:.46,dir:[-3,12,6],n0:18,n1:52,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},ruina:1,brilhoR:.3,clima:'cinza',vazio:2},
+  beira:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x62588e},luz:{fundo:0x1c0e48,neb:0x2c1860,ceu:0xd4ccf4,chao:0x3c3070,amb:.74,sol:0xfff4f0,solF:.46,dir:[-3,12,6],n0:18,n1:52,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},ruina:1,est:'r',brilhoR:.3,clima:'cinza',vazio:2},
   vigia:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x8478b8},luz:{fundo:0x1c0e48,neb:0x321a6c,ceu:0xd4ccf4,chao:0x3c3070,amb:.62,sol:0xfff0ea,solF:.3,dir:[-3,12,6],n0:24,n1:60,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},clima:'cinza',vazio:3},
 });
 Object.assign(MAPAS,{
@@ -20,7 +20,7 @@ Object.assign(MAPAS,{
       K:{t:'bau',id:'w1',runa:'eco'},N:{t:'bau',id:'w2',arma:'pei6'},J:{t:'bau',id:'w3',runa:'estilhaco'},M:{t:'bau',id:'w4',estil:120},X:{t:'saida',w:2,h:.9,dz:1.4,para:'beira',em:'A'}},
     sob:{},
     monta(m,C){const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};
-      for(const x of[5.5,11.5])Cena.arco(m,x,28.3,4.7,{flip:x>8});Cena.arco(m,24.5,28.2,4.6);Cena.arco(m,39,24.3,4.6,{flip:1});Cena.arco(m,49.5,24.3,4.6);Cena.arco(m,40.5,6.3,4.8);Cena.arco(m,50,6.3,4.8,{flip:1});Cena.arco(m,24.5,6.3,4.8);Cena.arco(m,8,6.3,4.6,{flip:1});
+      for(const x of[5.5,11.5])Cena.arco(m,x,28.3,4.7,{flip:x>8});Cena.arco(m,24.5,28.2,4.6);Cena.arco(m,39,24.3,4.6,{flip:1});Cena.arco(m,49.5,24.3,4.6);Cena.arco(m,40.5,6.3,4.8);Cena.arco(m,50,6.3,4.8,{flip:1});Cena.arco(m,24.5,6.3,4.8);Cena.arco(m,7.5,6.3,4.6,{flip:1});
       for(const[x,z,h]of[[36.6,8.4,3],[54.4,8.4,3.2],[36.6,16.4,2.6],[54.4,18.4,2.8],[17.6,9.5,2.8],[30.4,19.4,2.6],[3.6,15.4,3],[12.4,8.6,3.1],[29.5,29.4,2.8],[59.6,31.4,2.6],[63.4,34.4,2.6]])if(C.t(x,z)==='.'){Cena.coluna(m,x,z,h,{quebrada:hash(x,z)>.55,flip:hash(z,x)>.5});oc(x,z)}
       const L=[];for(const[x,z,n]of[[3.4,29.4,3],[14.6,37.2,3],[30.6,38.4,3],[36.5,30.4,2],[55.4,25.4,3],[55.5,37.4,3],[37.4,20.4,3],[54.5,12.4,2],[18.4,17.6,3],[31.4,16.5,2],[3.5,19.5,3],[12.4,17.4,2],[59.5,28.5,2]])if(C.t(x,z)==='.'){for(let k=0;k<n;k++)L.push([x+(hash(x,k)-.5)*.7,-.1,z+(hash(z,k)-.5)*.5,.5+hash(x+k,z)*1.1,(hash(k,x)-.5)*.7,[0xc0fff0,0xc8b8ff,0xffffff][k%3]]);oc(x,z)}Cena.cristais(L);
       for(const[x,z,c]of[[8,31,0x70ffe0],[24,32,0x80e0ff],[45,30,0x90c0ff],[45.5,14,0xb090ff],[24,12,0x70ffe0],[8,12,0xc090ff],[61,31,0xc080ff]])Cena.luzes.push({x,y:1.7,z,cor:c,f:.85,r:8});

@@ -77,7 +77,7 @@ const PALCOS={
   instante:{ceu:'c_instante',chao:{a:'t_branco',b:'t_rocha',cor:0x9a88c4},luz:{fundo:0x2a1460,neb:0x3a1c78,ceu:0xd0b0ff,chao:0x3a2080,amb:.82,sol:0xffe0b0,solF:.7,dir:[2,12,6],n0:18,n1:52,tinta:[1.02,.98,1.05],sombra:[.03,.0,.08]},ruina:1,clima:'cinza',vazio:2},
 };
 Cena.palco=function(id){
-  const P=PALCOS[id];Gfx.limpa();this.luzes=[];this.arv=null;this.est=id==='vaurin'?'r':'p';Gfx.luz(P.luz);const M=new Malha(),s=id.length*3;
+  const P=PALCOS[id];Gfx.limpa();this.luzes=[];this.arv=null;this.est=P.est||(id==='vaurin'?'r':'p');this.sol=null;Gfx.luz(P.luz);const M=new Malha(),s=id.length*3;
   const ceu=new THREE.Mesh(new THREE.PlaneGeometry(64,24),new THREE.MeshBasicMaterial({map:Gfx.tex(P.ceu),fog:false,depthWrite:false}));ceu.position.set(P.ceuX||0,P.ceuY||6.1,-27);ceu.renderOrder=-5;Gfx.scene.add(ceu);
   const buraco=P.vazio===3?()=>1:P.vazio===2?(x,z)=>{const r=Math.hypot(x/9.6,(z+.4)/4.6);return r>1.12?1:r>1?.6:0}:P.vazio?(x,z)=>Math.max(0,1-Math.hypot((x-9)/2.6,(z+4.6)/1.3),1-Math.hypot((x+10)/3,(z+5.4)/1.5),1-Math.hypot((x-1)/3.4,(z-6.4)/1.3))*1.9:()=>0;
   this.chao(-30,-22,60,UI.retrato?52:34,P.chao,(x,z)=>({b:Math.max(0,1-Math.abs(z-Math.sin(x*.35)*.8)/2.6)*.8,v:buraco(x,z)}),2);if(P.vazio)this.estrelas(-40,-30,80,50,-4);

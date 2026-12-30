@@ -19,7 +19,7 @@ const ALTURA={frosty:1.86,claudia:1.7,baleia:1.72},folhaMapa=id=>id==='frosty'?(
 const andante=(id,x,z,o={})=>{const um=id==='frosty'&&!formaLuz()&&Gfx.imgs.g_wfrosty,a=new Andante(folhaMapa(id),x,z,ALTURA[id],Object.assign({glifo:um?'g_wfrosty':null},o));a.id=id;return a};
 const Campo={
   on:false,trava:0,
-  abre(id,em){
+  abre(id,em){this.vaga=null;this.tpar=0;this.px0=this.pz0=undefined;
     const M=this.M=MAPAS[id];this.id=id;Jogo.mapa=id;if(formaLuz()&&typeof Jogo_!=='undefined')Jogo_.vidroLuz();Gfx.limpa();Cena.seco=!!M.seco;Cena.luzes=[];Gfx.luz(LUZES[M.luz&&M.luz()||id]);this.on=true;this.trava=0;this.ents=[];this.balao=null;this.dest=null;
     this.L=M.g.map(r=>[...r]);this.h=this.L.length;this.w=Math.max(...this.L.map(r=>r.length));this.L.forEach(r=>{while(r.length<this.w)r.push(M.fora||'#')});const E=[];
     for(let z=0;z<this.h;z++)for(let x=0;x<this.w;x++){const c=this.L[z][x];if(M.e&&M.e[c]){E.push([M.e[c],x+.5,z+.5,c]);this.L[z][x]=M.sob&&M.sob[c]||M.base||'.'}}
@@ -31,9 +31,9 @@ const Campo={
   get eu(){return this.her[0]},
   t(x,z){const i=Math.floor(x),j=Math.floor(z);return j<0||i<0||j>=this.h||i>=this.w?'#':this.L[j][i]},
   constroi(M){
-    this.arv=Cena.arv=[];Cena.est=this.id==='vaurin'?'r':M.est||'p';
+    this.arv=Cena.arv=[];this.sol=Cena.sol=[];Cena.est=this.id==='vaurin'?'r':M.est||'p';
     const G=Gfx,T=this,m=8,ml=new Malha(),L=this.L,W=this.w,H=this.h,at=(x,z)=>T.t(x,z),eh=(s)=>(x,z)=>s.includes(at(x,z)),md=(f,x,z)=>{let a=0;for(const[i,j]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])a+=f(x+i,z+j)?1:0;return a/5};
-    const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca=eh(M.trilha||',L'),vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>{if(M.margem){const n=.3*Math.sin(z*1.9+x*.7)+.14*Math.sin(z*4.7-x*3.1),m=.3*Math.sin(x*2.1-z*.6)+.14*Math.sin(x*5.1+z*2.7);x+=n;z+=m}return'~fw='.includes(at(x,z))&&dentro(x,z)};
+    const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca0=eh(M.trilha||',L'),ca=(x,z)=>{if(ca0(x,z))return true;const c=at(x,z);return /[0-9A-Za-z.]/.test(c)&&!'TtpMbrscoLHfg'.includes(c)&&(ca0(x-1,z)&&ca0(x+1,z)||ca0(x,z-1)&&ca0(x,z+1))},vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>{if(M.margem){const n=.3*Math.sin(z*1.9+x*.7)+.14*Math.sin(z*4.7-x*3.1),m=.3*Math.sin(x*2.1-z*.6)+.14*Math.sin(x*5.1+z*2.7);x+=n;z+=m}return'~fw='.includes(at(x,z))&&dentro(x,z)};
     if(M.piso){this.chaoM=null;Cena.piso(ml,this,M.piso)}else this.chaoM=Cena.chao(-m,-m,W+m*2,H+m*2,M.chao,(x,z)=>({b:md(ca,x,z)*.98,v:md(vo,x,z),a:md(ag,x,z)}),2.5);
     if(M.vazioFora||L.some(r=>r.includes('o')||r.includes('_')))Cena.estrelas(-m*2,-m*2,W+m*4,H+m*4);if(L.some(r=>/[~fw=]/.test(r.join(''))))Cena.agua(-m,-m,W+m*2,H+m*2,M.agua);
     const roc=(x,z)=>dentro(x,z)?L[z][x]==='#':!M.vazioFora&&!M.aberto&&z<H;Cena[M.reta?'muralha':'penhasco'](ml,roc,{x0:-4,x1:W+4,z0:-3,z1:H,t:M.rocha,topo:M.rtopo,h:M.rh,cor:M.rcor,piso:(x,z)=>dentro(x,z)&&L[z][x]!=='#'});
@@ -65,9 +65,12 @@ const Campo={
   congela(x,z,quieto){const pil=[[x,z]],visto=new Set(),L=this.L;let n=0;while(pil.length){const[i,j]=pil.shift(),k=i+','+j;if(visto.has(k)||j<0||i<0||j>=this.h||i>=this.w||L[j][i]!=='f')continue;visto.add(k);L[j][i]='g';const d=n++*(quieto?0:.045);const g=new THREE.PlaneGeometry(1.16,1.16),m=new THREE.MeshLambertMaterial({map:Gfx.tex('t_gelo',1),color:0xe8f6ff});const u=g.attributes.uv;for(let q=0;q<4;q++)u.setXY(q,(i+u.getX(q)*1.16)*.3,(j-u.getY(q)*1.16)*.3);const M=new THREE.Mesh(g,m);M.rotation.x=-Math.PI/2;M.rotation.z=(hash(i,j)-.5)*.14;M.position.set(i+.5,-.05+hash(i,j)*.02,j+.5);M.receiveShadow=true;Gfx.scene.add(M);if(!quieto){M.scale.setScalar(.001);let t=-d;const f=dt=>{t+=dt;if(t>0){const s=easeBack(Math.min(1,t/.3));M.scale.setScalar(Math.max(.001,s));if(t-dt<=0){Gfx.neveFina(i+.5,.2,j+.5,7);Gfx.caco(i+.5,.1,j+.5,2,.35)}if(t>.32)Gfx.anim.splice(Gfx.anim.indexOf(f),1)}};Gfx.anim.push(f)}
       pil.push([i+1,j],[i-1,j],[i,j+1],[i,j-1])}if(!quieto&&n){const K='gelo:'+this.id;(Jogo.flags[K]=Jogo.flags[K]||[]).push([x,z]);Som.toca('congela')}return n},
   // numa cena que abre parada, as outras duas ficam ao lado de quem anda na frente, em vez de no mesmo ponto
-  lado(d){const u=this.eu;for(let i=1;i<this.her.length;i++){const h=this.her[i],x=u.x+d*i*1.02,z=u.z+(i%2?-.4:.35);h.x=x;h.z=z;for(let k=i*9-4;k<i*9+5;k++)this.rastro[k]=[x,z];h.olha(-d,0);h.poe()}},
+  // quando o grupo para, as duas saem de tras de quem anda na frente: cada uma acha um lugar livre ao lado
+  abreVaga(){const u=this.eu,H=this.her.filter((a,i)=>i&&!a.livre);if(!H.length)return this.vaga=[];const O=[],usa=[];for(const s of[-1,1])for(const[x,z,p]of[[1.02,-.12,0],[.98,.3,.35],[.9,-.5,.3],[1.3,-.3,.4],[.78,-.72,.9],[.8,.62,1.1],[1.95,-.15,1.3],[1.7,.5,1.5]]){const X=u.x+s*x,Z=u.z+z;let ok=!this.bate(X,Z,.24);for(const k of[.35,.7])ok=ok&&!this.bate(lerp(u.x,X,k),lerp(u.z,Z,k),.12);if(ok)for(const e of this.ents)if(!e.fora&&(e.t==='saida'||e.t==='gatilho'||e.t==='placa'||e.t==='luta')&&Math.abs(X-e.x)<(e.w||1)/2+.1&&Math.abs(Z-e.z)<(e.h||1)/2+.1&&e.t==='placa')ok=false;if(ok)O.push({x:X,z:Z,p,s})}
+    const V=new Map();for(const a of[...H].sort((p,q)=>Math.abs(q.x-u.x)-Math.abs(p.x-u.x))){let m=null,c=9e9;for(const o of O){if(usa.some(q=>Math.hypot(q.x-o.x,q.z-o.z)<.85))continue;const v=o.p+Math.hypot(a.x-o.x,a.z-o.z)*.45+(usa.some(q=>q.s===o.s)?1.5:0);if(v<c){c=v;m=o}}if(m){usa.push(m);V.set(a,[m.x,m.z])}}return this.vaga=V},
+  lado(d){this.vaga=null;const u=this.eu;for(let i=1;i<this.her.length;i++){const h=this.her[i],x=u.x+d*i*1.02,z=u.z+(i%2?-.4:.35);h.x=x;h.z=z;for(let k=i*9-4;k<i*9+5;k++)this.rastro[k]=[x,z];h.olha(-d,0);h.poe()}},
   bate(x,z,r,quem){ // colisao com cenario e entidades
-    for(const[i,j]of[[-r,-r],[r,-r],[-r,r],[r,r]])if(this.solT(this.t(x+i,z+j)))return true;for(const e of this.ents)if(e.solido&&e!==quem&&(e.quad?Math.abs(e.x-x)<.5+r*.92&&Math.abs(e.z-z)<.5+r*.92:Math.hypot(e.x-x,e.z-z)<e.r+r*.8))return true;return false},
+    for(const[i,j]of[[-r,-r],[r,-r],[-r,r],[r,r]])if(this.solT(this.t(x+i,z+j)))return true;for(const s of this.sol||[])if(x+r>s[0]&&x-r<s[2]&&z+r>s[1]&&z-r<s[3])return true;for(const e of this.ents)if(e.solido&&e!==quem&&(e.quad?Math.abs(e.x-x)<.5+r*.92&&Math.abs(e.z-z)<.5+r*.92:Math.hypot(e.x-x,e.z-z)<e.r+r*.8))return true;return false},
   move(o,dx,dz,r,q){ // desliza nas quinas: se so um eixo esta preso, contorna o canto
     let m=false;const L=(x,z)=>!this.bate(x,z,r,q);
     if(dx){if(L(o.x+dx,o.z)){o.x+=dx;m=true}else if(Math.abs(dz)<.01){const p=Math.abs(dx);for(const k of[.12,.25,.4,.55]){const s=L(o.x+dx,o.z+k)?1:L(o.x+dx,o.z-k)?-1:0;if(s&&L(o.x,o.z+s*p)){o.z+=s*p;m=true;break}}}}
@@ -87,7 +90,8 @@ const Campo={
     else if(this.manda){const m=this.manda,dx=m.x-u.x,dz=m.z-u.z,l=Math.hypot(dx,dz);if(l<.08||(m.t-=dt)<0)this.manda=null;else{vx=dx/l;vz=dz/l;cor=m.v||.8;if(l<4.4*cor*dt){u.x=m.x;u.z=m.z}else{u.x+=vx*4.4*cor*dt;u.z+=vz*4.4*cor*dt}u.olha(vx,vz);vx=vz=1e-9}}
     if(livre&&this.forca){const q=this.forca(vx,vz,cor,dt);vx=q[0];vz=q[1];cor=q[2]}let l=Math.hypot(vx,vz);const v=l>1e-6||this.manda?4.4*cor:0;if(this.bt>0){this.bt-=dt;vx*=.2;vz*=.2;l=0}if(l>1e-6){if(l>1){vx/=l;vz/=l}const x0=u.x,z0=u.z;u.olha(vx,vz);if(!this.move(u,vx*v*dt,vz*v*dt,.26)&&this.dest)this.dest=null;this.dist=(this.dist||0)+Math.hypot(u.x-x0,u.z-z0);if(this.dist>.62){this.dist=0;const c=this.t(u.x,u.z);Som.toca('passo_'+(c==='g'?'gelo':this.M.passo||'neve'),{vol:.22,varia:.2});if(this.M.passo!=='pedra')Gfx.poeira(u.x,u.z,2,this.M.po||0xdfe9f5,.5)}}
     const r=this.rastro,q=r[0];if(Math.hypot(u.x-q[0],u.z-q[1])>.09){r.unshift([u.x,u.z]);r.length=60}
-    u.passo(dt,v);for(let i=1;i<this.her.length;i++){const a=this.her[i];if(a.livre){a.passo(dt,a.v||0);continue}const p=r[i*9],dx=p[0]-a.x,dz=p[1]-a.z,d=Math.hypot(dx,dz),vv=d>.05?Math.min(7,d*7):0;if(d>.02){const k=Math.min(1,dt*7);a.x+=dx*k;a.z+=dz*k}if(vv>.4)a.olha(dx,dz);a.passo(dt,vv>.5?4.4:0)}
+    if(l>1e-6||Math.hypot(u.x-(this.px0??u.x),u.z-(this.pz0??u.z))>.004){this.vaga=null;this.tpar=0}else if(livre&&!this.manda){this.tpar=(this.tpar||0)+dt;if(this.tpar>.16&&!this.vaga)this.abreVaga()}this.px0=u.x;this.pz0=u.z;
+    u.passo(dt,v);for(let i=1;i<this.her.length;i++){const a=this.her[i];if(a.livre){a.passo(dt,a.v||0);continue}const vg=this.vaga&&this.vaga.get&&this.vaga.get(a),p=vg||r[i*9],dx=p[0]-a.x,dz=p[1]-a.z,d=Math.hypot(dx,dz),vv=d>.05?Math.min(7,d*7):0;if(d>.02){const k=Math.min(1,dt*7);a.x+=dx*k;a.z+=dz*k}if(vg&&vv<=.4){a.dir=u.dir;a.fl=u.fl}else if(vv>.4)a.olha(dx,dz);a.passo(dt,vv>.5?4.4:0)}
     this.brandePasso(dt);if(!this.camO||!this.camO.fixo)this.camera();
     for(const e of[...this.ents]){if(e.a)e.a.passo(dt,e.vel||0);if(e.t==='luta')this.ronda(e,dt,livre);if(e.eco&&e.a){e.a.s.m.opacity=.45+.2*Math.sin(Gfx.t*2+e.x)}if((e.t==='gatilho'||e.t==='saida'||e.t==='brilho')&&livre&&!e.fora){const w=e.w||1,h=e.h||1;if(Math.abs(u.x-e.x)<w/2+.2&&Math.abs(u.z-e.z)<h/2+.2){if(e.t==='saida')Hist.vai(e.f||(function*(){yield* Hist.troca(e.para,e.em)}));else if(e.t==='brilho'){this.tira(e);if(e.id)Jogo.flags[e.id]=1;Hist.vai(function*(){yield* Hist.ganha(e)})}else{if(e.id)Jogo.flags[e.id]=1;this.tira(e);Hist.vai(e.f)}}}}
     this.mecanismos(dt,livre);
@@ -107,7 +111,7 @@ const Campo={
   bonPoe(){const B=this.bon,u=this.eu,U=B.s.hc/B.bo.D.h,q=Gfx.cam.getWorldDirection(this._v||(this._v=new V3()));B.v.px=B.v.x=u.x;B.v.z=u.z;B.s.pos(u.x,0,u.z);B.s.mesh.position.set(-q.x,-B.bo.fb*U*ESTICA-q.y,-q.z)},
   brande(dx,dz){const B=this.bon,u=this.eu,g=-Math.atan2(dz,dx)*180/Math.PI,px=.0125;if(B){const bo=B.bo;B.k=0;B.fl=!u.fl;B.s.flip=B.fl;B.v.px=B.v.x=u.x;B.v.z=u.z;bo.pose(0);bo.pose(1);bo.ang=bo.a1;bo.tp=9;bo.pose(2);const gi=Math.abs(dz)>Math.abs(dx)?dz<0?90:-90:0;bo.a0+=gi;bo.a1+=gi;bo.ang=bo.a0;bo.arco.a0+=gi;bo.passo(.02);B.s.quadro(2);Gfx.arma(B.v,bo,{g:'geada',d:u.fl?-1:1,campo:1,semLua:1})}
     const mao=B&&B.v.mao,L=(r,cor,at,k,y)=>Gfx.lua(u.x+dx*.45,y-dz*.4,u.z+.12,r,cor,{ini:mao?q=>{const m=mao();q.x=m[0]+dx*.3;q.y=m[1]-dz*.3}:null,giro:g,dir:1,vx:dx*k,vy:-dz*k*.9,px,esp:.5,dur:.42,atraso:at,ordem:8});L(1.42,'gelo',.07,2.4,.95);L(1.05,'umbra',.11,1.6,.95);
-    if(Math.abs(dx)>.5)Gfx.brota(u.x+dx*.8,u.z,6,Math.sign(dx)*1.6,'gelo',{s:.34});Gfx.neveFina(u.x+dx*1.1,.9-dz*.9,u.z+.15,9)},
+    Gelo3.golpe(u.x,u.z,dx,dz);Gfx.neveFina(u.x+dx*1.1,.9-dz*.9,u.z+.15,9)},
   brandePasso(dt){const B=this.bon,u=this.eu;if(!B)return;if(B.k>=.36){if(B.s.g.visible&&++B.q>3){B.s.g.visible=false;u.s.g.visible=!u.oculto}return}B.k+=dt;B.s.g.visible=true;u.s.g.visible=false;if(B.k>.27&&B.bo.i===2)B.s.quadro(0);B.bo.passo(dt,0);this.bonPoe()},
   usa(e){const u=this.eu;if(e.x!=null)u.olha(e.x-u.x,e.z-u.z);
     if(e.t==='agua'){this.bt=.5;{const l=Math.hypot(e.x-u.x,e.z-u.z)||1;this.brande((e.x-u.x)/l,(e.z-u.z)/l)}this.congela(e.ix,e.iz);Gfx.bate(.12);return}
