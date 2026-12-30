@@ -61,7 +61,7 @@ Object.assign(LUTAS,{
 const LZ=(fundo,neb,ceu,chao,sol,tinta,o)=>Object.assign({fundo,neb,ceu,chao,amb:.82,sol,solF:.6,dir:[6,11,5],n0:17,n1:48,tinta,sombra:[.01,.015,.05]},o);
 Object.assign(PALCOS,{
   montanha:{ceu:'c_montanha',ceuY:6.6,chao:{a:'t_neve',b:'t_rocha',cor:0x9aaadc,ea:.14},luz:LZ(0x26386c,0x4a64a4,0xc0d4ff,0x4a5480,0xffe4c0,[1,1,1.04]),clima:'neve'},
-  deserto:{ceu:'c_deserto',ceuY:6.6,chao:{a:'t_areia',b:'t_arenito',cor:0xffe8c8,ea:.26},luz:LZ(0x5a3a3c,0xc08858,0xffe8c8,0x7a5440,0xffd890,[1.05,1,.94],{amb:.9})},
+  deserto:{ceu:'c_deserto',ceuY:6.6,chao:{a:'t_areia',b:'t_arenito',cor:0xc4b0a0,ea:.12},luz:LZ(0x5a3a3c,0xc08858,0xffe8c8,0x7a5440,0xffd8a0,[1.04,1,.96],{amb:.7})},
   nexovar:{ceu:'c_nexovar',ceuY:6.6,chao:{a:'t_latao',b:'t_tijolo',cor:0xc0a898,ea:.3},luz:LZ(0x2c2238,0x5a4458,0xffdcc0,0x4c3a40,0xffc080,[1.04,1,.98])},
   conves:{ceu:'c_nexovar',ceuY:6.6,chao:{a:'t_conves',b:'t_latao',cor:0xd8c0b0,ea:.3},luz:LZ(0x2c2238,0x5a4458,0xffdcd0,0x4c3a40,0xffc890,[1.03,1,1])},
   tsunari:{ceu:'c_tsunari',ceuY:6.6,chao:{a:'t_folhas',b:'t_calcada2',cor:0xffd0b8,ea:.24},luz:LZ(0x3a1c34,0x7a3c50,0xffd0c8,0x5a3440,0xffc898,[1.05,.98,1]),clima:'folhas'},
