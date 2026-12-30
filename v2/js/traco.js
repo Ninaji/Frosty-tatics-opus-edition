@@ -147,11 +147,12 @@ Object.assign(Traco,{
 });
 Object.assign(Bat,{
   *corta(P,f){const J=Traco.jan(),auto=Jogo.cfg.tempo==='auto'||!!this.robo,N=P.N;let t=0,h=0,ant=null,cor=0,baixo=false,preso=0;const st=this.riscos={N,t:0,mao:[],segue:P.T.length>1,esp:P.esp};for(const n of N){n.q=-1;n.k=0}In.come('ok');In.come('volta');for(const d of['cima','baixo','esq','dir'])In.come(d);In.ptr.click=false;In.risco.length=0;
-    const fecha=(n,e)=>{n.err=e;n.tq=t;n.q=e==null?0:e>=-J.p1&&e<=J.p0?2:e>=-J.b1&&e<=J.b0?1:0;n.cedo=e!=null&&e>J.b0;n.n=n.q===2?1:n.q?1-clamp((Math.abs(e)-J.p1)/(J.b0-J.p1),0,1):0;Som.toca(n.q===2?'perfeito':n.q?'bom':'erra',{vol:n.q===2?.8:.5,varia:0,tom:1+n.i*.08})};
+    const fecha=(n,e)=>{n.err=e;n.tq=t;n.q=e==null?0:e>=-J.p1&&e<=J.p0?2:e>=-J.b1&&e<=J.b0?1:0;if(n.so){n.q=Math.min(1,n.q)}n.cedo=e!=null&&e>J.b0;n.n=n.q===2?1:n.q?1-clamp((Math.abs(e)-J.p1)/(J.b0-J.p1),0,1):0;Som.toca(n.q===2?'perfeito':n.q?'bom':'erra',{vol:n.q===2?.8:.5,varia:0,tom:1+n.i*.08})};
     while(h<P.T.length){const dt=(yield)||0;t+=dt;st.t=t;
       if(auto){for(const n of N)if(n.q<0&&t>=n.T){const q=this.robo?this.robo.q('df'):1;fecha(n,q===2?0:q?.16:null);n.ca=n.a+1.4}}
-      else{let k=In.come('ok')||In.come('volta');for(const d of['cima','baixo','esq','dir'])if(In.come(d))k=true;
-        if(k){const n=N.find(n=>n.q<0&&n.T-t<.5);if(n){n.ca=n.a+1.35;fecha(n,n.T-t);Som.toca('corte',{vol:.45,tom:1.2})}}
+      else{// teclado: a direcao da linha branca, num sentido ou no outro, apara. Espaco, Z ou a direcao errada so bloqueiam
+        let k=In.come('ok')||In.come('volta')?1:0,kx=0,ky=0;for(const[d,x,y]of[['cima',0,-1],['baixo',0,1],['esq',-1,0],['dir',1,0]])if(In.come(d)){k=2;kx+=x;ky+=y}
+        if(k){const n=N.find(n=>n.q<0&&n.T-t<.5);if(n){if(k===2){const h=In.dir;if(h.x&&!kx)kx=h.x;if(h.y&&!ky)ky=h.y}const l=Math.hypot(kx,ky)||1,ok=k===2&&Math.abs(kx*n.dx*(P.esp?-1:1)+ky*n.dy)/l>.5;n.ca=ok?Math.atan2(n.dy,n.dx):n.a+1.35;n.so=!ok;fecha(n,n.T-t);Som.toca('corte',{vol:.45,tom:1.2})}}
         const R=In.risco.splice(0);if(In.ptr.down&&!R.length)R.push([In.ptr.x,In.ptr.y,In.ptr.click?1:0]);In.ptr.click=false;if(P.esp)for(const r of R)r[0]=2*P.esp-r[0];
         for(const r of R){if(r[2]||!ant||!baixo){ant=r;cor=0;baixo=true;preso=0;for(const n of N)n.cd=null;st.mao.push([r[0],r[1],1,0]);continue}
           const dx=r[0]-ant[0],dy=r[1]-ant[1],l=Math.hypot(dx,dy);if(l<1)continue;cor+=l;st.mao.push([r[0],r[1],0,0]);
@@ -178,7 +179,7 @@ Object.assign(Bat,{
   riscosUI(dt){const D=this.riscos;if(!D)return;const X=UI.x,J=Traco.jan();X.save();X.lineCap='round';let vivo=0,prox=1;if(D.esp&&!D.fim)this.vidro(D);this.guarda(D,J);
     for(const n of D.N){const cor=n.rew?COR_TRACO.volta:COR_TRACO.mal,c=Math.cos(n.a),s=Math.sin(n.a),V=Traco.V,W=15*n.g;
       if(n.q<0){vivo=1;const f=n.T-D.t;if(f>.82)continue;const h=Traco.ponta(n,D.t),al=clamp((.82-f)*6,0,1),P=k=>[n.x+c*k,n.y+s*k],A=-V*.86;X.globalAlpha=al;
-        if(prox&&(Jogo.flags.lutas||0)<7&&n.i===0){const m=D.N.length>1,tc=In.mao==='tecla';UI.t(tc?'APERTE quando a ponta chegar na marca':m?'SEGURE e siga a linha, ou CORTE em cada marca':'CORTE a ponta quando ela chegar na marca',UI.retrato?UI.W/2:UI.W*.5,UI.retrato?Math.min(UI.H*.8,Math.max(...D.N.map(q=>Math.max(q.p[1],q.z[1])))+64):UI.H-46,{s:23,p:800,al:'center',max:UI.W-30,c:`rgb(${cor})`})}
+        if(prox&&(Jogo.flags.lutas||0)<7&&n.i===0){const m=D.N.length>1,tc=In.mao==='tecla';UI.t(tc?'APERTE a direção da linha branca quando a ponta chegar. Espaço só bloqueia':m?'SEGURE e siga a linha, ou CORTE em cada marca':'CORTE a ponta quando ela chegar na marca',UI.retrato?UI.W/2:UI.W*.5,UI.retrato?Math.min(UI.H*.8,Math.max(...D.N.map(q=>Math.max(q.p[1],q.z[1])))+64):UI.H-46,{s:23,p:800,al:'center',max:UI.W-30,c:`rgb(${cor})`})}
         const fita=(a,b,w,k)=>{const p=P(a),q=P(b);X.fillStyle=k;X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0]-s*w,q[1]+c*w);X.lineTo(q[0]+c*w*2.6,q[1]+s*w*2.6);X.lineTo(q[0]+s*w,q[1]-c*w);X.closePath();X.fill()};
         if(n.rew){const b=P(V*.62),a=P(h);X.lineWidth=W*.9;X.strokeStyle=`rgba(${cor},.4)`;const z=P(h+V*.6);X.beginPath();X.moveTo(a[0],a[1]);X.lineTo(z[0],z[1]);X.setLineDash([16,12]);X.stroke();X.setLineDash([])}
         fita(Math.max(A,h-330),h,W*1.6,`rgba(${cor},.3)`);fita(Math.max(A,h-280),h,W,`rgb(${cor})`);fita(Math.max(A,h-170),h,W*.45,'#fff');prox=0;continue}
@@ -187,7 +188,7 @@ Object.assign(Bat,{
         const o=(10+70*easeOut(k))*(n.q===2?1:.6);for(const q of[-1,1]){X.save();X.translate(n.x-s*o*q,n.y+c*o*q);X.rotate(n.a+q*k*.35);X.fillStyle=`rgb(${cor})`;X.beginPath();X.moveTo(-250,0);X.lineTo(20,q*W*.9);X.lineTo(44,0);X.closePath();X.fill();X.restore()}
         const ca=n.ca??n.a+1.5,l=(n.q===2?190:130)*(1+k*.3),gx=Math.cos(ca)*l,gy=Math.sin(ca)*l;for(const[w,cc]of[[26,'rgba(140,222,255,.5)'],[9,'#fff']]){X.fillStyle=cc;const w2=w*(1-k);X.beginPath();X.moveTo(n.x-gx,n.y-gy);X.lineTo(n.x-Math.sin(ca)*w2,n.y+Math.cos(ca)*w2);X.lineTo(n.x+gx,n.y+gy);X.lineTo(n.x+Math.sin(ca)*w2,n.y-Math.cos(ca)*w2);X.closePath();X.fill()}}
       else{X.strokeStyle='#ff6a7a';X.lineWidth=14*(1-k);X.beginPath();X.moveTo(n.x-c*60,n.y-s*60);X.lineTo(n.x+c*150,n.y+s*150);X.stroke()}
-      UI.t(n.q===2?'APAROU':n.q?'SEGUROU':n.cedo?'CEDO':'PASSOU',n.x,n.y-70-k*22,{s:n.q===2?30:24,p:800,al:'center',c:n.q===2?'#fff':n.q?'#9fe4ff':'#ff8a96',a:1-k*k})}
+      if(!D.N.some(m=>m.i>n.i&&m.q>=0))UI.t(n.q===2?'APAROU':n.so&&n.q?'BLOQUEOU':n.q?'SEGUROU':n.cedo?'CEDO':'PASSOU',n.x,n.y-70-k*22,{s:n.q===2?30:24,p:800,al:'center',c:n.q===2?'#fff':n.q?'#9fe4ff':'#ff8a96',a:1-k*k})}
     X.globalAlpha=1;for(const m of D.mao)m[3]+=dt;while(D.mao.length&&D.mao[0][3]>.16)D.mao.shift();if(D.mao.length>1)this.tinta(D.mao,COR_TRACO.frosty,.9,.8);X.restore();if(D.fim&&!vivo)this.riscos=null},
 });
 // kanji pequeno, desenhado com os mesmos traços que a pessoa faz

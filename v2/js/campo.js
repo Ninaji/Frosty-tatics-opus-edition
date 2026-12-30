@@ -92,7 +92,7 @@ const Campo={
     for(const s of this.arv){let t=false;for(const a of this.her){const dz=s.z-a.z;if(dz>0&&dz<3.4&&Math.abs(s.x-a.x)<s.w*.5)t=true}const o=t?.3:1;s.m.opacity+=(o-s.m.opacity)*Math.min(1,dt*8);s.m.alphaTest=s.m.opacity<.95?.12:.4}
     this.nomeT+=dt;Jogo.tempoT+=dt;
   },
-  ronda(e,dt,livre){const u=this.eu,D=e.D,d=Math.hypot(e.x-u.x,e.z-u.z);e.k+=dt;const y=(D.voa||0)+(D.voa?Math.sin(e.k*2)*.1:0);let vx=0,vz=0,v=0;if(e.esp>0)e.esp-=dt;
+  ronda(e,dt,livre){const u=this.eu,D=e.D;if(e.s.os&&D.voa)e.s.os.voo=1;const d=Math.hypot(e.x-u.x,e.z-u.z);e.k+=dt;const y=(D.voa||0)+(D.voa?Math.sin(e.k*2)*.1:0);let vx=0,vz=0,v=0;if(e.esp>0)e.esp-=dt;
     if(livre&&!e.parado){if(d<(e.vista||4.6)&&!(e.esp>0)){if(e.est!=='caca'){e.est='caca';e.alerta=.7;Som.toca('alerta')}v=e.alerta>0?0:3.15;vx=(u.x-e.x)/d;vz=(u.z-e.z)/d}else{e.est='ronda';const a=Math.sin(e.k*.45+e.ox)*2.2,tx=e.ox+a-e.x,tz=e.oz+Math.sin(e.k*.3)*.5-e.z,l=Math.hypot(tx,tz);if(l>.15){vx=tx/l;vz=tz/l;v=1.1}}}
     if(e.alerta>0)e.alerta-=dt;if(v){const o={x:e.x,z:e.z};this.move(o,vx*v*dt,vz*v*dt,.32,e);if(Math.abs(o.x-e.x)>.001){const f=o.x<e.x;if(e.s.flip!==f)e.s.flip=f}e.x=o.x;e.z=o.z}e.s.quadro(v?(Math.floor(e.k*(v>2?7:4))%2):0);e.s.sy=1+Math.sin(e.k*3)*.015;e.s.esc();e.s.pos(e.x,y,e.z);
     if(livre&&d<.85&&!e.fora&&!(e.esp>0))this.encontra(e,false)},

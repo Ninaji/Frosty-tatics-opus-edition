@@ -66,17 +66,21 @@ class Batalha{
   gela(e,n){ // devolve true se congelou agora
     if(!e.vivo||e.congelado||!e.geloMax)return false;
     if(e.molhado){n*=2;e.molhado=false}e.gelo=Math.min(e.geloMax,e.gelo+n);
-    if(e.gelo>=e.geloMax){e.congelado=true;e.carga=null;return true}return false;
+    // chefe no meio da propria vez: o gelo enche e espera. ele termina todos os golpes e so entao congela
+    if(e.gelo>=e.geloMax){if(e.d.chefe&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;return true}return false;
   }
+  comecaVez(e){this.agindo=e;e.vaiGelar=false}
+  // a vez acabou: devolve true se era a hora de congelar
+  acabaVez(e){this.agindo=null;const c=e.vaiGelar&&e.vivo&&!e.congelado&&e.geloMax&&e.gelo>=e.geloMax&&!this.estado();e.vaiGelar=false;if(c){e.congelado=true;e.carga=null}return!!c}
   asa(l,n){if(l==='b')this.branca=Math.min(ASA_MAX,this.branca+n);else this.negra=Math.min(ASA_MAX,this.negra+n)}
   get penumbra(){return this.branca>=ASA_MAX&&this.negra>=ASA_MAX}
-  mata(e){e.vivo=false;e.hp=0;e.congelado=false;e.gelo=0;e.carga=null;e.preso=0;e.molhado=false}
+  mata(e){e.vivo=false;e.vaiGelar=false;e.hp=0;e.congelado=false;e.gelo=0;e.carga=null;e.preso=0;e.molhado=false}
   fere(o,v,ev,tag={}){ // dano ja calculado
     v=Math.max(1,Math.round(v));
     if(o.escudo>0){const a=Math.min(o.escudo,v);o.escudo-=a;v-=a;if(v<=0){ev.push({t:'bloqueou',u:o,v:a});return 0}}
     if(v>=o.hp&&o.lado==='h'&&o.runas.has('teimosia')&&!o.usouTeimosia){o.usouTeimosia=true;v=o.hp-1;ev.push({t:'teimosia',u:o})}
     o.hp-=v;ev.push(Object.assign({t:'dano',u:o,v},tag));
-    if(o.hp<=0&&o.lado==='i'&&o.d.volta&&!o.voltou&&!tag.caldeira){o.voltou=1;o.hp=Math.round(o.hpMax*o.d.volta);o.congelado=false;o.gelo=0;o.carga=null;ev.push({t:'religou',u:o});return v}
+    if(o.hp<=0&&o.lado==='i'&&o.d.volta&&!o.voltou&&!tag.caldeira){o.voltou=1;o.vaiGelar=false;o.hp=Math.round(o.hpMax*o.d.volta);o.congelado=false;o.gelo=0;o.carga=null;ev.push({t:'religou',u:o});return v}
     if(o.hp<=0){this.mata(o);ev.push({t:'morreu',u:o});if(o.lado==='i'){this.asa('n',1);if(o.d.explode){ev.push({t:'explodiu',u:o});for(const e of this.vivos('i'))this.fere(e,o.atk*o.d.explode*(100/(100+e.def*2.2)),ev,{tipo:'fogo',contra:1})}}}
     return v;
   }

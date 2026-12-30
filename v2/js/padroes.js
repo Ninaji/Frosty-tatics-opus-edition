@@ -7,7 +7,7 @@ const PADROES={
   esquiva:{k:'避',n:'Desvie',d:'O chão acende e a seta mostra a saída. Segure o botão: ela se inclina com você. Puxe para o lado da seta quando estiver quase cheio. No último instante, abre uma brecha.',t:'a direção da seta, quando estiver quase cheio.',c:'255,110,120'},
   silencio:{k:'静',n:'Silêncio',d:'Solte o botão do mouse e não clique em nada, nem nas iscas. Quem se mexe é ouvido.',t:'solte todas as teclas.',c:'190,215,255'},
   contra:{k:'鏡',n:'Responda o kanji',d:'Ele escreve um elemento. Escolha o que vence e desenhe: água apaga fogo, terra bebe água, montanha segura vento, luz abre escuridão.',t:'setas para escolher e para desenhar.',c:'220,170,255'},
-  espelho:{k:'鏡',n:'Espelho',d:'A sua mão aparece do outro lado do vidro. Segure e risque ao contrário para apanhar a linha.',t:'aperte quando a ponta chegar na marca.',c:'200,190,255'},
+  espelho:{k:'鏡',n:'Espelho',d:'A sua mão aparece do outro lado do vidro. Segure e risque ao contrário para apanhar a linha.',t:'aperte para cima ou para baixo quando a ponta chegar na marca. Espaço só bloqueia.',c:'200,190,255'},
 };
 const VENCE={'火':'水','水':'土','風':'山','闇':'光'};
 const SETA={cima:[0,-1],baixo:[0,1],esq:[-1,0],dir:[1,0]};
@@ -23,13 +23,13 @@ Object.assign(Bat,{
   juiz(e){const J=Traco.jan();return e==null?0:e>=-J.p1&&e<=J.p0*1.15?2:e>=-J.b1&&e<=J.b0?1:0},
   *padrao(e,v,d,i,n){this.mudo=1;try{yield* this.padrao_(e,v,d,i,n)}finally{this.mudo=0}},
   *padrao_(e,v,d,i,n){
-    const b=this.b,a=d.a,ox=v.x,oz=v.z,todos=a.alvo==='todos',AL=d.alvos,g=e.d.chefe,alto=g?Math.max(0,v.s.hc-3.6):0,P=PADROES[a.p];this.acaoI=n>1?{i,n}:null;this.banner={t:a.nome,c:COR.mal};
+    const b=this.b,a=d.a,ox=v.x,oz=v.z,todos=a.alvo==='todos',AL=d.alvos,g=e.d.chefe,alto=g?Math.max(0,v.s.hc-3.6+v.voa*.7):0,P=PADROES[a.p];this.acaoI=n>1?{i,n}:null;this.banner={t:a.nome,c:COR.mal};
     Gfx.vel=4;Gfx.foca({x:(todos?.4:.9)-alto*.62,y:1.9+alto*.3,z:0,d:(g?14.6:13)+alto*2.1,yaw:-.06,pitch:.13});v.q(1);yield* espera(.2);yield* this.ensina(a.p);v.q(2);
     let m=0;const bateu=(q,nq,q2)=>{let c=0;for(const h of AL)if(h.vivo&&e.vivo)this.mostra(b.recebe(e,a,h,q,0,c++>0,nq));if(q===0){Gfx.bate(g?.5:.3);this.para(.05)}m++;return e.congelado||!e.vivo||!!b.estado()};
     yield* this['p_'+a.p](e,v,d,bateu);this.jogo=null;yield* espera(.22);v.q(0);const x1=v.x;if(x1!==ox)yield* anima(.25,k=>{v.x=lerp(x1,ox,k)});v.x=ox;v.z=oz;this.banner=null},
   alvoP(d){const V=d.alvos.map(h=>this.v(h)),x=V.reduce((s,w)=>s+w.px,0)/V.length,y=V.reduce((s,w)=>s+w.cy,0)/V.length,z=V.reduce((s,w)=>s+w.z,0)/V.length;return{x,y,z}},
   // etiqueta do padrao: kanji, nome e a tinta do tempo
-  tituloP(p,R,k){const P=PADROES[p],y=R?UI.H*.27:140,w=UI.larg(P.n,{s:30,p:800})+62,x=UI.W/2-w/2;UI.painel(x-12,y-30,w+24,44,{fio:0,l:`rgb(${P.c})`,a:.9});UI.kanji(P.k,x+16,y-8,32,'#ffe2a0');UI.t(P.n,x+44,y+3,{s:30,p:800,c:'#fff'});if(k!=null){const X=UI.x;X.fillStyle='rgba(5,9,30,.7)';X.fillRect(x-12,y+17,w+24,7);X.fillStyle=k<.3?'#ff8a96':`rgb(${P.c})`;X.fillRect(x-12,y+17,(w+24)*clamp(k,0,1),7)}},
+  tituloP(p,R,k){const P=PADROES[p],y=R?UI.H*.27:160,w=UI.larg(P.n,{s:30,p:800})+62,x=UI.W/2-w/2;UI.painel(x-12,y-30,w+24,44,{fio:0,l:`rgb(${P.c})`,a:.9});UI.kanji(P.k,x+16,y-8,32,'#ffe2a0');UI.t(P.n,x+44,y+3,{s:30,p:800,c:'#fff'});if(k!=null){const X=UI.x;X.fillStyle='rgba(5,9,30,.7)';X.fillRect(x-12,y+17,w+24,7);X.fillStyle=k<.3?'#ff8a96':`rgb(${P.c})`;X.fillRect(x-12,y+17,(w+24)*clamp(k,0,1),7)}},
   marcaP(x,y,on,c){const X=UI.x,r=on?20:15;X.save();X.translate(x,y);X.beginPath();X.moveTo(r*1.4,0);X.lineTo(0,r*1.4);X.lineTo(-r*1.4,0);X.lineTo(0,-r*1.4);X.closePath();X.fillStyle=on?'#fff':'rgba(8,14,44,.85)';X.fill();X.lineWidth=4;X.strokeStyle=on?'#fff':`rgb(${c})`;X.stroke();X.restore()},
   selosUI(dt){if(!this.selos)return;for(const s of this.selos){s.k+=dt;const k=s.k/.6;if(k<1)UI.t(s.t,s.x,s.y-30-k*26,{s:s.q===2?34:26,p:800,al:'center',c:s.q===2?'#fff':s.q?'#9fe4ff':'#ff8a96',a:1-k*k})}this.selos=this.selos.filter(s=>s.k<.6)},
   // ---- 切: um risco so, atravessando todos ----

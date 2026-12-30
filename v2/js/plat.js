@@ -1,6 +1,6 @@
 // Ponte com o navegador: arquivos, entrada, som e gravacao.
 // o que nao e novo mora na pasta do jogo anterior, um andar acima. novo: arquivos que so existem aqui
-const Raiz={pai:'../',novo:new Set(typeof NOVO!=='undefined'?NOVO:[]),u(p){return this.novo.has(p)?p:this.pai+p}};
+const Raiz={pai:'../',novo:new Set(typeof NOVO!=='undefined'?NOVO:[]),u(p){return this.novo.has(p)?p+(typeof VERSAO!=='undefined'&&VERSAO[p]?'?v='+VERSAO[p]:''):this.pai+p}};
 const Plat={
   makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c},
   async blob(url){const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);return r.blob()},
