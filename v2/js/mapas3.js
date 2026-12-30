@@ -60,7 +60,6 @@ Object.assign(LUZES,{
   palma:{fundo:0x684878,neb:0x9c6484,ceu:0xf0d0ff,chao:0x64486c,amb:.68,sol:0xffc49c,solF:.62,dir:[-7,10,5],n0:30,n1:70,tinta:[1.02,.99,1.04],sombra:[.03,.01,.07]},
 });
 // casas que passam la embaixo quando o navio anda
-const cidadeEmbaixo=(y=-9,v=1.4)=>{const G=Cena.nivel(y,m=>{for(let i=0;i<9;i++){const x=i*9.5-10,z=2+hash(i,3)*15;Cena.casa3d(m,x,z,5+hash(i,5)*1.6,'nexovar',{flip:hash(i,6)>.5,cor:[0xffffff,0xffe0c8,0xe0e8ff][i%3]});P3.massa(m,'t_rocha',x,-2.4,z-2,4,2.4,3,i,{s:.5,o:{cor:0x9a8090}})}},{semLuz:1});Gfx.anim.push(dt=>{G.position.x-=dt*v;if(G.position.x<-85)G.position.x+=95});return G};
 Object.assign(MAPAS,{
   nexovar:{nome:'Nexovar',sub:'A cidade que não toca o chão',musica:'vila',chao:{a:'t_calcp',b:'t_onda'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,57,6.4,17],g:GRADES.nexovar,
    sobe:(x,z)=>clamp((12.4-z)/2.4,0,1),alto:[[16,3,37,10,1.4],[20,10,22,12,1.4,0,'z'],[31,10,33,12,1.4,0,'z'],[37,12,41,15,0,1.4,'x'],[41,3,65,15,1.4],[46,15,48,21,1.4],[58,15,60,21,1.4]],piso:PISO5,
@@ -97,7 +96,7 @@ Object.assign(MAPAS,{
      for(const[a,b,z,y]of[[2,12,14.12,0],[21,31,12.12,.9],[39,48,12.12,1.7],[53,58,10.12,1.7],[24.4,31.4,26.12,-.6]]){P3.tubo(m,'t_latao',[a,y+.34,z],[b,y+.34,z],.14,{N:8,rep:1,o:{cor:0xf0c8a0}});for(let x=a+.6;x<b;x+=1.8)P3.tubo(m,'t_latao',[x-.08,y+.34,z],[x+.08,y+.34,z],.2,{N:8})}
      // o que segura as plataformas: pilares de ferro, canos e engrenagens
      for(const[x,z,y]of[[3,20,0],[11,20,0],[22,21,.9],[30,21,.9],[40,22,1.7],[47,22,1.7],[54,20,1.7],[57,20,1.7],[26,31,-.6],[40,31,.5],[49,31,.5],[6,31,-1],[12,31,-1]]){P3.tubo(m,'t_latao',[x,y-9,z+.7],[x,y-1.4,z+.7],.34,{N:8,rep:1.4,o:{cor:0xc0a0a8}})}for(const[x,y,z,r,v]of[[7,-1.2,21.24,.8,.5],[26,-.4,22.3,.9,-.5],[44,.3,23.24,.9,.5],[55.5,.4,21.24,.8,-.6],[44.5,-.8,32.24,.9,.4]])Cena.engrenagem(x,y,z,r,{v});
-     pranchaPalma(m);Cena.nave3(m,14,-3.6,9,8);Cena.nave3(m,52,-3.4,29,7,{flip:1});Cena.nave3(m,40,2.4,4.4,10,{flip:1});cidadeEmbaixo(-11,.35)}},
+     pranchaPalma(m);Cena.nave3(m,14,-3.6,9,8);Cena.nave3(m,52,-3.4,29,7,{flip:1});Cena.nave3(m,40,2.4,4.4,10,{flip:1})}},
   palma:{nome:'A Palma Aberta',sub:'O mosteiro que esqueceu de pousar',musica:'bosque',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:Object.assign({},NUVEM,{a:0x3c2c60,b:0xa85c80,c:0xffc8a8}),ini:'A',passo:'pedra',palco:'conves',lim:[9,42,6,12],g:GRADES.palma,
    alto:[[2,3,8,14,1],[8,6,10,11,1,0,'x'],[35,6,37,11,0,.9,'x'],[37,2,49,15,.9]],piso:{a:'t_conves',parede:'t_conves',base:'t_tabua',bcor:0xc09888,cor:0xe0c4b8,s:.36,fundo:3},
    obj:()=>F('eBf')?'':'Vento de frente: segure-se atrás dos mastros',vento:{dir:[-1,0],per:5.6,sopro:1.8,f:5.6,zona:[10,35,3,15],cor:0xf0dcff,tipo:'risco'},
@@ -112,7 +111,7 @@ Object.assign(MAPAS,{
        for(const[x,z]of[[14.5,7],[20.5,11],[26.5,6],[31.5,10]])for(const s of[-1,1]){Cena.cabo3(m,[x,5,z],[x+s*2.2,.75,2.95],.25)}for(const x of[17.4,29])Cena.vela3(m,x,2.3,1.5,3.2,4.4);Cena.vela3(m,40.5,2.2,2.2,2.8,3.6);
        // sombra do balao passando devagar
        const sb=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0x180a28,transparent:true,opacity:.26,depthWrite:false}));sb.rotation.x=-Math.PI/2;sb.scale.set(9,3.4,1);sb.renderOrder=1;Gfx.scene.add(sb);Gfx.anim.push((dt,t)=>sb.position.set(22+Math.sin(t*.12)*3,.03,8.4+Math.sin(t*.19)*.7))}
-     Cena.anel3(49,1.2,7.6,4.6,{w:.22,yaw:1.1});Cena.anel3(1.2,1,7.4,4,{w:.2,yaw:-1.1});Cena.nave3(m,6,-6,24,8);Cena.nave3(m,40,-4,-4,8,{flip:1});cidadeEmbaixo(-10,1.6)}},
+     Cena.anel3(49,1.2,7.6,4.6,{w:.22,yaw:1.1});Cena.anel3(1.2,1,7.4,4,{w:.2,yaw:-1.1});Cena.nave3(m,6,-6,24,8);Cena.nave3(m,40,-4,-4,8,{flip:1})}},
 });
 // de cima da gondola, o mesmo botao parte
 {const p0=Campo.perto,g0=Campo;Campo.perto=function(){const r=p0.call(this);if(r)return r;const u=this.eu,g=u&&this.ents.find(e=>e.t==='gondola'&&!e.mov&&u.x>e.m.position.x&&u.x<e.m.position.x+e.w&&u.z>e.m.position.z&&u.z<e.m.position.z+e.h);return g?{t:'parte',x:u.x,z:u.z,r:.4,mec:{rot:'Partir',usa:function*(){yield* Campo.viajaGd(g)}}}:null}}
