@@ -2,12 +2,14 @@
 const PIXELS={};
 function pixels(n){if(PIXELS[n])return PIXELS[n];const im=Gfx.imgs[n];if(!im)return null;const c=Plat.makeCanvas(im.width,im.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height);return PIXELS[n]={w:im.width,h:im.height,p:new Uint32Array(d.data.buffer)}}
 const mola=(s,alvo,k,c,dt)=>{s.v+=((alvo-s.x)*k-s.v*c)*dt;s.x+=s.v*dt};
+// abertura da asa em cada pose (graus), quanto cada ombro sai para o lado, e altura
+const ASA_PE=[[8,5,13,-1],[16,5,11,-1],[26,5,10,-1],[6,6,12,-1],[36,4,8,-1],[6,7,12,-1]];
 const PERNA=/^(coxa|canela|perna|patas)/,CABECA=new Set(['cabelo','cabeca','rosto','orelha','chifre_e','chifre_d','franja','touca','olho_e','olho_d','fita']);
 // folga em volta da celula para a arma girar e o corpo cair sem cortar: [lados, alto]; arco: centro, raio e giro da arma no golpe
 const FOLGA={claudia:[56,24],baleia:[58,44],cavalo:[8,8],caranguejo:[14,16]},ARCO={baleia:{r:84,a0:-20,a1:-210,mao:[-12,60]}},GENTE=new Set(['frosty','claudia','baleia']);
 class Boneco{
   constructor(id,o={}){
-    const D=this.D=PECAS[id];this.id=id;const F=FOLGA[id]||[0,0];this.fx=F[0];this.fy=F[1];this.W=D.w+F[0]*2;this.fb=o.baixo||0;this.H=D.h+F[1]+this.fb;this.gente=GENTE.has(id);this.ritmo=this.gente?2.1:id==='cavalo'?3.4:3;this.arma={x:0,v:0};this.fase=Math.random()*6;this.at=pixels('q_'+id+(o.luz&&Gfx.imgs['q_'+id+'_luz']?'_luz':''));this.mk=o.glifo?pixels('q_'+id+'_g'):null;this.es=D.q[0].a!=null?pixels('q_espada'):null;this.empunha(o.espada??(id==='frosty'&&typeof Jogo!=='undefined'?Jogo.espada:7));
+    const D=this.D=PECAS[id];this.id=id;const F=FOLGA[id]||[0,0];this.fx=F[0];this.fy=F[1];this.W=D.w+F[0]*2;this.fb=o.baixo||0;this.H=D.h+F[1]+this.fb;this.gente=GENTE.has(id);this.ritmo=this.gente?2.1:id==='cavalo'?3.4:3;this.arma={x:0,v:0};this.fase=Math.random()*6;this.at=pixels('q_'+id+(o.luz&&Gfx.imgs['q_'+id+'_luz']?'_luz':''));this.asaP=o.luz&&id==='frosty'?pixels('q_asap'):null;this.mk=o.glifo?pixels('q_'+id+'_g'):null;this.es=D.q[0].a!=null?pixels('q_espada'):null;this.empunha(o.espada??(id==='frosty'&&typeof Jogo!=='undefined'?Jogo.espada:7));
     const n=this.W*this.H,tx=b=>{const t=new THREE.DataTexture(new Uint8Array(b.buffer),this.W,this.H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;return t};
     this.b=new Uint32Array(n);this.t=tx(this.b);if(this.mk){this.bm=new Uint32Array(n);this.tm=tx(this.bm)}this.tmp=null;
     this.i=0;this.vis=0;this.tp=9;this.ta=Math.random()*6;this.ang=D.q[0].a||0;this.a0=this.a1=this.ang;this.du=0;this.asa={x:0,v:0};this.fio={x:0,v:0};this.saia={x:0,v:0};this.co={x:0,v:0};this.ac=1;this.tomba=0;this.gira=0;this.arco=null;this.monta()}
@@ -33,8 +35,10 @@ class Boneco{
     const cy=Math.round(.75*s(t)+.2+clamp(this.co.x,-3,4)),hy=s(t-.7)>.7?1:0,A=this.ang-(this.tomba||0)*48,da=q.a!=null?((A-q.a+540)%360+360)%360-180:0;
     // a arma no golpe: a vassoura passa por cima da cabeca, a lanca recua e dispara
     let ga=this.arma.x,dxa=0;if(this.golpe){const e=this.e||0;if(this.id==='baleia')ga=tr?-190*e:190*(1-e);else if(this.id==='claudia')dxa=Math.round(tr?10*Math.min(1,e*3):10*(1-e)*(1-e))}
+    // forma final: as duas asas inteiras, penduradas das costas como na folha dela, atras do cabelo e do corpo
+    const ap=this.asaP;if(ap)for(const[n,l,X]of[['asa_e',1,56],['asa_d',0,16]]){const P=q.p.find(k=>k[0]===n);if(!P)continue;const d=ASA_PE[this.i],a=d[0]+(this.asa.x+3.5*s(t-.4))*.9+(l?0:8),f=clamp(Math.round((a+14)/6),0,15);this.cola(b,bm,ap,null,f*72,l*90,72,90,Math.round(P[7])+fx+(l?-d[1]:d[2])-X,Math.round(l?Math.min(P[8],q.p.find(k=>k[0]==='asa_d')[8]+3):P[8])+fy+cy+d[3]-38,0)}
     for(const[n,x0,y0,w,h,ax,ay,px0,py0]of q.p){
-      let g=0,x=x0+fx,dy=(PERNA.test(n)?0:cy)+fy;const px=px0+fx,y=y0,py=py0;if(CABECA.has(n))dy+=hy;
+      if(ap&&(n==='asa_e'||n==='asa_d'))continue;let g=0,x=x0+fx,dy=(PERNA.test(n)?0:cy)+fy;const px=px0+fx,y=y0,py=py0;if(CABECA.has(n))dy+=hy;
       switch(n){
         case'asa_e':g=this.asa.x+4*s(t-.4);break;case'asa_d':g=-this.asa.x-4*s(t-.4);break;
         case'cabelo':g=this.fio.x+1.8*s(t-1.2);break;case'fita':g=this.fio.x*1.3+5*s(t-1.4);break;case'cauda':g=this.fio.x*.8+4*s(t-1.6);break;

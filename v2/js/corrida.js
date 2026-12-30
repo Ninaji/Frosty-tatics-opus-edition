@@ -17,7 +17,7 @@ const PASSA={
 class Corrida{
   constructor(id,o={}){const P=PALCOS[id],S=Gfx.scene,DX=this.DX=400,L=this.L=o.comp||230,n0=S.children.length,nA=Gfx.anim.length,nL=Cena.luzes.length,ml=Cena.ml,A=UI.retrato?52:34,x0=30-L;this.d=0;this.G=new THREE.Group();
     const f=PASSA[id]||((M,i,x)=>Cena.pilar3(M,x,-5-(i%2)*1.4,4.8,{t:P.chao.b,r:.4,cor:P.chao.cor})),M=new Malha();Cena.ml=null;const seco=Cena.seco;Cena.seco=!P.arv;
-    Cena.chao(x0,-22,L,A,P.chao,(x,z)=>({b:Math.max(0,1-Math.abs(z-Math.sin(x*.35)*.8)/2.6)*.8,v:0}),1);
+    Cena.chao(x0,-22,L,A,P.chao,(x,z)=>({b:Math.max(0,1-Math.abs(z-Math.sin(x*.35)*.8)/2.6)*.8,v:P.vazio?clamp(Math.max(z-4.5-hash(Math.round(x*.8),2)*1.1,-z-7.4-hash(Math.round(x*.7),4)*1.6)*2.5+.5,0,1):0}),P.vazio?2:1);if(P.vazio){const w=S.children.length;Cena.estrelas(x0,-24,L,60,-4);S.children.slice(w).forEach(m=>m.position.x+=0)}
     for(let i=0,x=20;x>x0+12;i++){f(M,i,x+hash(i,3)*1.6-.8);x-=5.4+hash(i,9)*1.8}M.poe();
     Cena.seco=seco;Cena.ml=ml;for(const m of S.children.slice(n0))this.G.add(m);S.add(this.G);Gfx.anim.length=nA;Cena.luzes.length=nL;
     const T=this.T=Gfx.tex(P.ceu).clone();T.wrapS=THREE.MirroredRepeatWrapping;T.repeat.set(2,1);T.needsUpdate=true;this.c=new THREE.Mesh(new THREE.PlaneGeometry(128,24),new THREE.MeshBasicMaterial({map:T,fog:false,depthWrite:false}));this.c.position.set(DX+(P.ceuX||0),P.ceuY||6.1,-27);this.c.renderOrder=-5;S.add(this.c);this.anda(0)}

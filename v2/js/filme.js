@@ -23,6 +23,8 @@ const Rig={
     const B=this.mul(M,this.aff(lan-ti,[95.7,67.3],[95.7,67.3]));k(['fita'],{M:B,g:{fita:20+fit}});k(['lanca'],{M:this.mul(B,[1.75,0,-48,0,1.45,-27.9])});k(['braco_e'],{M:B})},
   // a asa dela, do tamanho do desenho dela: gira no ombro, abre os dedos e a ponta atrasa (20 quadros por batida). fase 0 = aberta e reta, sobe ate meia volta
   asa(X,[x,y],fase,longe){const im=Gfx.imgs.q_asa;if(!im)return;const n=((Math.round(fase/6.2832*20)%20)+20)%20,l=(formaLuz()?2:0)+(longe?1:0);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*80,l*77,80,77,Math.round(x-23),Math.round(y-56),80,77)},
+  // a asa pendurada de quando ela esta em pe na forma final. n: abertura de 0 (fechada) a 15 (toda erguida); e: a da esquerda, escura
+  asaPe(X,[x,y],n,e){const im=Gfx.imgs.q_asap;if(!im)return;n=clamp(Math.round(n),0,15);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*72,e?90:0,72,90,Math.round(x)-(e?56:16),Math.round(y)-38,72,90)},
   // Frosty deitada no ar, asas abertas e a espada na frente
   rasante(X,x,y,{incl=-58,esp=18,fase=0,cab=0,sai=0,per=0}={}){const p='golpe',M=this.aff(incl,[140,125],[x,y]),f=(so,g,N)=>this.des(X,'frosty',p,N||M,{so,g}),ra=this.ap(M,[153,120]);this.asa(X,[ra[0]-9,ra[1]-1],fase-.3,1);
     f(['cabelo'],{cabelo:-18+cab},this.mul(M,this.aff(-incl*.72,[129.2,113.6],[129.2,113.6])));f(['saia_fundo']);const G={coxa_d:-34,coxa_e:-6,saia_e:-20+sai*.8,saia_d:-30+sai,saia_centro:-24+sai*1.2};f(['coxa_d','coxa_e'],G);
@@ -53,7 +55,7 @@ class Filme{
   asa(dt,w){if(w)this.fa+=w*dt;else this.fa+=(Math.round(this.fa/6.2832)*6.2832-this.fa)*Math.min(1,7*dt);return w?this.fa:this.fa+.2*Math.sin(this.t*17)}
   fala(w,t){const B=this.B;B.balao=B.balao.filter(b=>b.u!==w.u);B.balao.push({u:w.u,t,k:0,d:1.15})}
   static area(P,o={}){const a=Traco.area(),k=Math.min(1.1,(a.x1-a.x0)/680,(a.y1-a.y0)/330),x=(a.x0+a.x1)/2+(UI.retrato?0:40)+(o.x||0)*k,y=(a.y0+a.y1)/2+(o.y||0)*k;return[{i:0,c:o.reto?0:1,p:P.map(([m,w])=>[x+m*k,y+w*k])}]}
-  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);UI.t(GOLPES[this.g].nome,W/2,h*.68,{s:UI.retrato?26:28,p:800,al:'center',c:'#fff',a:this.bar});if(this.tr)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
+  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);UI.t(this.nome||GOLPES[this.g].nome,W/2,h*.68,{s:UI.retrato?26:28,p:800,al:'center',c:'#fff',a:this.bar});if(this.tr)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
   *roda(acaba,passo){const B=this.B;B.banner=null;const jg={ui:()=>this.faixas(),info:()=>null};B.jogo=jg;
     try{while(this.t<acaba){const d0=(yield)||0;let k=this.ve;B.jogo=jg;
       if(!this.tr&&this.tI<this.QT.length-1&&this.t>=this.QT[this.tI+1]){this.tI++;Som.abafa(true);this.tr=B.traca(this.g,()=>({x:0,y:1.3,z:0}),this.v,{N:this.riscos(this.tI),cor:this.cores[this.tI]});this.tr.next()}

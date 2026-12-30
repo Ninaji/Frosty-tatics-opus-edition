@@ -5,9 +5,9 @@ Object.assign(LUZES,{
 });
 Object.assign(PALCOS,{
   // a luta com o dragao: laje partida, e o chao estrelado entrando pelas fendas
-  beira:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x8478b8},luz:{fundo:0x1c0e48,neb:0x321a6c,ceu:0xd0b0ff,chao:0x3a2080,amb:.84,sol:0xf0d0ff,solF:.66,dir:[-3,12,6],n0:18,n1:52,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},ruina:1,clima:'cinza',vazio:2},
+  beira:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x62588e},luz:{fundo:0x1c0e48,neb:0x2c1860,ceu:0xd4ccf4,chao:0x3c3070,amb:.74,sol:0xfff4f0,solF:.46,dir:[-3,12,6],n0:18,n1:52,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},ruina:1,brilhoR:.3,clima:'cinza',vazio:2},
+  vigia:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x8478b8},luz:{fundo:0x1c0e48,neb:0x321a6c,ceu:0xd4ccf4,chao:0x3c3070,amb:.62,sol:0xfff0ea,solF:.3,dir:[-3,12,6],n0:24,n1:60,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},clima:'cinza',vazio:3},
 });
-PASSA.beira=PASSA.instante||PASSA.vaurin;TERRA.vaurin=0xa8e8e0;TERRA.beira=0xc8b0ff;
 Object.assign(MAPAS,{
   camaras:{nome:'Câmaras de Eco',sub:'Embaixo de Vaurin. Nada se ouve uma vez só',musica:'vaurin',est:'r',chao:{a:'t_vaurin',b:'t_calcada',cor:0xb8ccd4},rocha:'t_vaurin',rtopo:'t_vaurin',rh:2.3,cristais:1,clima:'motas',ini:'A',passo:'pedra',palco:'vaurin',g:GRADES.camaras,
     obj:()=>!Campo.aberto('a')?'Duas placas e uma pessoa só. Use o cristal que grava passos':!F('f6sin')?'Suba e repita a melodia dos três cristais':!Campo.aberto('b')?'Três placas: a caixa, o eco e você':!F('fMf')?'Siga até a Câmara Mãe':'Saia para a beira',

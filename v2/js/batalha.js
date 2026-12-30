@@ -40,7 +40,7 @@ const Bat={
   v(u){return this.vis.get(u)},
   // ---------- entrada ----------
   *lutar(op){
-    this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||L[1];this.apert=UI.retrato?.58:1;
+    this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||(/^[fhi]/.test(op.luta||'')&&!op.lista?Math.max(L[1],Math.min(Jogo.nivel-2,L[1]+5)):L[1]);this.apert=UI.retrato?.58:1;
     this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed});
     
     this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.carimbo=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
@@ -286,7 +286,8 @@ const Bat={
     if(this.op.final){this.on='final';return'vitoria'}
     b.herois.forEach(h=>{const g=Jogo.heroi(h.id);if(g)g.hp=Math.max(1,Math.round(Math.min(h.hpMax,(h.vivo?h.hp:0)+h.hpMax*.25)))});
     yield* espera(.45);Som.musica(null,.3);Som.toca('vitoria',{varia:0});this.camBase({x:3,d:11.5,yaw:.14});b.herois.forEach(h=>{const v=this.v(h);v.tomba=0;v.q(v.u.id==='claudia'?0:3)});{const w=b.herois.filter(h=>h.vivo);if(w.length)this.bordao(w[Math.random()*w.length|0],'vitoria',{sempre:1})}
-    const xp=this.op.xp||b.xp+(LUTAS[this.op.luta]&&LUTAS[this.op.luta][2]?220:0),est=b.quebras*3+b.inimigos.length*2+(b.inimigos.some(e=>e.d.chefe)?25:0),n0=Jogo.nivel,x0=Jogo.xp;Jogo.xp+=xp;Jogo.estil+=est;const n1=Jogo.nivel;
+    // quem passou do nivel do lugar aprende menos ali: assim o fim da historia nao fica facil demais
+    const dn=LUTAS[this.op.luta]?Jogo.nivel-LUTAS[this.op.luta][1]:0,xp=this.op.xp||Math.max(1,Math.round((b.xp+(LUTAS[this.op.luta]&&LUTAS[this.op.luta][2]?220:0))*(dn<=0?1:[.6,.35,.18,.1][Math.min(3,dn-1)]))),est=b.quebras*3+b.inimigos.length*2+(b.inimigos.some(e=>e.d.chefe)?25:0),n0=Jogo.nivel,x0=Jogo.xp;Jogo.xp+=xp;Jogo.estil+=est;const n1=Jogo.nivel;
     const novos=[];if(n1>n0)for(const h of Jogo.herois())if(h.id!=='frosty')for(const[g,l]of HEROES[h.id].golpes)if(l>n0&&l<=n1)novos.push([h.id,g]);if(n1>n0){Jogo.herois().forEach(h=>h.hp=Jogo.max(h))}
     this.res={tr:n1-n0,xp,est,qb:b.quebras,n0,n1,x0,k:0,novos};let t=0,ok=false;while(!ok){t+=(yield)||0;this.res.k=t;if(t>.6&&(In.come('ok')||(In.ptr.click&&!(In.ptr.click=false))))ok=true;if(this.robo&&t>.3)ok=true}
     if(n1>n0)Som.toca('ok');this.res=null;yield* anima(.3,k=>{Gfx.u.escuro.value=k});this.on=false;this.fecha();return'vitoria'},

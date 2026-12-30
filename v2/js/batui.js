@@ -2,7 +2,7 @@
 Object.assign(Bat,{
   ui(){
     if(!this.on||!this.b)return;const X=UI.x,W=UI.W,H=UI.H,R=UI.retrato,b=this.b;
-    if(this.on==='final')return;
+    if(this.on==='final'){if(this.jogo&&this.jogo.ui)this.jogo.ui(R);this.tracoUI(UI.dt);this.riscosUI(UI.dt);const d=this.desenho&&this.desenho.fase!=='some';for(const q of this.balao)if(!d&&!Hist.im)this.fala1(q,R);return}
     if(this.letra>0){X.fillStyle='#000';const h=H*.1*this.letra;X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h)}
     if(!this.cut&&!this.res&&!this.rebob&&!this.grito&&!(this.jogo&&this.jogo.ui)){for(const e of b.inimigos)if(e.vivo&&!this.treinoD)this.placa(e);if(!this.treinoD){this.fila(R);b.herois.forEach((h,i)=>this.ficha(h,i,R));this.asas(R);this.filaUI(R)}}
     for(const n of this.nums)this.numero(n);
@@ -71,7 +71,7 @@ Object.assign(Bat,{
         const by=yy+ch-17;if(D.custo<0)UI.t('+1',x+12,by+7,{s:21,p:800,c:'#7fe0a8'});else for(let k=0;k<D.custo;k++){X.save();X.translate(x+19+k*17,by);X.rotate(Math.PI/4);X.fillStyle=off?'#5a688e':'#6fd0ff';X.fillRect(-5.5,-5.5,11,11);X.restore()}
         let rx=x+cw-18;const bz=by;{const by=kj?bz-28:bz,k2=kj&&br&&(D.gelo||D.molha);if(kj)rx=x+(k2?50:22);if(br){UI.martelo(rx-2,by-2,11,pronto?'#fff':'#ffd890');rx-=28}const ng=(D.gelo||0)*(D.mult?D.mult.length-(D.quebraFim?1:0):0);if(ng){if(ng>3||D.alvo==='todos'&&ng>1){UI.t('×'+ng,rx+(kj?20:6),by+7,{s:19,p:800,al:'right',c:COR.gelo});rx-=26;UI.floco(kj?rx+58:rx+2,by,9,true)}else for(let k=0;k<ng;k++)UI.floco(rx-k*20,by,9,true)}else if(D.geloPerf){UI.floco(rx,by,9,false);rx-=24}if(D.molha){X.fillStyle='#8fd8ff';X.beginPath();X.moveTo(rx,by-10);X.quadraticCurveTo(rx+9,by+2,rx,by+8);X.quadraticCurveTo(rx-9,by+2,rx,by-10);X.fill()}
         if(D.cura)kj?UI.t('cura',x+12,by+7,{s:19,p:800,c:COR.bem}):UI.t('cura',x+cw-12,by+7,{s:19,p:800,al:'right',c:COR.bem})}}
-      if(D)this.faixaVolta(g,x,yy,cw);
+      if(D)this.faixaVolta(g,x,yy,cw,0,1);
       if(ac){if(m.fase==='alvo'&&m.g!==g){m.fase='golpe'}if(off){Som.toca('nao');this.avisos=[{t:'Falta fôlego. Golpes básicos recuperam 1.',c:COR.mal,k:0,d:1.3}]}else this.escolhe(m,g)}});
     if(foco&&foco!=='@itens'){const w=R?W-20:Math.min(700,W-300);if(!R){UI.painel(18,y0-46,w,38,{fio:0,c:8});UI.t(GOLPES[foco].desc,32,y0-20,{s:21,max:w-28})}else{const L=UI.linhas(GOLPES[foco].desc,w,{s:20});L.forEach((l,i)=>UI.t(l,W/2,fy-(b.penumbra?34:22)-(L.length-1-i)*23,{s:20,al:'center'}))}}
     if(b.penumbra&&m.fase!=='alvo'){const pw=R?236:290,px=R?W-pw-8:W-16-pw,py=R?fy-24:H-190;if(UI.botao('pen',ULTIMOS[u.id].nome.toUpperCase()+(R||!UI.teclado()?'':'  (C)'),px,py,pw,46,{s:R?20:22})||In.come('c'))m.res={penumbra:1};this.faixaVolta(POST_ULT[u.id],px,py,pw,1)}
