@@ -38,8 +38,9 @@ class Boneco{
         case'saia':g=this.saia.x*.6+.8*s(t-1.4);break;case'saia_e':case'saia_d':case'saia_centro':g=this.saia.x+1.5*s(t-1.5);break;
         case'pena':g=this.fio.x+4*s(t-1);break;case'garra_e':g=5*s(t-.3);break;case'garra_d':g=-5*s(t-.3);break;
         case'touca':{const k=Math.min(1,this.tp/.3);dy-=Math.round(Math.sin(k*3.14)*7);g=-24*(1-k);break}
-        case'lanca':case'item':g=ga+.8*s(t-.5);x+=dxa;break;
-        case'espada':if(Math.abs(da)>3&&this.es){const n=ESPADA.length,k=((Math.round(A*n/360)%n)+n)%n,E=ESPADA[k];this.cola(b,bm,this.es,null,E[0],E[1],E[2],E[3],Math.round(q.m[0])+fx+E[4],Math.round(q.m[1])+E[5]+dy,0);continue}g=da+1.2*s(t-.5)}
+        // arma e rigida: no repouso so sobe e desce em pixel inteiro, junto com a mao; giro pequeno quebraria a lamina em degraus
+        case'lanca':case'item':g=Math.abs(ga)>2.5?ga:0;x+=dxa;break;
+        case'espada':if(Math.abs(da)>3&&this.es){const n=ESPADA.length,k=((Math.round(A*n/360)%n)+n)%n,E=ESPADA[k];this.cola(b,bm,this.es,null,E[0],E[1],E[2],E[3],Math.round(q.m[0])+fx+E[4],Math.round(q.m[1])+E[5]+dy,0);continue}g=0}
       this.cola(b,bm,at,mk,ax,ay,w,h,x,y+dy,g,px+(x-x0-fx),py+dy)}
     if(gt)this.vira(b,this.b,bm,this.bm);this.t.needsUpdate=true;if(this.tm)this.tm.needsUpdate=true}
   // a textura sobe de baixo para cima; por isso a linha invertida no destino
