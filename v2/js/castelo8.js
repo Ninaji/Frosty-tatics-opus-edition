@@ -26,7 +26,7 @@ class Gelo8{
   some(){Gfx.scene.remove(this.G);this.G.traverse(o=>{if(o.geometry&&o!==this.cr)o.geometry.dispose();if(o.material)o.material.dispose()})}
 }
 const Fim8={
-  *tudo(){const o=this.o=Queda.pega();yield* this.conversa(o);yield* this.duelo(o);yield* this.tampa(o);yield* this.larga(o);Bat.fecha();Bat.on=false;Hist.semHud=0;yield* this.cidade();Jogo.flags.fim=1;Jogo.acabaLuz();Jogo.descansa();Jogo.grava();yield* this.seis()},
+  *tudo(){const o=this.o=Queda.pega();yield* this.conversa(o);yield* this.duelo(o);yield* this.tampa(o);yield* this.larga(o);Bat.fecha();Bat.on=false;Hist.semHud=0;yield* this.cidade();Jogo.flags.fim=1;Jogo.acabaLuz();Jogo.descansa();Jogo.grava()},
   // o corpo cansa e deita. a respiraçao anda sozinha
   deita(o,de=0,d=1.2){const v=o.v,self=this;const D_=o.D||(o.D=new Drag(v));v.s.g.visible=false;o.dk=de;o.viva=(o.viva||0)+1;const id=o.viva;Cor.roda((function*(){while(o.viva===id){yield;D_.cai(o.dk,(1.6+1.4*o.dk)*Math.sin(Gfx.t*(o.medo?5:1.5))*(o.medo?.7:1));D_.mostra(v.px,0)}})());return anima(d,k=>{o.dk=lerp(de,o.alvo==null?.42:o.alvo,k)})},
   levanta(o){o.viva=(o.viva||0)+1;if(o.D){o.D.some();o.D=null}o.v.s.g.visible=true},
@@ -103,7 +103,7 @@ const Fim8={
     {C.v=3;const x=C.x;yield* anima(.5,k=>{C.x=lerp(x,24,k);C.poe()});C.v=0}yield* Hist.narra('Claudia abraçou primeiro.\nEla vai dizer que foi o cavalo.',{alto:1,d:5});yield* D('claudia','Foi o Conselho que me empurrou.',{e:'bico'});yield* Q();yield* D('baleia','Sentem, sentem! Hoje quem serve sou eu!',{e:'bandeja'});yield* Hist.fade(1,.5);
     // a mesa na rua, cada um no seu lugar
     c.some();si.some();Campo.eu.x=22.3;Campo.eu.z=9.9;C.x=19.7;C.z=9.8;B.x=21;B.z=10.7;Campo.eu.olha(-1,0);C.olha(1,0);B.olha(0,-1);for(const h of Campo.her){h.v=0;h.poe()}const c2=cavaloMapa(17.4,10),s2=siriMapa(21.4,8.86);cam(20.6,9.5,{d:9.4});Gfx.foca({x:20.6,d:9.4},1);yield* Hist.fade(0,.6);yield* Cha8.serve();
-    yield* Hist.fade(1,.7);yield* Hist.imagem('i_cha',{lento:1});Hist.preto=0;yield* espera(1);yield* Hist.narra('Não matamos o dragão.\nAprendemos a deixar ele dormir.',{alto:1,d:7});yield* espera(.6);Hist.cr={k:0};let k=0;while(1){k+=(yield)||0;Hist.cr.k=k;if(Bat.robo&&k>1||k>4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}Hist.cr=null;Plat.set('zerou',1);yield* Hist.fade(1,.6);Hist.im=null;c2.some();s2.some();Campo.camO=null;Campo.abre('velaryn',[24.5,10]);Som.musica('fim');Jogo.em=[24.5,10];Jogo.grava();yield* Hist.fade(0,.8);yield* D('frosty','Se eu precisar dela de novo, eu sei de onde puxar.',{e:'leve'})},
+    yield* Hist.fade(1,.7);yield* Hist.imagem('i_cha',{lento:1});Hist.preto=0;yield* espera(1);yield* Hist.narra('Não matamos o dragão.\nAprendemos a deixar ele dormir.',{alto:1,d:7});yield* espera(.6);Hist.cr={k:0};let k=0;while(1){k+=(yield)||0;Hist.cr.k=k;if(Bat.robo&&k>1||k>4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}Hist.cr=null;Plat.set('zerou',1);yield* Hist.fade(1,.6);Hist.im=null;c2.some();s2.some();Campo.camO=null;Campo.abre('velaryn',[24.5,10]);Som.musica('fim');Jogo.em=[24.5,10];Jogo.flags.cha8=1;Jogo.grava();yield* Hist.fade(0,.8);yield* D('frosty','Se eu precisar dela de novo, eu sei de onde puxar.',{e:'leve'})},
 };
 // ---------- o cha: segure para servir, solte na marca ----------
 const Cha8={

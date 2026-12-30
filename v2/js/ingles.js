@@ -1550,6 +1550,8 @@ const EN={
 "Sede":"Thirst",
 "Quando você quebra um inimigo, recupera 1 de fôlego.":"When you shatter an enemy, you restore 1 breath.",
 "Asa Branca":"White Wing",
+"O grupo começa a luta com 1 de fôlego a mais, e aparar tem 20% mais folga.":"The party starts each fight with 1 extra breath, and the parry window is 20% wider.",
+"Os golpes de gelo e de penumbra da Frosty causam 10% mais dano.":"Frosty's ice and twilight strikes deal 10% more damage.",
 "Um lugar vazio nas costas, do lado esquerdo. Nenhum traço pega aqui. Ainda.":"An empty place on her back, on the left side. No stroke holds here. Not yet.",
 "Chifre Dourado":"Golden Horn",
 "O osso não aceita tinta nenhuma. Parece esperar outra coisa.":"The bone takes no ink at all. It seems to be waiting for something else.",
@@ -2462,7 +2464,7 @@ const T_NOMES='Gigante|Veloz|Vampírico|Tocado pelo Paradoxo|Couraçado|Ecoante|
 // apelido vem antes do nome em ingles; tira um por vez ate sobrar um nome conhecido
 const EN_R=[[new RegExp('^(.+) ('+T_NOMES+')$'),m=>{const L=[m[2]];let n=m[1],q;while(EN[n]===undefined&&(q=EN_R[0][0].exec(n))){L.unshift(q[2]);n=q[1]}return L.map(a=>trad(a)).join(' ')+' '+trad(n)}],
   [/^(\d+) estilhaços$/,m=>pl(m[1],'shard')],
-  [/^Glifo achado: (.+)$/,m=>'Glyph found: '+trad(m[1])],
+  [/^Glifo achado: (.+)$/,m=>'Glyph found: '+trad(m[1])],[/^Glifo aceso: (.+)$/,m=>'Glyph lit: '+trad(m[1])],
   [/^Glifo: (.+)$/,m=>'Glyph: '+trad(m[1])],
   [/^(\d+) quebras?\.\nEu contei\.$/,m=>pl(m[1],'shatter')+'.\nI counted.'],
   [/^Falta (\d+) floco\. Desenhe/,m=>pl(m[1],'flake')+' to go. Draw close to the line.'],

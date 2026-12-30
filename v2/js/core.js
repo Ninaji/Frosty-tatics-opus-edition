@@ -21,7 +21,7 @@ class Batalha{
     this.nivel=nivel;this.uid=0;this.branca=op.branca||0;this.negra=op.negra||0;this.quebras=0;this.fila=op.fila?[...op.fila]:[];this.acoes=[];this.pilha=[];
     this.herois=grupo.map(g=>{const s=atributos(g.id,g.nivel,g.runas,g.forja,g.luz,g.equip);return this.novo({lado:'h',id:g.id,nome:HEROES[g.id].nome,hpMax:s.hp,hp:Math.min(s.hp,Math.max(0,g.hp==null?s.hp:g.hp)),atk:s.atk,def:s.def,spd:s.spd,mag:s.mag,qb:s.qb,runas:new Set(g.runas||[]),nivel:g.nivel,golpes:g.golpes||null})});
     this.inimigos=[];inimigos.forEach(i=>this.entra(i));
-    this.folego=Math.min(FOLEGO_MAX,3+(this.herois.some(h=>h.runas.has('folego'))?2:0));
+    this.folego=Math.min(FOLEGO_MAX,3+(this.herois.some(h=>h.runas.has('folego'))?2:0)+(this.herois.some(h=>h.runas.has('asa'))?1:0));
     if(op.emboscada){this.herois.forEach(h=>h.av*=.35);this.inimigos.forEach(e=>{if(e.geloMax)this.gela(e,1)})}
     if(op.surpresa)this.inimigos.forEach(e=>e.av*=.4);
   }
@@ -92,7 +92,7 @@ class Batalha{
     const G=GOLPES[g],ev=[];if(!o.vivo)return ev;const E=o.d,basico=G.custo<0;
     const MA=G.tipo!=='fisico'&&G.tipo!=='sombra'?u.mag||0:0,pd=G.dupla&&this.par(u,g);let m=G.mult[i]*(pd?(u.atk+pd.atk+MA+(pd.mag||0)*.5)*.62:u.atk+MA)*(n==null?1+[0,.25,.5][q]:.62+.93*n)*(100/(100+o.def*2.2))*(.95+this.rng()*.1);
     const quebra=G.quebra||(G.quebraFim&&i===G.mult.length-1);
-    if(u.forca)m*=1+u.forca;if(G.lava&&o.escudo>0){o.escudo=0;ev.push({t:'lavou',u:o})}if(basico&&u.runas.has('neve'))m*=.8;
+    if(u.forca)m*=1+u.forca;if(u.runas.has('chifre')&&(G.tipo==='gelo'||G.tipo==='penumbra'))m*=1.1;if(G.lava&&o.escudo>0){o.escudo=0;ev.push({t:'lavou',u:o})}if(basico&&u.runas.has('neve'))m*=.8;
     if(o.escudoC&&!quebra)m*=.25;
     if(E.couro&&!o.congelado&&!quebra)m*=1-E.couro;else if(E.couro&&!o.congelado)m*=1-E.couro*.6;
     if(E.casca&&!o.aberta&&!o.congelado)m*=.5;

@@ -61,7 +61,7 @@ const RUNAS={
   sede:{nome:'Sede',desc:'Quando você quebra um inimigo, recupera 1 de fôlego.'},
 };
 // A arvore de glifos da Frosty: tatuagens de luz sobre um corpo de umbra. Cada no e um golpe ou uma runa.
-// c: custo em tracos | v: vizinhos | p: lugar no desenho (0..1) | fim: so acende no final da historia
+// c: custo em tracos | v: vizinhos | p: lugar no desenho (0..1) | fim: acende sozinho quando ela muda de forma, no capitulo 6
 const GLIFOS={
   geada:{g:1,c:0,v:['rajada','neve','folego','negra']},negra:{g:1,c:0,v:['geada','branca','martelo','corvo']},
   rajada:{g:1,c:1,v:['geada','nevasca','eco','gume']},branca:{g:1,c:1,v:['negra','pena','resposta','casca']},
@@ -69,7 +69,7 @@ const GLIFOS={
   neve:{c:1,v:['geada','eco']},folego:{c:1,v:['geada','pressa']},eco:{c:1,v:['neve','rajada','presa']},gume:{c:2,v:['rajada','presa','pressa']},presa:{c:1,v:['eco','gume']},pressa:{c:1,v:['folego','gume']},
   estilhaco:{c:2,v:['nevasca','martelo','sede']},martelo:{c:2,v:['negra','estilhaco','crepusculo','sede']},sede:{c:1,v:['martelo','estilhaco']},corvo:{c:1,v:['negra','pena']},
   pena:{c:1,v:['branca','corvo','resposta']},resposta:{c:2,v:['branca','pena']},casca:{c:1,v:['branca','raiz','teimosia']},raiz:{c:1,v:['casca','teimosia']},teimosia:{c:2,v:['casca','raiz']},
-  asa:{fim:1,nome:'Asa Branca',desc:'Um lugar vazio nas costas, do lado esquerdo. Nenhum traço pega aqui. Ainda.',v:[]},chifre:{fim:1,nome:'Chifre Dourado',desc:'O osso não aceita tinta nenhuma. Parece esperar outra coisa.',v:[]},
+  asa:{fim:1,nome:'Asa Branca',desc:'Um lugar vazio nas costas, do lado esquerdo. Nenhum traço pega aqui. Ainda.',luz:'O grupo começa a luta com 1 de fôlego a mais, e aparar tem 20% mais folga.',v:[]},chifre:{fim:1,nome:'Chifre Dourado',desc:'O osso não aceita tinta nenhuma. Parece esperar outra coisa.',luz:'Os golpes de gelo e de penumbra da Frosty causam 10% mais dano.',v:[]},
 };
 // ataques inimigos: t = instantes (s) em que cada golpe chega; carga = avisa um turno antes; eco = repete
 const A=(nome,mult,t,o)=>Object.assign({nome,mult,t,alvo:'um'},o);

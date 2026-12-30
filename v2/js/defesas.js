@@ -87,7 +87,7 @@ Object.assign(Bat,{
       X.restore();if(M.ink.length>1)this.tinta(M.ink,c,.95,.9);
       if(aj&&pr&&!parou){this.dicaD('rebate',R,c);const f=pr.t-st.t,m=mira().find(m=>m.u===e);if(m&&f<V+.3){const g=clamp((.07-f)/.16,0,1);if(In.mao==='tecla')this.teclinha(q.x,q.y+58,In.zxc?'←':'A',f<.1);else if(!M.g)this.fantasma(q.x+Math.cos(m.g)*g*150,q.y+Math.sin(m.g)*g*150,f<.45,{c,a:.92,de:g>0?[q.x,q.y]:null})}}}};
     this.jogo.info=()=>{const n=N.find(n=>n.q<0),q=B(),m=mira().find(m=>m.u===e);return n&&m&&{p:'rebate',f:n.t-st.t,x:q.x,y:q.y,g:m.g}};
-    const fecha=(n,q,j)=>{n.q=q;const p=B(),V3_=this.alvoP(d);this.contaD('rebate',j&&j.r==='alvo'&&q===2||q&&!j?1:0);let txt='ACERTOU';
+    const fecha=(n,q,j)=>{n.q=q;const p=B(),V3_=this.alvoP(d);if(j&&!j.m&&j.r==='alvo')j={r:'fora',g:-2.4};this.contaD('rebate',j&&j.r==='alvo'&&q===2||q&&!j?1:0);let txt='ACERTOU';
       if(!q){Som.toca('batida');if(n.cedo)txt='CEDO DEMAIS'}
       else if(j&&j.r==='alvo'&&q===2){txt='REBATEU';const m=j.m;n.vai=[p.x,p.y,m.x,m.y];Som.toca('bandeja',{tom:1.5,varia:0});Som.toca('flecha',{tom:1.5,vol:.7});Bat.para(.05);Gfx.lua(V3_.x-.6,V3_.y,.6,1.3,'ouro',{vx:-4,dur:.3,px:.014,ordem:8});const h=d.alvos.find(h=>h.vivo);if(h){this.v(h).reage(2,.3);Cor.roda((function*(){yield* espera(.24);if(m.u.vivo){m.w.ox=-.3;Bat.mostra(Bat.b.rebate(m.u,h));Gfx.bate(.25);Gfx.faisca(m.w.px,m.w.cy,m.w.z+.3,14,0xffd890)}})())}}
       else if(j&&j.r==='fora'){txt=q===2?'PARA FORA':'DE RASPÃO';n.vai=[p.x,p.y,p.x+Math.cos(j.g)*900,p.y+Math.sin(j.g)*900];Som.toca('bandeja',{tom:.95,vol:.7})}

@@ -124,7 +124,7 @@ Object.assign(Bat,{
 // e o comeco do outro. Da para segurar e seguir a linha inteira, ou soltar e cortar de novo em cada marca ----
 Object.assign(Traco,{
   V:640, // velocidade da ponta, em pixels por segundo
-  jan(){const m=Jogo.cfg.tempo;return m==='generoso'?{p0:.15,p1:.12,b0:.34,b1:.19}:{p0:.1,p1:.085,b0:.23,b1:.13}},
+  jan(){const m=Jogo.cfg.tempo,J=m==='generoso'?{p0:.15,p1:.12,b0:.34,b1:.19}:{p0:.1,p1:.085,b0:.23,b1:.13};if(Jogo.aceso('asa')){J.p0*=1.2;J.p1*=1.2}return J},
   // cada golpe tem sempre o mesmo caminho, para dar para aprender; as vezes comeca de baixo. m: marca no meio do trecho; o risco chega de lado, vindo do inimigo.
   // S: um ataque, ou varios seguidos. Varios viram uma linha so: o fim de um e o comeco do outro
   defesa(S,pos){S=Array.isArray(S)?S:[S];const q0=pos(),p=Gfx.projeta(q0.x,q0.y,q0.z),R=UI.retrato,A=this.area(),T=[],pt=[],n=S.reduce((s,a)=>s+a.t.length,0),F=[],Le=[],G=[],FI=[];let lado=1,t0=0;

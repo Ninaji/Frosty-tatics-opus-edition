@@ -9,21 +9,34 @@ const Hist={
       if(this.pula)break;if(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)||Bat.robo){if(c.k<t.length&&!Bat.robo)c.k=t.length;else{Som.toca('mover',{vol:.4});break}}}
     this.cx=null},
   *narra(t,o={}){if(this.pula)return;t=trad(t);this.nt={t,k:0,o};let p=0;while(1){p+=(yield)||0;this.nt.k=p;if(this.pula||Bat.robo&&p>.1)break;if(p>.5&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break;if(p>(o.d||2.4+t.length*.055))break}this.nt=null},
-  *escolha(q,t,ops){t=trad(t);const c=this.cx={q,t,k:t.length,o:{},nome:NOMES[q]||'',ops,r:null};UI.foco.escolha='e0';if(Bat.robo){this.cx=null;return Bat.robo.escolhe?Bat.robo.escolhe(t):0}while(c.r==null)yield;this.cx=null;return c.r},
+  // ---- cenas longas do mapa ----
+  // Cada luta, premio ou escolha conta como um passo feito. O save guarda quantos passos ja foram, e ao recarregar a cena
+  // volta dali: o que ja passou corre no escuro, sem fala e sem repetir luta nem premio.
+  // DESDE: por onde comecar quando o save e de antes disto existir
+  DESDE:{fB_:()=>Jogo.flags.luz&&!Jogo.flags.fBf?2:0,iB_:()=>Jogo.flags.iBf&&!Jogo.flags.fim?2:0},
+  *op(f,pulou,meio){const c=Jogo.cena;if(!c||c.d)return yield* f();const i=c.i++;if(i<c.n){if(pulou)pulou();if(c.i>=c.n){this.salta=0;this.pula=false}return c.r[i]}c.d=1;c.meio=meio;const r=yield* f();c.d=0;c.meio=0;c.n=c.i;c.r[i]=r;return r},
+  *encena(e){const v=Jogo.cena&&Jogo.cena.id===e.id?Jogo.cena:null,n=v?v.n:(this.DESDE[e.id]||(()=>0))(),c=Jogo.cena={id:e.id,mapa:Campo.id,n,r:v&&v.r||[],i:0},it=e.f();
+    try{if(n>0){this.salta=1;this.pula=true;this.preto=1;let r,k=0;while(this.salta&&k++<60000){r=it.next(.05);if(r.done){yield* this.fade(0,.4);return}}this.salta=0;this.pula=false}if(v&&this.preto>.5)Cor.roda(this.fade(0,.6));yield* it}finally{this.salta=0;if(Jogo.cena===c)Jogo.cena=null}},
+  *escolha(...a){return yield* this.op(()=>this.escolha_(...a))},
+  *escolha_(q,t,ops){t=trad(t);const c=this.cx={q,t,k:t.length,o:{},nome:NOMES[q]||'',ops,r:null};UI.foco.escolha='e0';if(Bat.robo){this.cx=null;return Bat.robo.escolhe?Bat.robo.escolhe(t):0}while(c.r==null)yield;this.cx=null;return c.r},
   *fade(a,d=.45){const p=this.preto;yield* anima(this.pula?.05:d,k=>{this.preto=lerp(p,a,k)})},
   *imagem(n,o={}){this.im=n?{n,k:0,a:0,o}:null;if(n)yield* anima(this.pula?.05:.8,k=>{if(this.im)this.im.a=k})},
   *some_im(){if(this.im){const i=this.im;yield* anima(this.pula?.05:.6,k=>{i.a=1-k});this.im=null}},
   // ---- acoes ----
   *troca(m,em){yield* this.fade(1);yield* Jogo_.resto();Campo.camO=null;Campo.abre(m,em);Jogo.em=null;Jogo.grava();yield* espera(.15);yield* this.fade(0)},
-  *luta(id,o={}){
+  *luta(...a){return yield* this.op(()=>this.luta_(...a))},
+  *luta_(id,o={}){
     const M=Campo.id,P=Campo.eu?[Campo.eu.x,Campo.eu.z]:null,zona={sopro:'neve',vila:'neve',bosque:'bosque',vaurin:'vaurin',instante:'instante',trono:'trono'}[M]||MAPAS[M].palco,pul=this.pula;this.pula=false;if(o.f)yield* o.f();Jogo.flags.lutas=(Jogo.flags.lutas||0)+1;
     Som.toca('entra');Som.musica(null,.15);yield* anima(.5,k=>{Gfx.u.raio.value=k*.35;Gfx.u.flash.value.set(1,1,1,k*k*.9);Gfx.c.d=lerp(14.5,9,k)},x=>x);Gfx.u.raio.value=0;Gfx.u.flash.value.w=0;Campo.on=false;this.preto=0;
     let r,aj=0;while(1){const g0=JSON.stringify([Jogo.membros,Jogo.itens,Jogo.branca,Jogo.negra]);r=yield* Bat.lutar(Object.assign({luta:id,palco:zona,musica:/B2?$/.test(id)?(id==='zB'?'final':'chefe'):/[EM]$/.test(id)?'chefe':'luta',alivio:Math.min(.5,aj*.12)},o));if(r!=='derrota'||o.podePerder)break;
       const q=JSON.parse(g0);Jogo.membros=q[0];Jogo.itens=q[1];Jogo.branca=q[2];Jogo.negra=q[3];Gfx.u.escuro.value=1;this.perdeu={k:0,r:null};UI.foco.perdeu='p0';if(Bat.robo)this.perdeu.r='ajuda';while(!this.perdeu.r)yield;const e=this.perdeu.r;this.perdeu=null;Gfx.u.escuro.value=0;Jogo.conta('derrotas');Jogo.membros.forEach(m=>m.hp=null);if(e==='ajuda'){aj++;Jogo.itens=Object.assign({},Jogo.max_);Jogo.branca=Jogo.negra=3}}
     if(o.final)return r;Gfx.u.escuro.value=0;this.preto=1;if(o.fica)return r;Campo.abre(M,P);Campo.nomeT=9;this.pula=pul;Jogo.em=P;yield* this.fade(0,.35);if(Jogo.nivel>=2&&!Jogo.flags.dicaGlifo)yield* this.glifo1();return r},
-  *ganha(e){const L=[];if(e.estil){Jogo.estil+=e.estil;L.push(['estil',`${e.estil} estilhaços`,'Servem para forjar as armas na fogueira.'])}for(const k of['pocao','brasa','cha'])if(e[k]){Jogo.max_[k]+=e[k];Jogo.itens[k]+=e[k];L.push([k,`${ITENS[k].nome} +${e[k]}`,'Você carrega mais um. Volta cheio em toda fogueira.'])}if(e.runa){Jogo.runas.push(e.runa);L.push(['runa','Glifo achado: '+RUNAS[e.runa].nome,RUNAS[e.runa].desc])}
+  *ganha(e){return yield* this.op(()=>this.ganha_(e))},
+  *ganha_(e){const L=[];if(e.estil){Jogo.estil+=e.estil;L.push(['estil',`${e.estil} estilhaços`,'Servem para forjar as armas na fogueira.'])}for(const k of['pocao','brasa','cha'])if(e[k]){Jogo.max_[k]+=e[k];Jogo.itens[k]+=e[k];L.push([k,`${ITENS[k].nome} +${e[k]}`,'Você carrega mais um. Volta cheio em toda fogueira.'])}if(e.runa){Jogo.runas.push(e.runa);L.push(['runa','Glifo achado: '+RUNAS[e.runa].nome,RUNAS[e.runa].desc])}
     for(const l of L){Som.toca('ganha');this.pr={l,k:0};let k=0;while(1){k+=(yield)||0;this.pr.k=k;if(Bat.robo||k>.4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}this.pr=null}
     if(e.runa&&!Jogo.flags.dicaRuna){Jogo.flags.dicaRuna=1;yield* this.diz('frosty','Uma runa gravada na pedra. É um glifo que alguém escreveu antes de mim. Este eu copio de graça.',{e:'leve'});yield* this.diz('claudia','Você acabou de desenhar isso em si mesma?',{e:'severa'});yield* this.diz('frosty','E posso desenhar na sua lança também. Duas por arma, pelo menu.')}Jogo.grava()},
+  // os dois glifos que so a forma final acende. quem ja tinha passado da fuga ve ao carregar
+  *formaNova(){const f=Jogo.flags;if(!f.luz||!f.fBf||f.viuLuz)return;for(const k of['asa','chifre']){Som.toca('ganha');Som.toca('luz',{vol:.5});this.pr={l:['runa','Glifo aceso: '+GLIFOS[k].nome,GLIFOS[k].luz,k],k:0};let t=0;while(1){t+=(yield)||0;this.pr.k=t;if(Bat.robo||t>.4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}this.pr=null}f.viuLuz=1;Jogo.grava()},
   // primeiro traco: a arvore se apresenta
   *glifo1(){Jogo.flags.dicaGlifo=1;yield* this.diz('frosty','Espera. Está coçando.');yield* this.diz('frosty','Eu sou feita de umbra. Tinta não pega em mim. Luz pega.',{e:'seria'});yield* this.diz('frosty','Cada coisa que eu aprendo de verdade, eu escrevo no corpo. Um traço de cada vez. Acho que cabe mais um.',{e:'leve'});this.pula=false;yield* this.arvore();Jogo.grava()},
   *arvore(){if(Bat.robo&&!Bat.robo.mao){Jogo.auto();return}this.ar=1;Menu.ri=0;Menu.gs=null;UI.foco.runas='nrajada';while(this.ar)yield},
@@ -32,7 +45,7 @@ const Hist={
   conversas(){const k=Campo.id,L=(CONVERSAS[k]||[]).filter(c=>!Jogo.flags[c.id]&&(!c.se||c.se()));return L[0]},
 };
 const custoForja=n=>30+n*25;
-const D=(q,t,o)=>Hist.diz(q,t,o),Q=(t='Prrrf.')=>{Som.toca('relincho',{vol:.5});return Hist.diz('cavalo',t)},R_=(t='Clac.')=>{Som.toca('pinca');return Hist.diz('rodape',t)},anda=function*(x,z,v,t=4){Campo.manda={x,z,v,t};while(Campo.manda)yield},cam=(x,z,o={})=>{Campo.camO=Object.assign({x,z,d:11},o)};
+const D=(q,t,o)=>Hist.diz(q,t,o),Q=(t='Prrrf.')=>{Som.toca('relincho',{vol:.5});return Hist.diz('cavalo',t)},R_=(t='Clac.')=>{Som.toca('pinca');return Hist.diz('rodape',t)},anda=function*(x,z,v,t=4){if(Hist.salta){Campo.pula(x,z);return}Campo.manda={x,z,v,t};while(Campo.manda)yield},cam=(x,z,o={})=>{Campo.camO=Object.assign({x,z,d:11},o)};
 // ---------- Capitulo 1: Sopro ----------
 const cavaloMapa=(x,z,fl)=>{const s=Boneco.bicho('cavalo',2.358,{mancha:.7,flip:fl});s.quadro(4);s.pos(x,0,z);return s},siriMapa=(x,z)=>{const s=Boneco.bicho('caranguejo',.65,{mancha:.18});s.quadro(4);s.pos(x,0,z);return s};
 const H1={
