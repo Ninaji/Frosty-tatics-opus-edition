@@ -15,6 +15,8 @@ class Boneco{
     this.i=0;this.vis=0;this.tp=9;this.ta=Math.random()*6;this.ang=D.q[0].a||0;this.a0=this.a1=this.ang;this.du=0;this.asa={x:0,v:0};this.fio={x:0,v:0};this.saia={x:0,v:0};this.co={x:0,v:0};this.ac=1;this.tomba=0;this.gira=0;this.arco=null;this.monta()}
   // qual espada esta na mao: 0 a 6, ou 7 para a espadona
   empunha(q){this.qe=q;if(q<7){this.es2=pixels('q_espadas');if(!this.es2)this.qe=7}this.alc=this.qe<7?ALCANCE[this.qe]:99}
+  // virada, a forma final usa a folha com as cores dos dois lados trocadas: o chifre de ouro e a asa escura ficam sempre do lado direito dela
+  lado(v){if(!this.asaP||this.vira===v||!Gfx.imgs.q_frosty_luz_e)return;const antes=this.vira;this.vira=v;this.at=pixels(v?'q_frosty_luz_e':'q_frosty_luz');this.asaP=pixels(v?'q_asap_e':'q_asap');if(v||antes)this.monta()}
   static tem(id){return typeof PECAS!=='undefined'&&PECAS[id]&&!!Gfx.imgs['q_'+id]}
   // muda de pose: a espada faz o caminho ate o angulo novo e o resto acompanha com atraso
   pose(i){
@@ -83,7 +85,7 @@ baleia:[["dano","cabelo",-12,56,-18,0.8,0.55],["espera","cauda",-122,-24,-13,1,1
 Object.assign(Boneco.prototype,{
   deita(){const W=this.W,H=this.H,b=this.b,bm=this.bm,X=W/2,Y=H-this.fb-5,s=Math.sin(this.ta*1.5+this.fase),D=this.D;b.fill(0);if(bm)bm.fill(0);
     for(const[po,n,g,x,y,ex,ey]of DEITADA[this.id]){
-      if(po==='asa'){const A=pixels('q_asa');if(A)this.cola(b,bm,A,null,18*80,((this.asaP?2:0)+(n?1:0))*77,80,77,Math.round(X+g[0]-23),Math.round(Y+g[1]-56),0);continue}
+      if(po==='asa'){const A=pixels('q_asa');if(A)this.cola(b,bm,A,null,18*80,((this.asaP?2:0)+(!n===!!this.vira?1:0))*77,80,77,Math.round(X+g[0]-23),Math.round(Y+g[1]-56),0);continue}
       const k=D.q[POSE_I[po]].p.find(q=>q[0]===n);if(!k)continue;const sobe=/^(torso|cabeca|rosto|orelha|chifre|franja|braco_d)/.test(n)?s*.6:0;this.colaM(b,bm,this.at,this.mk,k[5],k[6],k[3],k[4],k[7]-k[1],k[8]-k[2],g,X+x,Y+y-sobe,ex,ey)}
     if(this.es){const T=this.qe<7?ESPADAS[this.qe]:ESPADA,n=T.length,E=T[((Math.round(183*n/360)%n)+n)%n];this.cola(b,bm,this.qe<7?this.es2:this.es,null,E[0],E[1],E[2],E[3],Math.round(X-18)+E[4],Math.round(Y-2)+E[5],0)}
     this.t.needsUpdate=true;if(this.tm)this.tm.needsUpdate=true},

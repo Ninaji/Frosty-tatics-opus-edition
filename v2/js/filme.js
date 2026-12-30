@@ -6,7 +6,7 @@ const Rig={
   P:{cavalo:{galope1:0,galope2:1,galope3:2,empinar:3,parado:4,coice:5}},pose(n,p){const i=this.P[n]?this.P[n][p]:{espera:0,preparar:1,golpe:2,pronta:3,dano:4,defesa:5}[p];return PECAS[n].q[i]},
   peca(n,p,q){return this.pose(n,p).p.find(k=>k[0]===q)},
   // desenha a pose p de n com a matriz M. o: g {peca: graus no pivo}, so, fora, d {peca: [dx,dy]}
-  des(X,n,p,M,o={}){const im=Gfx.imgs['q_'+n+(n==='frosty'&&formaLuz()?'_luz':'')],Q=this.pose(n,p);
+  des(X,n,p,M,o={}){const im=Gfx.imgs['q_'+n+(n==='frosty'&&formaLuz()?X.M&&X.M.r.flip&&Gfx.imgs.q_frosty_luz_e?'_luz_e':'_luz':'')],Q=this.pose(n,p);
     for(const[q,x,y,w,h,ax,ay,px,py]of Q.p){if(o.so&&!o.so.includes(q)||o.fora&&o.fora.includes(q))continue;const g=o.g&&o.g[q]||0,d=o.d&&o.d[q]||[0,0],N=g||d[0]||d[1]?this.mul(M,this.aff(g,[px,py],[px+d[0],py+d[1]])):M;X.setTransform(N[0],N[3],N[1],N[4],N[2],N[5]);
       if(q==='espada'&&Jogo.espada<7&&Gfx.imgs.q_espadas){const T=ESPADAS[Jogo.espada],k=((Math.round(Q.a*T.length/360)%T.length)+T.length)%T.length,E=T[k];X.drawImage(Gfx.imgs.q_espadas,E[0],E[1],E[2],E[3],Math.round(Q.m[0])+E[4],Math.round(Q.m[1])+E[5],E[2],E[3]);continue}
       X.drawImage(im,ax,ay,w,h,x,y,w,h)}},
@@ -22,9 +22,9 @@ const Rig={
     c(['cauda','perna_df','perna_tf']);k(['cabelo'],{g:{cabelo:-8+cab}});c(['corpo','perna_t','perna_d']);k(['perna_e'],{g:{perna_e:24-sai*.5},d:{perna_e:[18,8]}});k(['saia'],{g:{saia:4+sai}});c(['cabeca']);k(['torso','cabeca'],{g:{cabeca:-ti*.8-cab*.12}});
     const B=this.mul(M,this.aff(lan-ti,[95.7,67.3],[95.7,67.3]));k(['fita'],{M:B,g:{fita:20+fit}});k(['lanca'],{M:this.mul(B,[1.75,0,-48,0,1.45,-27.9])});k(['braco_e'],{M:B})},
   // a asa dela, do tamanho do desenho dela: gira no ombro, abre os dedos e a ponta atrasa (20 quadros por batida). fase 0 = aberta e reta, sobe ate meia volta
-  asa(X,[x,y],fase,longe){const im=Gfx.imgs.q_asa;if(!im)return;const n=((Math.round(fase/6.2832*20)%20)+20)%20,l=(formaLuz()?2:0)+(longe?1:0);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*80,l*77,80,77,Math.round(x-23),Math.round(y-56),80,77)},
+  asa(X,[x,y],fase,longe){const im=Gfx.imgs.q_asa;if(!im)return;const n=((Math.round(fase/6.2832*20)%20)+20)%20,l=(formaLuz()?2:0)+(!longe===!!(X.M&&X.M.r.flip&&formaLuz())?1:0);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*80,l*77,80,77,Math.round(x-23),Math.round(y-56),80,77)},
   // a asa pendurada de quando ela esta em pe na forma final. n: abertura de 0 (fechada) a 15 (toda erguida); e: a da esquerda, escura
-  asaPe(X,[x,y],n,e){const im=Gfx.imgs.q_asap;if(!im)return;n=clamp(Math.round(n),0,15);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*72,e?90:0,72,90,Math.round(x)-(e?56:16),Math.round(y)-38,72,90)},
+  asaPe(X,[x,y],n,e){const im=X.M&&X.M.r.flip&&Gfx.imgs.q_asap_e||Gfx.imgs.q_asap;if(!im)return;n=clamp(Math.round(n),0,15);X.setTransform(1,0,0,1,0,0);X.drawImage(im,n*72,e?90:0,72,90,Math.round(x)-(e?56:16),Math.round(y)-38,72,90)},
   // Frosty deitada no ar, asas abertas e a espada na frente
   rasante(X,x,y,{incl=-58,esp=18,fase=0,cab=0,sai=0,per=0}={}){const p='golpe',M=this.aff(incl,[140,125],[x,y]),f=(so,g,N)=>this.des(X,'frosty',p,N||M,{so,g}),ra=this.ap(M,[153,120]);this.asa(X,[ra[0]-9,ra[1]-1],fase-.3,1);
     f(['cabelo'],{cabelo:-18+cab},this.mul(M,this.aff(-incl*.72,[129.2,113.6],[129.2,113.6])));f(['saia_fundo']);const G={coxa_d:-34,coxa_e:-6,saia_e:-20+sai*.8,saia_d:-30+sai,saia_centro:-24+sai*1.2};f(['coxa_d','coxa_e'],G);
@@ -76,7 +76,7 @@ Object.assign(Bat,{
 
 // um quadro solto onde se monta uma pose inteira; ox, oy: o ponto dele que fica no lugar pedido do mundo
 class Montagem{
-  constructor(W,H,ox,oy,esc,mancha){const c=this.c=Plat.makeCanvas(W,H);this.X=c.getContext('2d');this.X.imageSmoothingEnabled=false;this.W=W;this.H=H;this.ox=ox;this.oy=oy;this.e=esc;this.t=new THREE.CanvasTexture(c);this.r=new Recorte('montagem',H*esc,{boneco:{W,H,D:{h:H},t:this.t,tm:null,pose(){},some:()=>this.t.dispose()},mancha});this.r.g.visible=false}
+  constructor(W,H,ox,oy,esc,mancha){const c=this.c=Plat.makeCanvas(W,H);this.X=c.getContext('2d');this.X.imageSmoothingEnabled=false;this.X.M=this;this.W=W;this.H=H;this.ox=ox;this.oy=oy;this.e=esc;this.t=new THREE.CanvasTexture(c);this.r=new Recorte('montagem',H*esc,{boneco:{W,H,D:{h:H},t:this.t,tm:null,pose(){},some:()=>this.t.dispose()},mancha});this.r.g.visible=false}
   limpa(){this.X.setTransform(1,0,0,1,0,0);this.X.clearRect(0,0,this.W,this.H);return this.X}
   // x, y: mundo. o ponto (ox, oy) do quadro cai ali
   poe(x,y,z){this.t.needsUpdate=true;this.r.g.visible=true;this.r.pos(x+(this.W/2-this.ox)*this.e,y-(this.H-this.oy)*this.e*ESTICA,z);if(this.r.b)this.r.b.position.x=(this.ox-this.W/2)*this.e}

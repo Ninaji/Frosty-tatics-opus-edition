@@ -101,13 +101,15 @@ class Recorte{
     if(o.mancha!==0){const r=o.mancha||this.w*(A.mag||1)*.3,b=this.b=new THREE.Mesh(Gfx.geoMancha,Gfx.matMancha);b.scale.set(r,r*.55,1);b.rotation.x=-Math.PI/2;b.position.y=.015;b.renderOrder=-1;this.g.add(b)}
     Gfx.scene.add(this.g);this.esc();if(ASAS_[nome])this.asas=new Asas(this,o);
   }
-  quadro(i){this.q=i;if(this.os)this.os.pose(i);const A=this.A,px=A.pix||0;if(px){const s=Gfx.aroX*(this.flip?-1:1);this.U.uQ.value.set(1.6*s*px/(A.cw*A.cols),1.6*px/(A.ch*A.rows),A.rows,0)}if(this.bo){const t=this.t;t.repeat.x=this.flip?-1:1;t.offset.x=this.flip?1:0;this.bo.pose(i);return}const c=i%A.cols,r=Math.floor(i/A.cols),t=this.t;if(this.flip){t.repeat.x=-1/A.cols;t.offset.x=(c+1)/A.cols}else{t.repeat.x=1/A.cols;t.offset.x=c/A.cols}t.offset.y=1-(r+1)/A.rows}
+  // quem tem os dois lados diferentes (chifres e asas da forma final) guarda outra folha para quando vira
+  lado(){const v=!!this.flip;if(this.bo){if(this.bo.lado)this.bo.lado(v);return}if(!Gfx.imgs[this.nome+'_e'])return;if(!this.tE){this.tD=this.t;const t=this.tE=Gfx.tex(this.nome+'_e').clone();t.generateMipmaps=false;t.minFilter=t.magFilter=THREE.LinearFilter;t.repeat.copy(this.t.repeat);t.needsUpdate=true}const t=v?this.tE:this.tD;if(this.t!==t)this.t=this.m.map=t}
+  quadro(i){this.q=i;this.lado();if(this.os)this.os.pose(i);const A=this.A,px=A.pix||0;if(px){const s=Gfx.aroX*(this.flip?-1:1);this.U.uQ.value.set(1.6*s*px/(A.cw*A.cols),1.6*px/(A.ch*A.rows),A.rows,0)}if(this.bo){const t=this.t;t.repeat.x=this.flip?-1:1;t.offset.x=this.flip?1:0;this.bo.pose(i);return}const c=i%A.cols,r=Math.floor(i/A.cols),t=this.t;if(this.flip){t.repeat.x=-1/A.cols;t.offset.x=(c+1)/A.cols}else{t.repeat.x=1/A.cols;t.offset.x=c/A.cols}t.offset.y=1-(r+1)/A.rows}
   esc(){this.mesh.scale.set(this.w*this.sx,this.h*this.sy*ESTICA,1)}
   pos(x,y,z){this.g.position.set(x,0,z);this.mesh.position.y=y;return this}
   get x(){return this.g.position.x}get z(){return this.g.position.z}get y(){return this.mesh.position.y}
   luz(v){this.U.uL.value=v;this.U.uS.value=Gfx.t%62.8}
   flash(r,g,b,a){this.U.uF.value.set(r,g,b,a)}
-  some(){if(this.osf){const i=Gfx.anim.indexOf(this.osf);if(i>=0)Gfx.anim[i]=()=>{}}if(this.asas)this.asas.some();Gfx.scene.remove(this.g);this.m.dispose();if(this.bo)this.bo.some();else this.t.dispose()}
+  some(){if(this.osf){const i=Gfx.anim.indexOf(this.osf);if(i>=0)Gfx.anim[i]=()=>{}}if(this.asas)this.asas.some();Gfx.scene.remove(this.g);this.m.dispose();if(this.bo)this.bo.some();else{this.t.dispose();if(this.tE){this.tE.dispose();this.tD.dispose()}}}
 }
 // ---- particulas em um so lote ----
 const PMAX=1100,PF={ponto:0,brilho:1,floco:2,caco:3,fumaca:4,anel:5,folha:6,pena:7,estrela:8,risco:9};
