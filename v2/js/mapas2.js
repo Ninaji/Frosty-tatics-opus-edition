@@ -26,8 +26,8 @@ Object.assign(MAPAS,{
       'A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,S',
       'A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,S',
       '##..L.....4.......L.....,,,,,,,,,,........L......5.....L...............',
-      '##......................,,,oo,,,,,...............==~~~~~~~~~~~~~~~~~~~~',
-      '##...b........p...N.....,,,oo,,G,,....p.....b....==~~~~~~~~~~~~~~~~~~~~',
+      '##......................,,,HH,,,,,...............==~~~~~~~~~~~~~~~~~~~~',
+      '##...b........p...N.....,,,HH,,G,,....p.....b....==~~~~~~~~~~~~~~~~~~~~',
       '###......F..............,,,,,,,,,,.........9.....==~~~~~~~~~~~~~~~~~~~~',
       '###..................p...................p.......==~~~~~~~~~~~~~~~~~~~~',
       '####...b.......7..............b......8...........==~~~~~~~~~~~~~~~~~~~~',
@@ -44,8 +44,8 @@ Object.assign(MAPAS,{
      F:{t:'fogo',dz:1.3},S:{t:'saida',w:1,h:1.6,f:()=>V.leste()}},
    monta(m,C){Cena.casa3d(m,8,7.75,6.6,'guilda');Cena.casa3d(m,18.5,7.75,6.2,'sobrado');Cena.casa3d(m,30,7.75,6.8,'forja');Cena.casa3d(m,43.5,7.75,6.2,'sobrado',{flip:1,cor:0xffe0d0});Cena.torre3d(m,54.6,7.7,3.6);
      if(F('rank'))Cena.placa('c_quadro',4.5,8.55,1.7,{fundo:.5});Cena.placa('c_banca',38.9,8.3,2.1,{janela:.5,fundo:.6});C.L[8][38]=C.L[8][39]='H';Cena.mesa(m,20.9,8.8,1.1,.7);for(const x of[19.9,21.9])m.caixa('t_tabua',x,0,8.8,.4,.36,.4,{s:.8});
-     // fonte seca no meio da praça: o ralo que desce para o esgoto
-     anelP(m,28,13,1.12,1.52,.46,'t_muro');lampada(28,13.2,{y:.8,cor:cap()===2&&!F('rank2')?0x90ff40:0x80c8ff,f:.9});
+     // fonte da praça: no capitulo 2 a agua fica verde, para de jorrar e da para ver o ralo
+     {const ac=cap()===2&&!F('rank2');Cena.fonte3(m,28,13,ac?{cor:0x7ec81e,parada:1,ralo:1}:{ralo:1});lampada(28,13.2,{y:1.1,cor:ac?0x90ff40:0x80c8ff,f:.8})}
      for(const[x,z,s]of[[57.2,8.4,1],[58,8.9,.9],[57.4,9.4,1.05],[63.4,8.2,1]])Cena.barril(m,x,z,s);for(const[x,y,z]of[[60.5,0,6],[61.5,0,6],[61,.92,6],[60.4,0,7.1],[65.6,0,7.4],[66.6,0,7.4]])Cena.caixote(m,x,y,z);
      barco(m,56.5,15.2,5.4);barco(m,64.4,14.4,4.4)}},
   guilda:{nome:'Bonfire Nexus',sub:'A guilda dos aventureiros',musica:'vila',chao:{a:'t_tabua',b:'t_tabua',cor:0xc8a890,ea:.3},ini:'A',passo:'pedra',rocha:'t_reboco',rtopo:'t_tabua',reta:1,rh:2.7,rcor:0xe0c8b0,palco:'cais',lim:[8,14,3.8,8],
@@ -89,14 +89,14 @@ Object.assign(MAPAS,{
    e:{A:{t:'saida',w:.9,h:1.4,dx:1.6,dz:0,para:'velaryn',em:[67.4,10]},1:{t:'gatilho',id:'a1',h:12,f:()=>H1n.docas()},7:NA3(5,{nome:'Estivador',f:()=>V.estiva()}),
      2:{t:'luta',luta:'a2',id:'a2'},3:{t:'luta',luta:'a3',id:'a3'},4:{t:'luta',luta:'a4',id:'a4'},5:{t:'luta',luta:'a2',id:'a4b'},E:{t:'luta',luta:'aE',id:'aE',antes:()=>H1n.corrente(),vista:5.5,depois:()=>H1n.corrente2()},
      m:{t:'muro',auto:1},H:{t:'bau',id:'d1',runa:'folego'},K:{t:'bau',id:'d2',arma:'cap1'},N:{t:'bau',id:'d3',estil:40},P:{t:'bau',id:'d4',pocao:1},J:{t:'bau',id:'d5',estil:35},j:{t:'repoe'},r:{t:'repoe'},
-     x:{t:'caixa'},y:{t:'caixa'},z:{t:'caixa'},p:{t:'placa',g:'a'},q:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},l:{t:'alavanca',g:'b'},B:{t:'grade',g:'b',quieta:1},u:{t:'obj',acao:'Ler',r:.4,f:()=>H1n.placa()},F:{t:'fogo',dz:-1.3,dx:1}},
-   sob:{},monta(m,C){for(const x of[17.4,29.4])Cena.tocha(x,2.4);Cena.tocha(4,12.5);Cena.tocha(29.6,10.5);Cena.tocha(35.6,10.5);Cena.tocha(46.2,10.5,{flip:1});Cena.planta(m,'s',26.5,0,19.7,{e:.8});
+     x:{t:'caixa'},y:{t:'caixa'},z:{t:'caixa'},p:{t:'placa',g:'a'},q:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},l:{t:'alavanca',g:'b'},B:{t:'grade',g:'b',quieta:1},u:{t:'obj',acao:'Ler',r:.4,f:()=>H1n.placa()},F:{t:'fogo',dz:-1.3,dx:1,ox:.35}},
+   sob:{},monta(m,C){for(const x of[17.6,28.2])Cena.tocha(x,2.4);Cena.tocha(4,12.5);Cena.tocha(29.6,10.5);Cena.tocha(35.6,10.5);Cena.tocha(46.2,10.5,{flip:1});Cena.planta(m,'s',26.5,0,19.7,{e:.8});
      for(const[x,z,s]of[[12.6,12.6,1],[13.3,12.4,.9],[12.9,13.2,1],[30.3,10.6,1],[29.6,21.6,1.05],[30.3,21.2,1],[45.8,21.5,1],[2.7,21.6,1],[3.4,21.3,.9]]){Cena.barril(m,x,z,s);C.L[Math.floor(z)][Math.floor(x)]='H'}for(const[x,y,z]of[[29.5,0,2.5],[30.5,0,2.5],[30,.92,2.5],[16.5,0,2.5],[16.5,0,26.5]]){Cena.caixote(m,x,y,z);C.L[Math.floor(z)][Math.floor(x)]='H'}
      barco(m,15,20.2,3.6,1);C.poeEnt({t:'saida',w:1.8,h:.8,para:'armazem',em:'A'},44,9.3,'§')}},
   armazem:{nome:'Armazém Sete',sub:'A porta que ninguém devia abrir',musica:'bosque',chao:{a:'t_tabua',b:'t_tabua',cor:0xb09080,ea:.3},ini:'A',passo:'pedra',rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.8,rcor:0x907068,palco:'cais',lim:[8,16,4,10],
    g:['########################','########################','###HHHH........HHHHHH###','###HHH...........HHHH###','###H...............HH###','###........X.........###','###..................###','###..................###','###..................###','###H................H###','###HH..............HH###','###HHH............HHH###','###HHHH....A....HHHHH###','########################','########################'],
    e:{A:{t:'saida',w:2,h:.6,dz:-1.4,para:'docas',em:[44,11.2]},X:{t:'gatilho',id:'aB_',w:18,h:2,f:()=>H1n.garras()}},
-   monta(m,C){for(let z=2;z<13;z++)for(let x=3;x<21;x++)if(C.L[z][x]==='H'){const n=1+(hash(x,z,3)*2.4|0);for(let i=0;i<n;i++)hash(x,z,7)<.7?Cena.caixote(m,x+.5,i*.92,z+.5):i||Cena.barril(m,x+.5,z+.5,1.15)}for(const x of[7.4,16.4])Cena.tocha(x,2.3);lampada(11.5,6,{y:2.4,f:1,r:9})}},
+   monta(m,C){for(let z=2;z<13;z++)for(let x=3;x<21;x++)if(C.L[z][x]==='H'){const n=1+(hash(x,z,3)*2.4|0);for(let i=0;i<n;i++)hash(x,z,7)<.7?Cena.caixote(m,x+.5,i*.92,z+.5):i||Cena.barril(m,x+.5,z+.5,1.15)}for(const x of[7.4,13.9])Cena.tocha(x,2.3);lampada(11.5,6,{y:2.4,f:1,r:9})}},
   // ================= capitulo 2 =================
   esgoto:{nome:'Galerias de Velaryn',sub:'O que a cidade não quer ver',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0xb0bca8,ea:.3},ini:'A',passo:'pedra',agua:0x3a7a4a,rocha:'t_tijolo',rtopo:'t_rocha',reta:1,rh:2.4,rcor:0x90a08c,palco:'esgoto',
    obj:()=>{const n=Jogo.flags['nv:esgoto']||0;return n<3?`Gire as válvulas para baixar o ácido (${n} de 3)`:'O ralo mais fundo está aberto'},

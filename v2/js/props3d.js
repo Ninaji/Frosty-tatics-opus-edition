@@ -89,14 +89,14 @@ const giro=(e,o)=>{const g=Peca3[o.tipo](o.ab);g.scale.y=VERT;g.position.set(e.x
 const casco=(g,f)=>({_f:false,sx:1,get flip(){return this._f},set flip(v){this._f=v;f&&f(v)},quadro(){},esc(){},some(){Gfx.scene.remove(g)},pos(x,y,z){g.position.set(x,y,z)},flash(){}});
 const A0=Mec.alavanca.poe,H=g=>v=>{g.haste.rotation.z=v?.62:-.62};
 const alav=function(e,ab){const g=giro(e,{tipo:'alavanca'});e.s=casco(g,H(g));e.s.flip=!!ab;Cena.sombraP(e.x,e.z,.55)};
-Mec.alavanca.poe=function(e){alav(e,this.aberto(e.g));e.r=.42;if(this.aberto(e.g))e.mudo=true};
+Mec.alavanca.poe=function(e){const pu=!!Jogo.flags[fk('pu',this.id,e.x+'_'+e.z)];alav(e,this.aberto(e.g)||pu);e.r=.42;if(this.aberto(e.g))e.mudo=true;else if(pu){e.mudo=true;e.puxada=1}};
 Mec.repoe.poe=function(e){alav(e);e.r=.4;e.g3.traverse(m=>{if(m.material)m.material.color.multiply(new THREE.Color(0xffb890))})};
 Mec.chama.poe=function(e){alav(e);e.r=.42};
 Mec.valvula.poe=function(e){const g=giro(e,{tipo:'valvula'});e.s=casco(g);e.r=.4;Cena.sombraP(e.x,e.z,.36);if((Jogo.flags[fk('nv',this.id)]||0)>=e.nv){e.mudo=true;g.roda.rotation.z=2}};
 {const u0=Mec.valvula.usa;Mec.valvula.usa=function*(e){const n=Jogo.flags[fk('nv',this.id)]||0;if(e.nv<=n+1){const g=e.g3;Cor.roda(anima(1.1,k=>{g.roda.rotation.z=-k*7}))}yield* u0.call(this,e)}}
 Mec.espelho.poe=function(e){const s=Jogo.flags[fk('es',this.id,e.c0)];e.q=s==null?e.q||0:s;e.quad=true;const B=new Malha();B.caixa('t_calcada',0,.005,0,1.1,.03,.12,{s:1,cor:0xffd890});e.m=this.solta(B,e.x,e.z);{const q=Peca3.espelho();q.scale.y=VERT;e.m.add(q)};e.m.rotation.y=e.q?-Math.PI/4:Math.PI/4;e.s=casco(e.m);Cena.sombraP(e.x,e.z,.4)};
 Mec.idolo.poe=function(e){e.quad=true;const g=giro(e,{tipo:'idolo'});e.s=casco(g);e.on=false;Cena.sombraP(e.x,e.z,.8);const M=[];g.traverse(m=>{if(m.material&&m.material.emissive)M.push(m.material)});e.s.flash=(r,gg,b,a)=>{for(const m of M){m.emissive.setRGB(r,gg,b);m.emissiveIntensity=a}}};
-Campo.poeBau=function(d,x,z,c){if(d.se&&!d.se())return;const ja=Jogo.flags[d.id],q={x,z},g=giro(q,{tipo:'bau',ab:!!ja}),e=Object.assign({x,z,c,r:.45,solido:true},d,{s:casco(g),g3:g,mudo:!!ja,desenhado:1});Cena.sombraP(x,z,.55);if(!ja)Cena.luzes.push({x,y:.7,z:z+.5,cor:0xffc860,f:.5,r:2.6});this.ents.push(e);return e};
+Campo.poeBau=function(d,x,z,c){if(d.se&&!d.se())return;const ja=Jogo.flags[d.id],q={x,z},g=giro(q,{tipo:'bau',ab:!!ja}),e=Object.assign({x,z,c,r:.45,solido:true},d,{s:casco(g),g3:g,mudo:!!ja,desenhado:1});Cena.sombraP(x,z,.55);Cena.luzes.push({x,y:.8,z:z+.35,cor:0xffc050,f:ja?.8:.5,r:2.8,pisca:1});this.ents.push(e);return e};
 }
 // posicao da heroina na tela, para furar o que passa na frente
 {const p0=Campo.passo;Campo.passo=function(dt){BALANCO.value=Gfx.t%6283;const r=p0.call(this,dt);const u=this.eu;if(u&&this.on){const v=new V3(u.x,.95,u.z).applyMatrix4(Gfx.cam.matrixWorldInverse),w=-v.z;v.applyMatrix4(Gfx.cam.projectionMatrix);FD.value.set(v.x,v.y,w-.55,.34);ASPECTO.value=Gfx.cam.aspect}return r};

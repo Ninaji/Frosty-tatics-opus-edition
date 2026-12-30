@@ -34,7 +34,7 @@ const Campo={
     this.arv=Cena.arv=[];Cena.est=this.id==='vaurin'?'r':'p';
     const G=Gfx,T=this,m=8,ml=new Malha(),L=this.L,W=this.w,H=this.h,at=(x,z)=>T.t(x,z),eh=(s)=>(x,z)=>s.includes(at(x,z)),md=(f,x,z)=>{let a=0;for(const[i,j]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])a+=f(x+i,z+j)?1:0;return a/5};
     const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca=eh(M.trilha||',L'),vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>'~fw='.includes(at(x,z))&&dentro(x,z);
-    this.chaoM=Cena.chao(-m,-m,W+m*2,H+m*2,M.chao,(x,z)=>({b:md(ca,x,z)*.98,v:md(vo,x,z),a:md(ag,x,z)}),2.5);
+    if(M.piso){this.chaoM=null;Cena.piso(ml,this,M.piso)}else this.chaoM=Cena.chao(-m,-m,W+m*2,H+m*2,M.chao,(x,z)=>({b:md(ca,x,z)*.98,v:md(vo,x,z),a:md(ag,x,z)}),2.5);
     if(M.vazioFora||L.some(r=>r.includes('o')||r.includes('_')))Cena.estrelas(-m*2,-m*2,W+m*4,H+m*4);if(L.some(r=>/[~fw=]/.test(r.join(''))))Cena.agua(-m,-m,W+m*2,H+m*2,M.agua);
     const roc=(x,z)=>dentro(x,z)?L[z][x]==='#':!M.vazioFora&&!M.aberto&&z<H;Cena[M.reta?'muralha':'penhasco'](ml,roc,{x0:-4,x1:W+4,z0:-3,z1:H,t:M.rocha,topo:M.rtopo,h:M.rh,cor:M.rcor,piso:(x,z)=>dentro(x,z)&&L[z][x]!=='#'});
     for(let z=0;z<H;z++)for(let x=0;x<W;x++){const c=L[z][x];if(ARV.includes(c)){Cena.planta(ml,c,x+.5+(hash(x,z,4)-.5)*.3,0,z+.55,{tint:M.tint})}if(c==='L')Cena.poste(ml,x+.5,z+.5,{neve:M.chao.a==='t_neve'});if(c==='A')Cena.coluna(ml,x+.5,z+.6,2+hash(x,z)*1.3,{quebrada:hash(z,x)>.5,flip:hash(x,z,6)>.5})}
@@ -49,7 +49,7 @@ const Campo={
     if(d.t==='npc'){e.a=d.heroi?andante(d.heroi,x,z,{glifo:null}):new Andante(d.spr||'w_npc',x,z,d.h||1.62,{solo:d.q});if(d.dir!=null)e.a.dir=d.dir;if(d.heroi)e.a.passo(0,0);if(d.cavalo){e.a.s.some();e.a.s=Boneco.bicho('cavalo',2.358,{mancha:.7});e.a.poe();}if(d.q!=null)e.a.s.quadro(d.q);if(d.flip){e.a.s.flip=true;e.a.s.quadro(d.q||0)}if(d.eco){e.a.s.m.color.set(0xb898ff);e.a.s.m.opacity=.6;e.a.s.m.alphaTest=.1}}
     if(d.t==='luta'){const L=LUTAS[d.luta][0],D=INIMIGOS[d.rosto||L[0]];e.s=new Recorte(D.sprite,Math.min(3.2,D.h*(D.chefe?.9:1.02)),{tint:D.tint});e.D=D;e.ox=x;e.oz=z;e.r=.5;e.solido=false;e.k=Math.random()*9;e.est='ronda';e.s.pos(x,D.voa||0,z)}
     if(d.t==='bau'){const B=new Malha();B.caixa('t_tabua',0,0,0,.72,.42,.5,{s:1.2});B.caixa('t_tabua',0,.42,0,.76,.2,.54,{s:1.2,cor:0xffd8a0});e.m=this.solta(B,x,z);const t=new THREE.Mesh(new THREE.BoxGeometry(.14,.18,.04),new THREE.MeshBasicMaterial({color:0xffd070}));t.position.set(0,.4,.28);e.m.add(t);Cena.luzes.push({x,y:.7,z:z+.5,cor:0xffc860,f:.5,r:2.6})}
-    if(d.t==='fogo'){const B=new Malha();Cena.fogueira(B,x,z,this.M.chao.a==='t_neve');B.poe();e.r=.7;e.nome='Fogueira'}
+    if(d.t==='fogo'){if(d.ox)x=e.x+=d.ox;const B=new Malha();Cena.fogueira(B,x,z,this.M.chao.a==='t_neve');B.poe();e.r=.7;e.nome='Fogueira'}
     if(d.t==='muro'){const L=[];for(let i=0;i<8;i++)L.push([x+(hash(i,1)-.5)*.9,-.1,z+(hash(i,2)-.5)*.5,.5+hash(i,3)*.75,(hash(i,4)-.5)*.7,0xe0f8ff]);e.m=Cena.cristais(L);e.m.material=new THREE.MeshLambertMaterial({color:0xb0e6ff,emissive:0x2a78b8,flatShading:true,transparent:true,opacity:.85});e.r=.62;Cena.luzes.push({x,y:.7,z:z+.5,cor:0x70c8ff,f:.7,r:3})}
     if(d.t==='porta'){const L=[];for(let i=0;i<9;i++)L.push([x+(hash(i,1)-.5)*.7,-.1,z+(hash(i,2)-.5)*1,.9+hash(i,3)*.9,(hash(i,4)-.5)*.6,0xd8b8ff]);e.m=Cena.cristais(L);e.m.material=new THREE.MeshLambertMaterial({color:0xb48aff,emissive:0x4a1c98,flatShading:true,transparent:true,opacity:.9})}
     if(d.t==='sino'){e.m=Cena.cristais([[x,-.1,z,1.35,0,d.cor],[x-.3,-.1,z+.1,.6,.3,d.cor],[x+.32,-.1,z+.05,.7,-.3,d.cor]]);e.m.material=new THREE.MeshLambertMaterial({color:d.cor,emissive:d.cor,emissiveIntensity:.25,flatShading:true,transparent:true,opacity:.92});e.nome='Cristal'}
@@ -117,7 +117,7 @@ const Campo={
   toque(px,py){let m=null,d=70;for(const e of this.ents){if(!this.rotulo(e)&&e.t!=='luta')continue;const s=Gfx.projeta(e.x,.6,e.z),q=Math.hypot(s.x-px,s.y-py);if(q<d){d=q;m=e}}const u=this.eu;
     if(m&&Math.hypot(m.x-u.x,m.z-u.z)<1.7){if(m.t==='luta')this.golpeia();else this.usa(m);return}
     // ponto no chao
-    const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/UI.W*2-1,1-py/UI.H*2),Gfx.cam);const p=new V3();if(r.ray.intersectPlane(new THREE.Plane(new V3(0,1,0),0),p)){const a=this.perto();if(!m&&a&&Math.hypot(p.x-u.x,p.z-u.z)<.9){this.usa(a);return}this.dest={x:m?m.x:p.x,z:m?m.z:p.z,e:m&&m.t!=='luta'?m:null,t:5};Gfx.onda(p.x,.05,p.z,{chao:1,r:.7,cor:0xffe8a0,dur:.4})}},
+    const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/UI.W*2-1,1-py/UI.H*2),Gfx.cam);const p=new V3();if(r.ray.intersectPlane(new THREE.Plane(new V3(0,1,0),-(this.alt?this.alt(this.eu.x,this.eu.z):0)),p)){const a=this.perto();if(!m&&a&&Math.hypot(p.x-u.x,p.z-u.z)<.9){this.usa(a);return}this.dest={x:m?m.x:p.x,z:m?m.z:p.z,e:m&&m.t!=='luta'?m:null,t:5};Gfx.onda(p.x,.05,p.z,{chao:1,r:.7,cor:0xffe8a0,dur:.4})}},
   // ---- interface ----
   ui(){
     if(!this.on)return;const X=UI.x,W=UI.W,H=UI.H,u=this.eu,livre=!Hist.roda&&!Menu.on;

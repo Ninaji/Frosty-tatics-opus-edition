@@ -1,0 +1,94 @@
+// O que e vivo no cenario: a fogueira, a fonte da praca e o pinheiro montado galho por galho.
+const canvasTex=(k,w,h,f)=>{const c=canvasTex.c||(canvasTex.c={});if(c[k])return c[k];const C=Plat.makeCanvas(w,h),X=C.getContext('2d'),D=X.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=f(i,j,(i+.5)/w*2-1,(j+.5)/h*2-1),k=(j*w+i)*4;D.data[k]=q[0];D.data[k+1]=q[1];D.data[k+2]=q[2];D.data[k+3]=q[3]}X.putImageData(D,0,0);const T=new THREE.Texture(C);T.magFilter=THREE.NearestFilter;T.minFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;return c[k]=T};
+// ruido liso em volta de um angulo, para borda torta
+const bordaT=(a,s)=>.5*Math.sin(a*3+s)+.3*Math.sin(a*7+s*2.3)+.2*Math.sin(a*13+s*.7);
+Object.assign(Cena,{
+  chaoTex(T,x,z,r,o={}){const m=new THREE.Mesh(this.gQ||(this.gQ=new THREE.PlaneGeometry(2,2)),o.luz?new THREE.MeshBasicMaterial({map:T,color:o.cor||0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}):new THREE.MeshLambertMaterial({map:T,color:o.cor||0xffffff,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.scale.set(r,r,1);m.position.set(x,o.y||.014,z);m.renderOrder=o.ro||1;Gfx.scene.add(m);return m},
+  tampo(M,t,c,d,r,o={}){const D=new V3(...d).normalize(),u=(Math.abs(D.y)>.9?new V3(1,0,0):new V3(0,1,0)).cross(D).normalize(),v=D.clone().cross(u),N=8,P=i=>{const a=i/N*6.28319;return[[c[0]+(u.x*Math.cos(a)+v.x*Math.sin(a))*r,c[1]+(u.y*Math.cos(a)+v.y*Math.sin(a))*r,c[2]+(u.z*Math.cos(a)+v.z*Math.sin(a))*r],[.5+Math.cos(a)*.5,.5+Math.sin(a)*.5]]};for(let i=0;i<N;i++){const a=P(i),b=P(i+1);M.face(t,[a[0],b[0],c,c],[a[1],b[1],[.5,.5],[.5,.5]],o)}},
+  // fogueira: anel de pedras tortas com fuligem, lenha em cone, brasas que pulsam e chama desenhada
+  fogueira(M,x,z,neve){
+    const s0=Math.floor(hash(x,z)*50),y0=typeof Campo!=='undefined'&&Campo.on&&Campo.alt?Campo.alt(x,z):0,px=(k,n)=>Math.floor(k*n)/n;
+    // na neve, um anel derretido em volta
+    if(neve)this.chaoTex(canvasTex('derrete',76,76,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u),b=.86+.07*bordaT(a,2),n=hash(i,j);if(r>b)return[0,0,0,0];if(r>b-.09)return n<.5?[168,186,220,255]:[140,158,196,255];const k=.82+.3*n;return[86*k,72*k,76*k,255]}),x,z,1.62,{y:.011});
+    this.chaoTex(canvasTex('cinza',64,64,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u),b=.8+.1*bordaT(a,5),n=hash(i,j,3),k=clamp((b-r)/.5,0,1);if(n>k*1.5)return[0,0,0,0];const c=n*30+22;return[c+6,c,c+4,235]}),x,z,1.12,{y:.016});
+    // riscos de sombra das pedras: a luz treme e eles tremem junto
+    const NP=11,raio=canvasTex('riscos',96,96,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u)/6.28319*NP,f=Math.abs(a-Math.round(a));if(r<.36||r>1)return[0,0,0,0];const k=(1-(r-.36)/.64)*clamp((.3-f)*8,0,1);return[8,6,26,Math.floor(k*4)/4*120]}),ri=this.chaoTex(raio,x,z,2.1,{y:.013});
+    const calor=this.chaoTex(canvasTex('calor',64,64,(i,j,u,v)=>{const r=Math.hypot(u,v),k=Math.floor(Math.pow(clamp(1-r,0,1),1.7)*9)/9;return[255*k,150*k,56*k,255]}),x,z,2.7,{y:.02,luz:1,ro:2});
+    const E=esti(M);
+    for(let i=0;i<NP;i++){const a=(i+(hash(i,s0)-.5)*.35)/NP*6.28319,r=.17+.07*hash(i,s0,2),d=.66+.05*hash(i,s0,3),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d*.94;P3.massa(E,'t_penedo'+(neve?'_':''),X,r*.42,Z,r*1.08,r*(.72+.3*hash(i,s0,4)),r,s0+i*3,{A:6,B:4,j:.22,chao:-.02,s:1.1,o:{fd:1,e:0x2a2630},corF:p=>{const cx=(p[0][0]+p[2][0])/2-x,cz=(p[0][2]+p[2][2])/2-z,q=Math.hypot(cx,cz)/d;return q<.93?0x4c3c40:q<1.02?0xa08c8c:0xe4dcdc}})}
+    // brasas
+    const bra=new THREE.Mesh(this.gQ,new THREE.MeshBasicMaterial({map:Gfx.tex('t_brasas'),alphaTest:.5,fog:false}));bra.rotation.x=-Math.PI/2;bra.rotation.z=hash(s0,1)*6;bra.scale.set(.52,.5,1);bra.position.set(x,.05,z);Gfx.scene.add(bra);
+    // lenha em pe, encostada no meio, e duas toras deitadas
+    const F=new Malha(),op={fd:1,e:0x241c20},tora=(a,b,r,r1,pt)=>{P3.tubo(M,'t_lenha',b,a,r1,{r1:r,N:8,o:op,uv:[0,0,1,1]});P3.tubo(F,'t_fenda',b,a,r1*1.03,{r1:r*1.03,N:8,o:{at:1},uv:[0,0,1,1]});const d=[a[0]-b[0],a[1]-b[1],a[2]-b[2]];if(pt!==1)this.tampo(M,'t_cerne',a,d,r,{e:0x40342c});if(pt)this.tampo(M,'t_lenha',b,d.map(q=>-q),r1,op)};
+    for(let i=0;i<6;i++){const a=i/6*6.28319+.35+(hash(i,s0,7)-.5)*.3,R=.4+.05*hash(i,s0,8),h=(.56+.12*hash(i,s0,9))*VERT;tora([x+Math.cos(a)*R,.07,z+Math.sin(a)*R*.95],[x-Math.cos(a)*.07,h,z-Math.sin(a)*.07],.085,.06,2)}
+    tora([x-.5,.1,z+.34],[x+.16,.13,z+.12],.095,.08,2);tora([x+.52,.1,z+.3],[x-.1,.15,z+.02],.09,.075,2);
+    const n0=Gfx.scene.children.length;F.poe();const fen=Gfx.scene.children.slice(n0);for(const m of fen){m.material=new THREE.MeshBasicMaterial({map:Gfx.tex('t_fenda',1),alphaTest:.5,fog:false});m.castShadow=false}
+    // chama: folha de 8 quadros sempre virada para a camera
+    const T=Gfx.tex('t_chama').clone();T.magFilter=THREE.NearestFilter;T.minFilter=THREE.LinearFilter;T.generateMipmaps=false;T.repeat.set(1/8,1);T.needsUpdate=true;const h=1.22*VERT,w=1.22*44/62,ch=new THREE.Mesh(GEO_Q,new THREE.MeshBasicMaterial({map:T,alphaTest:.5,side:THREE.DoubleSide,fog:false}));ch.scale.set(w,h,1);ch.position.set(x,.05,z+.3);Gfx.scene.add(ch);
+    const T2=T.clone();T2.needsUpdate=true;const c2=new THREE.Mesh(GEO_Q,new THREE.MeshBasicMaterial({map:T2,alphaTest:.5,side:THREE.DoubleSide,fog:false,color:0xe89a80}));c2.scale.set(-w*.92,h*.86,1);c2.position.set(x+.05,.1,z-.02);Gfx.scene.add(c2);
+    const ha=new THREE.Mesh(this.gQ,new THREE.MeshBasicMaterial({map:calor.material.map,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.4}));ha.position.set(x,.62,z+.05);ha.scale.set(1.1,1.15,1);ha.renderOrder=3;Gfx.scene.add(ha);
+    const L={x,y:.95,z:z+.12,cor:0xff9440,f:neve?.8:1.3,r:neve?7:7.6,pisca:2,fixa:1};this.luzes.push(L);
+    let k=0,q=0,fm=0,t=hash(s0,4)*9;Gfx.anim.push(dt=>{t+=dt;const tr=1+.09*Math.sin(t*8.3)+.06*Math.sin(t*19.7+1)+.05*Math.sin(t*31);const i=Math.floor(t*9)%8;T.offset.x=i/8;T2.offset.x=((i*1+5)%8)/8;ch.scale.y=h*(.97+.05*tr);calor.material.opacity=.42*tr;ha.material.opacity=.34*tr;ri.scale.set(2.1*(.94+.08*tr),2.1*(.94+.08*tr),1);ri.rotation.z=.035*Math.sin(t*6.1)+.02*Math.sin(t*15);const b=1+.22*Math.sin(t*2.6)+.08*Math.sin(t*7);bra.material.color.setRGB(b,b*.96,b*.92);for(const m of fen)m.material.color.setRGB(b*1.05,b,b*.9);
+      q+=dt;while(q>.16){q-=.16;if(Math.random()<.75)Gfx.p({x:x+rnd(-.22,.22),y:y0+rnd(.5,1),z:z+rnd(-.05,.15),vx:rnd(-.45,.45),vy:rnd(1.2,2.4),s:rnd(.035,.065),s1:.02,cor:Math.random()<.5?0xffc860:0xff8a30,vida:rnd(.9,1.9),ond:1.3})}
+      k+=dt;if(k>.34){k=0;Gfx.p({x:x+rnd(-.1,.1),y:y0+1.35,z,vx:rnd(-.08,.14),vy:rnd(.45,.75),s:.22,s1:.95,cor:neve?0xb8c0d8:0x8c8494,a:.13,vida:rnd(1.8,2.8),tipo:'fumaca',normal:1})}});
+    return{ch,L}},
+  // fonte redonda: bacia propria, agua cortada na parede de dentro, coluna e jorro no meio
+  fonte3(m,x,z,o={}){const r0=1.12,r1=1.52,h=.5,t='t_muro',y=h-.13,s=.9,cor=o.cor||0x2f7fc0,N=36,P=(i,r,q)=>{const a=i/N*6.28319;return[x+Math.cos(a)*r,q,z+Math.sin(a)*r]};
+    const vol=(ra,ya,rb,yb,op)=>{for(let i=0;i<N;i++){const u=i*.3*s,v=(i+1)*.3*s,q=Math.max(.12,Math.hypot(ra-rb,ya-yb)*s);m.face(t,[P(i+1,ra,ya),P(i,ra,ya),P(i,rb,yb),P(i+1,rb,yb)],[[v,0],[u,0],[u,q],[v,q]],op)}};
+    vol(r1+.1,0,r1+.1,.12);vol(r1+.1,.12,r1,.12,{cor:0xffffff});vol(r1,.12,r1,h-.1);vol(r1,h-.1,r1+.07,h-.08);vol(r1+.07,h-.08,r1+.07,h);vol(r1+.07,h,r0-.04,h,{cor:0xf4f0ff});vol(r0-.04,h,r0-.04,h-.07);vol(r0,h-.07,r0,0,{cor:0x9098b8});
+    const fu=new THREE.Mesh(new THREE.CircleGeometry(r0+.02,N),new THREE.MeshBasicMaterial({color:0x0a1830}));fu.rotation.x=-Math.PI/2;fu.position.set(x,.03,z);Gfx.scene.add(fu);
+    const U={t:{value:0},c:{value:new THREE.Color(cor)},R:{value:r0},v:{value:o.parada?0:1},n:{value:Gfx.ruido}},A=new THREE.Mesh(new THREE.CircleGeometry(r0,48),new THREE.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 p;uniform float R;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 p;uniform float t,R,v;uniform vec3 c;uniform sampler2D n;void main(){vec2 q=(floor(p*30.)+.5)/30.;float r=length(q),a=atan(q.y,q.x);float k=texture2D(n,q*.35+vec2(t*.03,t*.02)).r*.6+texture2D(n,q*.8-vec2(t*.05,-t*.03)).g*.5;vec3 o=c*(.42+.62*k);
+  float w=sin(r*26.-t*5.5+k*2.)*(1.-smoothstep(.15,R*.95,r))*v;o+=c*.55*smoothstep(.45,.95,w);o+=vec3(.75,.9,1.)*.5*smoothstep(.74,.8,k);o*=mix(1.,.7,smoothstep(R*.55,R,r));
+  float e=R-.055-.028*sin(a*9.+t*1.3)-.02*sin(a*17.-t*1.9);o=mix(o,mix(c,vec3(.86,.95,1.),.78),step(e,r));gl_FragColor=vec4(o,1.);}`}));A.rotation.x=-Math.PI/2;A.position.set(x,y,z);Gfx.scene.add(A);Gfx.anim.push((dt,q)=>{U.t.value=q});
+    // coluna, taca e ponta
+    const C=(q)=>[x,q,z],op={cor:0xe6e2f6};P3.tubo(m,t,C(y-.1),C(y+.12),.34,{N:10,rep:9,o:op});P3.tubo(m,t,C(y+.12),C(y+.2),.27,{r1:.15,N:10,rep:9,o:op});P3.tubo(m,t,C(y+.2),C(y+.78),.13,{r1:.11,N:10,rep:.5,o:op});P3.tubo(m,t,C(y+.78),C(y+.98),.13,{r1:.46,N:14,rep:9,o:op});P3.tubo(m,t,C(y+.98),C(y+1.05),.48,{N:14,rep:9,o:op});
+    const B=new THREE.Mesh(new THREE.CircleGeometry(.44,24),A.material.clone());B.material.uniforms.R.value=.44;B.material.uniforms.v.value=.0;B.material.uniforms.t=U.t;B.material.uniforms.n=U.n;B.rotation.x=-Math.PI/2;B.position.set(x,y+1.052,z);Gfx.scene.add(B);P3.tubo(m,t,C(y+1.05),C(y+1.3),.09,{r1:.05,N:8,rep:9,o:op});
+    if(o.ralo){const G=(a,b)=>m.caixa('t_rocha',x+a,y+.005,z+.72+b,.5,.03,.05,{cor:0x505868});for(let i=0;i<4;i++)G(0,-.15+i*.1);m.caixa('t_rocha',x-.26,y+.004,z+.72,.05,.04,.42,{cor:0x686f80});m.caixa('t_rocha',x+.26,y+.004,z+.72,.05,.04,.42,{cor:0x686f80})}
+    let k=0;const c2=new THREE.Color(cor).lerp(new THREE.Color(0xffffff),.62).getHex();Gfx.anim.push(dt=>{k+=dt;if(o.parada){if(k>.5){k=0;Gfx.p({x:x+rnd(-.9,.9),y,z:z+rnd(-.8,.8),vy:rnd(.2,.5),s:.05,s1:.16,cor:c2,a:.7,vida:.7,tipo:'anel'})}return}while(k>.012){k-=.012;Gfx.p({x,y:y+1.3,z,vx:rnd(-.3,.3),vy:rnd(1.5,1.9),vz:rnd(-.3,.3),g:6,s:.1,s1:.06,cor:c2,a:.95,vida:.5});const a=Math.floor(Math.random()*8)/8*6.283+.2;Gfx.p({x:x+Math.cos(a)*.47,y:y+1.03,z:z+Math.sin(a)*.47,vx:Math.cos(a)*.42,vy:.12,vz:Math.sin(a)*.42,g:6.2,s:.09,s1:.07,cor:c2,a:.95,vida:.56});if(Math.random()<.2)Gfx.p({x:x+Math.cos(a)*.68,y:y+.03,z:z+Math.sin(a)*.68,vy:.3,s:.06,s1:.2,cor:0xf0faff,a:.7,vida:.3,tipo:'anel'})}})},
+});
+{const m0=P3.massa;P3.massa=function(M,t,x,y,z,rx,ry,rz,se,o={}){if(!o.corF)return m0.call(this,M,t,x,y,z,rx,ry,rz,se,o);return m0.call(this,{face:(t,p,u,q)=>M.face(t,p,u,Object.assign({},q,{cor:o.corF(p)}))},t,x,y,z,rx,ry,rz,se,o)}}
+// ---- pinheiro montado: tronco nu, andares de galhos presos nele, cada galho uma carta na sua profundidade ----
+const ANDARES=[[58,3,5,3,3,13],[84,5,6,3,5,12],[112,7,7,4,5,12],[142,9,7,9,7,11],[174,11,8,8,7,11],[206,13,8,7,8,10]];
+Object.assign(Cena,{
+  pinheiro(M,x,y,z,o={}){const u=1/58,n=o.andares||4,se=hash(x,z,31)*99,h=i=>hash(i,se),t=o.neve?'p_galhosn':'p_galhos',[AW,AH]=GALHOS.A,rot=h(1)*6.283,k=(o.k||1)*(.94+.14*h(2)),base=ANDARES[n-1][0]+(n<3?52:62),ys=q=>y+(base-q)*u*VERT*k,op={at:1,fd:1,bal:2,e:0x22222a};if(o.tint)op.cor=o.tint;
+    // carta: peca, ancora em (px,py) da arvore, profundidade, inclinacao, largura e espelho
+    const carta=(nome,px,py,dz,inc,sx,esp)=>{const g=GALHOS.p[nome];if(!g)return;const[gx,gy,w,H,ax,ay]=g,X=q=>x+(px+(esp?-1:1)*(q-ax)*sx)*u*k,Y=(q,r)=>ys(py+(r-ay)+(q-ax)*sx*inc),U=(q,r)=>[(gx+q)/AW,1-(gy+r)/AH],zz=z+dz,a=esp?w:0,b=esp?0:w;M.face(t,[[X(a),Y(a,H),zz],[X(b),Y(b,H),zz],[X(b),Y(b,0),zz],[X(a),Y(a,0),zz]],[U(a,H),U(b,H),U(b,0),U(a,0)],op)};
+    // tronco: so a parte de baixo da peca, porque a copa tapa o alto
+    {const g=GALHOS.p['2_0'],H=Math.min(g[3],base-26),r0=g[3]-H,U=(q,r)=>[(g[0]+q)/AW,1-(g[1]+r)/AH],w=g[2],X=q=>x+(q-w/2)*u*k;M.face(t,[[X(0),y,z],[X(w),y,z],[X(w),y+H*u*VERT*k,z],[X(0),y+H*u*VERT*k,z]],[U(0,g[3]),U(w,g[3]),U(w,r0),U(0,r0)],Object.assign({},op,{bal:0}))}
+    for(let a=0;a<n;a++){const[yy,r,m,f1,f2,l]=ANDARES[a];for(let j=0;j<m;j++){const q=a*10+j,A=(j+(a%2)*.5+(h(q+40)-.5)*.24)/m*6.28319+rot,s=Math.sin(A),c=Math.cos(A),as=Math.abs(s),Yg=yy+(h(q+90)-.5)*11+c*r*.65,px=s*r,dz=c*(.1+r*.026)+(m-j)*.002-a*.006;
+        if(as>.7)carta(l+'_'+(c>-.1?0:1),px,Yg,dz,.05,.62+.38*(as-.7)/.3,s<0);else if(c>0)carta((j%2?f2:f1)+'_'+(c>.86?0:1),px,Yg,dz,s*.42*(1),1-.26*as,false);else carta((a>2?16:17)+'_'+(c<-.8?2:1),px,Yg,dz,s*.42,1-.26*as,false)}}
+    carta('1_0',0,12,.07,0,1,h(3)>.5);if(!y)this.sombraP(x,z,(.42+n*.1)*k)},
+});
+{const pl0=Cena.planta;Cena.planta=function(M,ch,x,y,z,o={}){if((ch==='T'||ch==='p')&&Gfx.imgs.p_galhos&&!o.velha){const e=o.e||1,q=hash(x,z,17);return this.pinheiro(M,x,y,z,{neve:!this.seco,andares:ch==='p'?(q>.6?3:2):e>1.15?(q>.5?6:5):q>.72?5:q>.2?4:3,tint:o.tint,k:e<.7?e/.8:1})}return pl0.call(this,M,ch,x,y,z,o)}}
+// ---- bau: caixa oca com fundo e forro, tampa em meia cana com espessura, monte de moedas dentro ----
+Peca3.bau=function(ab){const g=new THREE.Group(),B=new Malha(),t='d_bau',k=.92/224,w=218*k,d=.58,h=(186-76)*k,im=Gfx.imgs[t],U=(a,b)=>[a/im.width,1-b/im.height],V=(a,b)=>[a/220,1-b/226],e=.055,wi=w-e*2,di=d-e*2,mad={cor:0x8a7078};
+  P3.bloco(B,t,[3,78,221,186],0,0,0,w,h,d,{lado:[3,78,64,186],semTopo:1});B.face(t,[[w/2,0,-d/2],[-w/2,0,-d/2],[-w/2,h,-d/2],[w/2,h,-d/2]],[U(3,186),U(221,186),U(221,78),U(3,78)],{cor:0xb8b0c0});
+  // beirada de ferro e forro de madeira
+  const X=wi/2,Z=di/2,b=(p)=>B.face(t,p,[U(20,96),U(200,96),U(200,80),U(20,80)],{});b([[-w/2,h,d/2],[w/2,h,d/2],[X,h,Z],[-X,h,Z]]);b([[-X,h,-Z],[X,h,-Z],[w/2,h,-d/2],[-w/2,h,-d/2]]);b([[w/2,h,d/2],[w/2,h,-d/2],[X,h,-Z],[X,h,Z]]);b([[-w/2,h,-d/2],[-w/2,h,d/2],[-X,h,Z],[-X,h,-Z]]);
+  const f=(p,l)=>B.face('t_tabua',p,[[0,0],[l,0],[l,.4],[0,.4]],mad);f([[-X,.04,-Z],[X,.04,-Z],[X,h,-Z],[-X,h,-Z]],.8);f([[X,.04,Z],[-X,.04,Z],[-X,h,Z],[X,h,Z]],.8);f([[-X,.04,Z],[-X,.04,-Z],[-X,h,-Z],[-X,h,Z]],.5);f([[X,.04,-Z],[X,.04,Z],[X,h,Z],[X,h,-Z]],.5);f([[-X,.04,Z],[X,.04,Z],[X,.04,-Z],[-X,.04,-Z]],.8);Peca3.junta(B,g);
+  // tampa: roda na dobradica de tras
+  const T=new Malha(),N=8,r=d/2,al=72*k,p=(a,x,q=1)=>[x,Math.sin(a)*al*q,r+Math.cos(a)*r*q],F='c_bau2',gl={e:0x7a6048};
+  for(let i=0;i<N;i++){const a=i/N*Math.PI,c=(i+1)/N*Math.PI,v=q=>q<Math.PI/2?lerp(76,4,Math.sin(q)):lerp(4,76,1-Math.sin(q)),iv=q=>lerp(44,120,q/Math.PI),q0=.84;
+    T.face(t,[p(a,-w/2),p(a,w/2),p(c,w/2),p(c,-w/2)],[U(5,v(a)),U(219,v(a)),U(219,v(c)),U(5,v(c))],{});
+    T.face(F,[p(a,X,q0),p(a,-X,q0),p(c,-X,q0),p(c,X,q0)],[V(182,iv(a)),V(38,iv(a)),V(38,iv(c)),V(182,iv(c))],gl);
+    for(const s of[-1,1]){const u=q=>U(28-Math.cos(q)*24,70-Math.sin(q)*50),o=[s*w/2,0,r];T.face(t,[p(a,s*w/2),p(c,s*w/2),o,o],[u(a),u(c),U(28,70),U(28,70)],{});const o2=[s*X,0,r];T.face('t_tabua',[p(a,s*X,q0),p(c,s*X,q0),o2,o2],[[0,0],[.1,0],[.05,.2],[.05,.2]],mad)}}
+  // aro de ferro na boca da tampa
+  const R=(q)=>T.face(t,q,[U(20,96),U(200,96),U(200,80),U(20,80)],{});R([[-w/2,0,d],[w/2,0,d],[X,0,r+r*.84],[-X,0,r+r*.84]]);R([[-X,0,r-r*.84],[X,0,r-r*.84],[w/2,0,0],[-w/2,0,0]]);for(const s of[-1,1])R([[s*w/2,0,0],[s*w/2,0,d],[s*X,0,d-.05],[s*X,0,.05]]);
+  P3.chapa(T,'c_bau',[90,78,134,128],0,-52*k+.02,d+.03,k,{e:.06,cheia:1});
+  const l=new THREE.Group();Peca3.junta(T,l);l.position.set(0,h,-d/2);g.add(l);g.tampa=l;
+  // ouro
+  const O=new Malha(),se=7,M=8,K=5,oy=h*.5,al2=h*.62,P=(i,j)=>{const u=i/M*2-1,v=j/K*2-1,q=Math.max(0,1-Math.pow(Math.abs(u),2.4))*Math.max(0,1-Math.pow(Math.abs(v),2.4));return[u*X,oy+al2*(.25+.75*q)*(.86+.28*hash(i,j,se)),v*Z]};
+  for(let i=0;i<M;i++)for(let j=0;j<K;j++)O.face('t_moedas',[P(i,j+1),P(i+1,j+1),P(i+1,j),P(i,j)],[[i*.2,-(j+1)*.2],[i*.2+.2,-(j+1)*.2],[i*.2+.2,-j*.2],[i*.2,-j*.2]],{e:0x8a6a38});
+  for(let i=0;i<13;i++){const u=(hash(i,se,1)*2-1)*.8,v=(hash(i,se,2)*2-1)*.72,q=P((u+1)/2*M,(v+1)/2*K),c=new V3(u*X,q[1]+.012,v*Z),n=new V3(hash(i,3)-.5,1.1,hash(i,4)-.1).normalize(),a=c.clone().addScaledVector(n,-.008),z=c.clone().addScaledVector(n,.01),R2=.046;P3.tubo(O,'t_moedas',a.toArray(),z.toArray(),R2,{N:8,uv:[.1,.1,.2,.14],o:{e:0xb08a40}});Cena.tampo(O,'t_cerne',z.toArray(),n.toArray(),R2,{cor:0xffd060,e:0xa07830})}
+  const ou=new THREE.Group();Peca3.junta(O,ou);const ha=new THREE.Mesh(GEO_Q,new THREE.MeshBasicMaterial({map:canvasTex('raios',48,40,(i,j,u,v)=>{const y=(v+1)/2,a=Math.atan2(u,1.04-y+.001),r=Math.hypot(u,1.04-y),q=Math.max(0,1-r)*(.35+.65*Math.pow(Math.max(0,Math.cos(a*7)),3)),b=Math.floor(q*7)/7;return[255*b,190*b,80*b,255]}),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.62}));ha.scale.set(w*1.1,.62,1);ha.position.set(0,h*.8,.02);ha.renderOrder=3;ou.add(ha);g.add(ou);g.ouro=ou;ou.visible=!!ab;g.brilha=!!ab;if(ab)l.rotation.x=-1.85;
+  let q=Math.random();Gfx.anim.push((dt,tt)=>{if(!g.brilha)return;ha.material.opacity=.5+.14*Math.sin(tt*3.1+g.position.x);q-=dt;if(q<0){q=rnd(.18,.5);const o=new V3();g.getWorldPosition(o);Gfx.p({x:o.x+rnd(-.34,.34),y:o.y+rnd(.5,.8),z:o.z+rnd(-.1,.24),vy:rnd(.08,.3),s:rnd(.1,.2),s1:.03,cor:Math.random()<.6?0xffe490:0xfffbe0,vida:rnd(.4,.9),tipo:'estrela'})}});return g};
+
+// ---- corpo das pecas: o que e solido no desenho tambem e solido no chao ----
+Cena.corpos=[];
+{const quad=(x,z,a,b)=>{if(Campo.montando)Cena.corpos.push([x-a,z-b,x+a,z+b])},D={barril:(M,x,z,s=1,y=0)=>y||quad(x,z,.3*s,.28*s),caixote:(M,x,y,z,s=.92)=>y>.3||y<-.05||quad(x,z,s/2,s/2),mesa:(M,x,z,w,d)=>quad(x,z,(w||1.1)/2,(d||.7)/2),tocha:(x,z)=>quad(x,z,.24,.24),lanternaP:(M,x,z)=>quad(x,z,.26,.26),jarro3:(M,x,z)=>quad(x,z,.22,.2),fonte3:(M,x,z)=>quad(x,z,1.44,1.4),pilar3:(M,x,z,h,o={})=>quad(x,z,(o.r||.36)+.04,(o.r||.36)+.04),mastro3:(M,x,z)=>quad(x,z,.24,.24),guindaste3:(M,x,z)=>quad(x,z,.45,.45),vertebra:(M,x,z,e=1)=>quad(x,z,.5*e,.4*e),colunaCaida:(M,x,z,l=2,g=0)=>{for(let i=-2;i<=2;i++)quad(x+Math.cos(g)*l*i/5,z-Math.sin(g)*l*i/5,.3,.3)}};
+for(const n in D)if(Cena[n]){const f=Cena[n];Cena[n]=function(...a){if(n==='tocha'&&Campo.montando)a[0]=Math.floor(a[0]-.001)+.5;D[n](...a);return f.apply(this,a)}}}
+Campo.corpo=function(x,z,r=.12){for(const c of Cena.corpos)if(x>c[0]-r&&x<c[2]+r&&z>c[1]-r&&z<c[3]+r)return c;return null};
+{const c0=Campo.constroi;Campo.constroi=function(M){Cena.corpos=[];this.montando=1;try{c0.call(this,M)}finally{this.montando=0}
+  // casa cujo meio cai dentro de uma peca vira solida; o resto e resolvido no passo
+  const E=new Set();for(let z=0;z<M.g.length;z++)for(let x=0;x<M.g[z].length;x++)if(M.e&&M.e[M.g[z][x]])E.add(x+','+z);for(let z=0;z<this.h;z++)for(let x=0;x<this.w;x++)if(!E.has(x+','+z)&&!this.solT(this.L[z][x])&&this.L[z][x]!=='o'&&(this.corpo(x+.5,z+.5,.16)||Cena.corpos.some(c=>Math.floor((c[0]+c[2])/2)===x&&Math.floor((c[1]+c[3])/2)===z)))this.L[z][x]='H'};
+const b0=Campo.bate;Campo.bate=function(x,z,r,q){if(b0.call(this,x,z,r,q))return true;const u=q&&q.x!=null?q:this.eu;return!!this.corpo(x,z,r*.55)&&!(u&&this.corpo(u.x,u.z,r*.55))}}
