@@ -58,7 +58,10 @@ class Boneco{
     x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W-1,Math.ceil(x1));y1=Math.min(H-1,Math.ceil(y1));
     for(let Y=y0;Y<=y1;Y++){const dy=Y+.5-py;let d=(H-1-Y)*W+x0;for(let X=x0;X<=x1;X++,d++){const dx=X+.5-px,u=Math.floor(c*dx+s*dy+px)-x,v=Math.floor(-s*dx+c*dy+py)-y;if(u<0||v<0||u>=w||v>=h)continue;const k=(ay+v)*aw+ax+u,q=p[k];if(q>>>24){b[d]=q;if(bm)bm[d]=m?m[k]:0}}}}
   // queda e inclinacao do corpo inteiro, em volta dos pes, ainda no pixel da arte
-  vira(a,b,am,bm){const W=this.W,H=this.H,g=this.gira-this.tomba*1.35,c=Math.cos(g),s=Math.sin(g),px=W/2,p0=this.eixo||3,py=p0+this.tomba*9;b.fill(0);if(bm)bm.fill(0);for(let y=0,d=0;y<H;y++)for(let x=0;x<W;x++,d++){const X=x+.5-px,Y=y+.5-p0,u=Math.floor(c*X+s*Y+px),v=Math.floor(-s*X+c*Y+py);if(u<0||v<0||u>=W||v>=H)continue;const k=v*W+u;if(a[k]){b[d]=a[k];if(bm)bm[d]=am[k]}}}
+  vira(a,b,am,bm){const W=this.W,H=this.H,g=this.gira-this.tomba*1.52,c=Math.cos(g),s=Math.sin(g),px=W/2,p0=this.eixo||3;let lx=0,ly=0;b.fill(0);if(bm)bm.fill(0);
+    // caida, fica deitada inteira em cima do chao e no meio da celula
+    if(this.tomba>0){let m=1e9,x0=1e9,x1=-1e9;const L=[];for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++)if(a[k]){const u=x+.5-px,v=y+.5-p0,X=c*u-s*v,Y=s*u+c*v;L.push(Y);if(X<x0)x0=X;if(X>x1)x1=X}if(L.length){L.sort((a,b)=>a-b);m=L[L.length*.05|0];ly=Math.max(0,1-p0-m)*this.tomba;lx=-(x0+x1)/2*this.tomba}}
+    for(let y=0,d=0;y<H;y++)for(let x=0;x<W;x++,d++){const X=x+.5-px-lx,Y=y+.5-p0-ly,u=Math.floor(c*X+s*Y+px),v=Math.floor(-s*X+c*Y+p0);if(u<0||v<0||u>=W||v>=H)continue;const k=v*W+u;if(a[k]){b[d]=a[k];if(bm)bm[d]=am[k]}}}
   // ponto da mao na pose atual, em pixels a partir do meio dos pes
   mao(){const m=this.D.q[this.i].m,A=ARCO[this.id];return m?[m[0]+this.fx-this.W/2,this.D.h-m[1]]:A?A.mao:[0,this.D.h*.4]}
   some(){this.t.dispose();if(this.tm)this.tm.dispose()}

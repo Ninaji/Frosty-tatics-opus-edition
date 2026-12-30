@@ -5,7 +5,7 @@ const PADROES={
   rebate:{k:'返',n:'Rebata',d:'O tiro vem em arco até a marca. Segure o botão e risque de volta, na direção do inimigo, na hora em que o anel fechar. O ângulo escolhe quem leva.',t:'direção do inimigo na hora certa. Espaço só bloqueia.',c:'255,190,110'},
   fios:{k:'切',n:'Corte os fios',d:'Segure o botão e risque de uma vez só, atravessando todos os fios antes que eles fechem.',t:'a seta de cada fio, na ordem.',c:'255,150,170'},
   esquiva:{k:'避',n:'Desvie',d:'O chão acende e a seta mostra a saída. Segure o botão: ela se inclina com você. Puxe para o lado da seta quando estiver quase cheio. No último instante, abre uma brecha.',t:'a direção da seta, quando estiver quase cheio.',c:'255,110,120'},
-  postura:{k:'反',n:'Postura',d:'Ele espera um tipo de golpe, o do sinal na cabeça, e devolve metade do dano a quem bater com ele. Dois acertos de outro tipo derrubam a postura.',t:'a volta vem como um golpe normal. Apare na linha.',c:'255,150,170'},
+  postura:{k:'反',n:'Postura',d:'Ele espera um tipo de golpe, o do símbolo cortado ao lado do nome, e devolve metade do dano a quem bater com ele. Dois acertos de outro tipo derrubam a postura.',t:'a volta vem como um golpe normal. Apare na linha.',c:'255,150,170'},
   contra:{c:'220,170,255'}, // o duelo de escrita mora em escrita.js
   espelho:{k:'鏡',n:'Espelho',d:'A sua mão aparece do outro lado do vidro. Segure e risque ao contrário para apanhar a linha.',t:'aperte para cima ou para baixo quando a ponta chegar na marca. Espaço só bloqueia.',c:'200,190,255'},
 };

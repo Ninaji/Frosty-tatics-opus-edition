@@ -23,7 +23,10 @@ Object.assign(Bat,{
     // chefe que voa: o nome fica no chao, embaixo dele, para nao tapar a cabeca
     if(D.poseAr&&v.voa>.4){const g=this.pt(v.px,0,v.z);if(UI.retrato)g.y-=20;x=clamp(g.x-w/2-60,10,UI.W-w-10);y=Math.min(UI.H-(this.alturaCartas||190)-88,g.y+24)}
     else if(ch&&!UI.retrato&&this.banner&&!this.cut&&Math.abs(x+w/2-UI.W/2)<w/2+190)y=Math.max(y,156);
-    if(ch){const o={s:25,f:'g',c:'#ffe8d0'};UI.t(e.nome,Math.max(6,Math.min(x,UI.W-10-UI.larg(e.nome,o))),y-6,o)}
+    const PS=e.post&&!e.congelado&&e.vivo;
+    // o tipo que ele devolve: um simbolo cortado, do lado do nome. Inimigo comum so mostra o nome enquanto isso vale
+    if(ch){const o={s:25,f:'g',c:'#ffe8d0'},l=UI.larg(e.nome,o),nx=Math.max(6,Math.min(x,UI.W-(PS?44:10)-l));UI.t(e.nome,nx,y-6,o);if(PS)this.seloPost(e,nx+l+24,y-15,13)}
+    else if(PS){const o={s:18,p:800,c:'#ffe8d0'},l=Math.min(118,UI.larg(trad(e.nome),o)),nx=clamp(p.x-(l+30)/2,6,UI.W-38-l);UI.t(e.nome,nx,y-6,{...o,max:118});this.seloPost(e,nx+l+19,y-12,11)}
     UI.barra(x,y,w,ch?13:9,v.hp,['#ff9a90','#d8324a'],{v2:v.hpL,esc:e.escudo/e.hpMax});
     if(e.geloMax){const n=e.geloMax,lado=ch&&!UI.retrato,r=ch?lado?10:11:9,g=r*2+5,x0=x+(lado?w+20:ch?r:w/2-(n-1)*g/2),yy=y+(lado?6:ch?28:23),pul=v.pulsa>0;X.fillStyle='rgba(6,10,32,.62)';UI.forma(x0-r-5,yy-r-3,(n-1)*g+r*2+10,r*2+6,6);X.fill();if(pul)v.pulsa-=UI.dt;const V=b0.acoes.length?this.prev(e):e,vg=V===e?e.gelo:V.congelado?n:Math.max(e.gelo,V.gelo),prev=(this.menu&&this.menu.fase==='alvo'&&this.menu.mira===e?this.previa(this.menu.g,e):0);
       for(let i=0;i<n;i++){const c=e.congelado||i<e.gelo,pf=!c&&i<vg,pr=pf||!c&&i<vg+prev;UI.floco(x0+i*g,yy,r*(pul&&i===e.gelo-1?1+v.pulsa*1.6:1),c||pf||pr&&Math.sin(UI.T*10)>-.2,pr?'#7fc8f0':e.congelado?'#fff':null)}}
@@ -83,7 +86,7 @@ Object.assign(Bat,{
   escolhe(m,g){if(g==='@itens'){m.fase='item';UI.foco.itens='i0';Som.toca('ok',{vol:.6});return}const A=GOLPES[g].alvo;Som.toca('ok',{vol:.6});if(A==='todos'||A==='aliados'||A==='eu'){m.res={g};return}m.g=g;m.fase='alvo';m.lado=A==='aliado'?'h':'i';const L=this.b.vivos(m.lado),s=m.lado==='i'?this.sugere(g,L):g==='palavra'?(L.find(h=>h.id==='frosty'&&h!==m.u)||L.find(h=>h!==m.u)||L[0]):L.slice().sort((a,b)=>a.hp/a.hpMax-b.hp/b.hpMax)[0];UI.foco.alvo='a'+s.uid},
   alvos(m,R){
     const X=UI.x,L=m.caido?this.b.herois.filter(h=>!h.vivo):this.b.vivos(m.lado);UI.camada('alvo');if(In.come('volta')){m.fase=m.item?'item':'golpe';Som.toca('volta');return}
-    if(UI.botao('volta','Voltar',R?10:UI.W-256,R?UI.H*.62:UI.H-232,110,40,{s:20})){m.fase='golpe';return}
+    if(UI.botao('volta','Voltar',R?10:UI.W-256,R?UI.H*.62-42:UI.H-232,110,40,{s:20})){m.fase='golpe';return}
     const topo=UI.H-(this.alturaCartas||190)+60;m.mira=null;for(const e of L){const v=this.v(e),t=this.pt(v.px,v.y+v.voa+v.alt*1.02,v.z),f=this.pt(v.px,v.y+v.voa,v.z),h=Math.max(60,Math.min(f.y,topo)-t.y),w=Math.max(80,h*(e.lado==='h'?.62:e.d.sprite==='e_lobo'?1.5:.9)),x=t.x-w/2,ok=UI.area('a'+e.uid,x,t.y,w,h);if(UI.focado('a'+e.uid)){m.mira=e;const o=Math.sin(UI.T*7)*4,y=t.y-(e.lado==='i'?52:22)+o,yy=Math.max(150,y);X.strokeStyle=COR.ouro;X.lineWidth=3.5;const q=16;for(const[a,b,c,d]of[[x,t.y,1,1],[x+w,t.y,-1,1],[x,t.y+h,1,-1],[x+w,t.y+h,-1,-1]]){X.beginPath();X.moveTo(a+q*c,b);X.lineTo(a,b);X.lineTo(a,b+q*d);X.stroke()}
         if(m.g&&e.lado==='i'){const G=GOLPES[m.g],br=G.quebra||G.quebraFim,n=this.previa(m.g,e),V=this.prev(e);let s='',c=COR.gelo;if(this.volta(m.g,e)){s='VAI VOLTAR';c='#ff96a8'}else if(br&&(V.congelado||e.d.degelo)){s='VAI QUEBRAR';c='#fff'}else if(e.d.degelo&&G.tipo==='gelo'){s='gelo cura este inimigo';c=COR.mal}else if(G.quebraFim&&V.gelo+n>=e.geloMax){s='CONGELA E QUEBRA';c='#fff'}else if(n&&V.gelo+n>=e.geloMax&&!V.congelado){s='VAI CONGELAR'}else if(G.quebra&&!V.congelado&&!V.escudoC){s='ainda não está congelado';c=COR.fraco}else if(V.escudoC&&!br){s='o escudo segura';c=COR.fraco}if(s)UI.t(s,t.x,Math.min(f.y+26,UI.H-(this.alturaCartas||190)-(R?56:22)),{s:22,p:800,al:'center',c})}}
       if(ok){m.res=m.item?{item:m.item,alvo:e}:{g:m.g,alvo:e};Som.toca('ok')}}
