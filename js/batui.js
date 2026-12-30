@@ -19,7 +19,8 @@ Object.assign(Bat,{
     if(this.res)this.resultado(R);
   },
   placa(e){
-    const v=this.v(e),b0=this.b;if(!v)return;const p=this.pt(v.px,v.y+v.voa+v.alt*1.07*ESTICA,v.z),X=UI.x,ch=e.d.chefe,D=e.d;let w=ch?260:112,x=clamp(p.x-w/2,10,UI.W-w-10),y=Math.max(ch?(UI.retrato?UI.H*.25:128):64,p.y-26);if(ch&&!UI.retrato)y=Math.max(y,this.guia&&this.menu&&this.menu.fase!=='item'?270:128);
+    const v=this.v(e),b0=this.b;if(!v)return;const p=this.pt(v.px,v.y+v.voa+v.alt*1.07*ESTICA,v.z),X=UI.x,ch=e.d.chefe,D=e.d;let w=ch?260:112,x=clamp(p.x-w/2,10,UI.W-w-10),y=Math.max(ch?(UI.retrato?UI.H*.25:114):64,p.y-26);if(ch&&!UI.retrato)y=Math.max(y,this.guia&&this.menu&&this.menu.fase!=='item'?270:114);
+    if(ch&&!UI.retrato&&this.banner&&!this.cut&&Math.abs(x+w/2-UI.W/2)<w/2+190)y=Math.max(y,156);
     if(ch)UI.t(e.nome,x,y-6,{s:25,f:'g',c:'#ffe8d0'});
     UI.barra(x,y,w,ch?13:9,v.hp,['#ff9a90','#d8324a'],{v2:v.hpL,esc:e.escudo/e.hpMax});
     if(e.geloMax){const n=e.geloMax,r=ch?11:9,g=r*2+5,x0=x+(ch?r:w/2-(n-1)*g/2),yy=y+(ch?28:23),pul=v.pulsa>0;X.fillStyle='rgba(6,10,32,.62)';UI.forma(x0-r-5,yy-r-3,(n-1)*g+r*2+10,r*2+6,6);X.fill();if(pul)v.pulsa-=UI.dt;const V=b0.acoes.length?this.prev(e):e,vg=V===e?e.gelo:V.congelado?n:Math.max(e.gelo,V.gelo),prev=(this.menu&&this.menu.fase==='alvo'&&this.menu.mira===e?this.previa(this.menu.g,e):0);

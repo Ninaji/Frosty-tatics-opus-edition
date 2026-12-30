@@ -101,11 +101,11 @@ const Titulo={
   neve(W,H,R){const X=UI.x;while(this.fl.length<54)this.fl.push({x:Math.random()*W,y:Math.random()*H,s:rnd(2,5),v:rnd(16,48),f:rnd(0,6)});X.fillStyle='#f2f8ff';for(const f of this.fl){f.y+=f.v*UI.dt;f.x+=(f.v*.8+Math.sin(this.k+f.f)*16)*UI.dt;if(f.y>H+8||f.x>W+8){f.y=Math.random()*H-H*.3;f.x=-8-Math.random()*W*.3}X.globalAlpha=(.25+f.s*.1)*(R&&f.y>H*.66?.3:1);X.beginPath();X.arc(f.x,f.y,f.s*.42,0,7);X.fill()}X.globalAlpha=1},
   dif(R){UI.camada('dif');UI.escurece(.55);const W=UI.W,H=UI.H,w=Math.min(W-30,560),h=390,x=W/2-w/2,y=H/2-h/2,O=[['historia','História','Inimigos leves, que agem 1 vez. Para quem veio pela conversa.'],['normal','Normal','O jogo como foi pensado. Cada inimigo age 2 vezes.'],['dificil','Difícil','Cada inimigo age 3 vezes. Aparar não é opcional.']];UI.painel(x,y,w,h);Menu.cab('Dificuldade',x,y,w,()=>{this.aba=''},'dv');O.forEach(([k,n,d],i)=>{const yy=y+84+i*84;if(UI.botao('d'+i,'',x+22,yy,w-44,74)){Jogo.cfg.dif=k;Jogo.gravaCfg();this.nova()}UI.t(n,x+46,yy+32,{s:26,p:800});UI.t(d,x+46,yy+57,{s:20,c:COR.fraco,max:w-90})});UI.t('Dá para trocar quando quiser, em Opções.',x+26,y+h-20,{s:20,c:COR.fraco})},
   // quem escolhe antes de tudo descer espera aqui, com a barra; voltar desiste
-  falta(f){if(Jogo_.pronto)return false;this.fila=f;return true},
-  desce(R){const X=UI.x,W=UI.W,H=UI.H,w=Math.min(W-60,420),x=W/2-w/2,y=H/2,F=Jogo_.falha;if(Jogo_.pronto){const f=this.fila;this.fila=null;f();return}UI.camada('desce');UI.escurece(.62);
+  falta(f,k='pronto'){if(Jogo_[k])return false;this.fila=f;this.filaK=k;return true},
+  desce(R){const X=UI.x,W=UI.W,H=UI.H,w=Math.min(W-60,420),x=W/2-w/2,y=H/2,F=Jogo_.falha;if(Jogo_[this.filaK||'pronto']){const f=this.fila;this.fila=null;f();return}UI.camada('desce');UI.escurece(.62);
     UI.t(F?'A conexão caiu no meio do caminho':'Preparando Cinéria',W/2,y-26,{s:28,p:800,al:'center',max:W-40});X.fillStyle='#0b1030';X.fillRect(x,y,w,10);X.fillStyle='#a8e4ff';X.fillRect(x,y,w*Jogo_.parte,10);X.strokeStyle='#6f8fd0';X.lineWidth=1;X.strokeRect(x,y,w,10);
     if(F&&UI.botao('dz','Tentar de novo',W/2-110,y+34,220,52,{s:24}))Jogo_.desce();if(In.come('volta'))this.fila=null},
-  nova(){if(this.falta(()=>this.nova()))return;Abertura.toca(()=>{this.on=false;Jogo.novo();Jogo.grava();Campo.abre('sopro');Campo.nomeT=0;Hist.vai(function*(){yield* H1.abre();Campo.nomeT=0})})},
+  nova(){if(this.falta(()=>this.nova(),'basta'))return;Abertura.toca(()=>{this.on=false;Jogo.novo();Jogo.grava();Campo.abre('sopro');Campo.nomeT=0;Hist.vai(function*(){yield* H1.abre();Campo.nomeT=0})})},
   continua(){Som.acorda();if(this.falta(()=>this.continua()))return;this.on=false;Jogo.abre();const e=Jogo.em;Campo.abre(Jogo.mapa,e||undefined);Hist.preto=1;Hist.vai(function*(){if(!Jogo.flags.abriu&&Jogo.mapa==='sopro')yield* H1.abre();yield* Hist.fade(0,.5)})},
   ecos(){if(this.falta(()=>this.ecos()))return;this.on=false;Hist.vai(function*(){yield* Ecos.roda()})},
 };
