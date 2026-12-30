@@ -1,11 +1,11 @@
 // Jeitos novos de o inimigo atacar. Cada um pede uma resposta diferente da mao, e ensina a palavra em japones na primeira vez.
-// O golpe vira { p:'rebate' | 'fios' | 'esquiva' | 'silencio' | 'contra' | 'espelho' } nos dados do inimigo.
+// O golpe vira { p:'rebate' | 'fios' | 'esquiva' | 'contra' | 'espelho' } nos dados do inimigo.
 // rebater, desviar e o cartao de licao moram em defesas.js
 const PADROES={
   rebate:{k:'返',n:'Rebata',d:'O tiro vem em arco até a marca. Segure o botão e risque de volta, na direção do inimigo, na hora em que o anel fechar. O ângulo escolhe quem leva.',t:'direção do inimigo na hora certa. Espaço só bloqueia.',c:'255,190,110'},
   fios:{k:'切',n:'Corte os fios',d:'Segure o botão e risque de uma vez só, atravessando todos os fios antes que eles fechem.',t:'a seta de cada fio, na ordem.',c:'255,150,170'},
   esquiva:{k:'避',n:'Desvie',d:'O chão acende e a seta mostra a saída. Segure o botão: ela se inclina com você. Puxe para o lado da seta quando estiver quase cheio. No último instante, abre uma brecha.',t:'a direção da seta, quando estiver quase cheio.',c:'255,110,120'},
-  silencio:{k:'静',n:'Silêncio',d:'Solte o botão do mouse e não clique em nada, nem nas iscas. Quem se mexe é ouvido.',t:'solte todas as teclas.',c:'190,215,255'},
+  postura:{k:'反',n:'Postura',d:'Ele espera um tipo de golpe, o do sinal na cabeça, e devolve metade do dano a quem bater com ele. Dois acertos de outro tipo derrubam a postura.',t:'a volta vem como um golpe normal. Apare na linha.',c:'255,150,170'},
   contra:{c:'220,170,255'}, // o duelo de escrita mora em escrita.js
   espelho:{k:'鏡',n:'Espelho',d:'A sua mão aparece do outro lado do vidro. Segure e risque ao contrário para apanhar a linha.',t:'aperte para cima ou para baixo quando a ponta chegar na marca. Espaço só bloqueia.',c:'200,190,255'},
 };
@@ -45,12 +45,4 @@ Object.assign(Bat,{
       const g=Gesto.le();if(g.dir&&!g.corte){const f=F.find(f=>f.cor<0);if(f.s===g.dir)corta(f,(f.x0+f.x1)/2,(f.y0+f.y1)/2);else{Som.toca('erra',{vol:.5});st.t+=.22}}
       for(const q of g.pts){if(q[2]){st.riscos++;st.risco=[[q[0],q[1],1]];continue}const u=st.risco[st.risco.length-1];if(!u)continue;for(const f of F){if(f.cor>=0)continue;const s=(x,y)=>(f.x1-f.x0)*(y-f.y0)-(f.y1-f.y0)*(x-f.x0);if(s(u[0],u[1])*s(q[0],q[1])<=0&&q[0]>f.x0-20&&q[0]<f.x1+20&&(u[0]!==q[0]||u[1]!==q[1]))corta(f,q[0],q[1])}st.risco.push([q[0],q[1],0]);if(st.risco.length>60)st.risco.shift()}}
     const ok=F.filter(f=>f.cor>=0).length/n,q=ok===1?st.riscos>2?1:2:ok>=.5?1:0;yield* espera(.12);this.selo(q,cx,cy,q===2?'TUDO DE UMA VEZ':q?'QUASE':'AMARROU');v.q(3);if(q<2){Som.toca('corda',{tom:.7});Gfx.risca&&Gfx.risca(p.x,1.6,'fogo',{dur:.4})}bateu(q,ok);yield* espera(.25)},
-  // ---- 静: quem se mexe e ouvido ----
-  *p_silencio(e,v,d,bateu){const a=d.a,D=a.t[0]+.4,auto=Jogo.cfg.tempo==='auto'||!!this.robo,st={t:-.75,q:2},is=[rnd(.3,.5)*D,rnd(.62,.85)*D];Som.musica(null,.15);Gesto.limpa();const mexeu=()=>In.ptr.down||Object.keys(In.held).some(k=>In.held[k])||In.dir.x||In.dir.y;
-    this.jogo={ui:R=>{const X=UI.x,k=clamp(st.t/D,0,1),W=UI.W,H=UI.H,o=Gfx.projeta(v.px+v.larg*.2,v.cy+v.alt*.2,v.z);X.save();UI.escurece(.38);for(let i=0;i<6;i++){const u=((st.t*.8+i/6)%1+1)%1;X.globalAlpha=(1-u)*.6;X.strokeStyle='#dbe8ff';X.lineWidth=10*(1-u)+1;X.beginPath();X.ellipse(o.x,o.y,u*W*.9,u*W*.42,0,0,7);X.stroke()}X.restore();this.tituloP('silencio',R,1-k);UI.kanji('静',W/2,H*.47,R?150:180,`rgba(255,255,255,${.75+.2*Math.sin(UI.T*2)})`);UI.t(st.t<0?'Solte tudo...':'NÃO SE MEXA',W/2,H*.47+(R?120:140),{s:R?34:42,p:800,al:'center',c:'#eaf2ff'});
-      // iscas: marcas falsas que pedem um corte
-      for(const t of is){const f=t-st.t;if(f>-.05&&f<.5){const x=W*.5+(t*977%1-.5)*W*.4;X.save();X.globalAlpha=.7;X.translate(x,H*.66);X.fillStyle='rgba(255,120,140,.9)';X.beginPath();X.moveTo(-f*620-160,-9);X.lineTo(-f*620,0);X.lineTo(-f*620-160,9);X.fill();X.restore();this.marcaP(x,H*.66,f<.1,'255,120,140')}}}};
-    this.jogo.fant=()=>{const x=UI.W/2+190,y=UI.H*.47,X=UI.x;X.save();X.translate(x,y);X.scale(1.9,1.9);this.ratinho(0,0,0);X.restore();X.save();X.lineWidth=6;X.lineCap='round';X.strokeStyle='#ff8a96';X.beginPath();X.moveTo(x-30,y-30);X.lineTo(x+30,y+30);X.stroke();X.restore()};
-    v.q(3);Som.toca('uivo');while(st.t<D){const dt=(yield)||0;st.t+=dt;if(st.t<0)continue;Gfx.bate(.03);if(auto){if(this.robo&&st.t>D*.5){st.q=this.robo.q('df');break}continue}if(mexeu()){st.q=st.t>D*.75?1:0;break}}
-    Gesto.limpa();this.selo(st.q,UI.W/2,UI.H*.47,st.q===2?'NEM UM SOM':'OUVIU VOCÊ');if(st.q<2){Som.toca('alerta');v.q(3);yield* espera(.15)}bateu(st.q,st.q?.6:0);yield* espera(.3);Som.musica(this.mus||'luta',.4)},
 });

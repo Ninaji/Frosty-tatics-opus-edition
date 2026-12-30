@@ -31,7 +31,7 @@ const Campo={
   get eu(){return this.her[0]},
   t(x,z){const i=Math.floor(x),j=Math.floor(z);return j<0||i<0||j>=this.h||i>=this.w?'#':this.L[j][i]},
   constroi(M){
-    this.arv=Cena.arv=[];Cena.est=this.id==='vaurin'?'r':'p';
+    this.arv=Cena.arv=[];Cena.est=this.id==='vaurin'?'r':M.est||'p';
     const G=Gfx,T=this,m=8,ml=new Malha(),L=this.L,W=this.w,H=this.h,at=(x,z)=>T.t(x,z),eh=(s)=>(x,z)=>s.includes(at(x,z)),md=(f,x,z)=>{let a=0;for(const[i,j]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]])a+=f(x+i,z+j)?1:0;return a/5};
     const dentro=(x,z)=>x>=0&&z>=0&&x<W&&z<H,ca=eh(M.trilha||',L'),vo=(x,z)=>dentro(x,z)?'o_'.includes(at(x,z)):!!M.vazioFora,ag=(x,z)=>'~fw='.includes(at(x,z))&&dentro(x,z);
     if(M.piso){this.chaoM=null;Cena.piso(ml,this,M.piso)}else this.chaoM=Cena.chao(-m,-m,W+m*2,H+m*2,M.chao,(x,z)=>({b:md(ca,x,z)*.98,v:md(vo,x,z),a:md(ag,x,z)}),2.5);

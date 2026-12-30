@@ -33,7 +33,7 @@ const GOLPES={
   faxina:{nome:'Faxina Geral',custo:2,alvo:'todos',mult:[.4,.55],molha:1,lava:1,tipo:'agua',anim:'faxina',desc:'Duas ondas em todos. Lava os escudos e deixa todo mundo molhado: o próximo floco vale 2.'},
   licenca:{nome:'Com Licença',custo:1,alvo:'eu',tipo:'luz',anim:'magia',provoca:2,desc:'Por 2 turnos, os golpes vêm em Baleia, com o dobro de defesa. O que ela aparar, devolve na bandeja.'},
   // em dupla: gastam a vez das duas
-  carga:{nome:'Carga Glacial',dupla:['frosty','claudia'],custo:3,alvo:'todos',mult:[.8,1.7],gelo:2,quebraFim:1,tipo:'gelo',anim:'investida',desc:'Frosty congela o chão e o Conselho atropela: 2 flocos em todos e QUEBRA quem congelar.'},
+  carga:{nome:'Carga Glacial',dupla:['frosty','claudia'],custo:3,alvo:'todos',mult:[.8,1.7],gelo:2,quebraFim:1,tipo:'gelo',anim:'investida',desc:'A Frosty joga a Claudia na sela e as duas atravessam todos: 2 flocos em cada um e QUEBRA quem congelar. Três traços no meio da cena.'},
   gelado:{nome:'Chá Gelado',dupla:['frosty','baleia'],custo:3,alvo:'todos',mult:[.5,.6],gelo:1,curaG:.3,tipo:'gelo',anim:'magia',desc:'Duas ondas de chá com gelo: 1 floco por onda em todos, e o grupo recupera 30% da vida.'},
   servico:{nome:'Serviço de Quarto',dupla:['claudia','baleia'],custo:2,alvo:'um',mult:[.7,.7,1.5],quebraFim:1,molha:1,atrasa:.5,tipo:'fisico',anim:'rabada',desc:'A lança bate na porta, a cauda entra. QUEBRA quem está congelado e joga o turno dele para trás.'},
   banquete:{nome:'Banquete',custo:3,alvo:'aliados',tipo:'cura',anim:'servir',cura:.3,regen:3,revive:.35,ponto:1,desc:'Serve o grupo: cura, levanta quem caiu e regenera por 3 turnos.'},

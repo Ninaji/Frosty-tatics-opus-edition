@@ -11,6 +11,9 @@ function atributos(id,nivel,runas,forja,luz,eq){
   return{hp:Math.round(hp+A.vi),atk:atk+A.at,def:def+A.de,spd:spd+A.ve,mag:A.ma,qb:A.qu};
 }
 const nivelBase=n=>n<=2?1.3:n===3?1.7:n<=7?3.3:3.6;
+const VOLTA=.5,POST_ULT={frosty:'gelo',claudia:'quebra',baleia:'agua'};
+// o tipo de um golpe aos olhos de quem esta em postura
+const tipoPostura=g=>{const G=GOLPES[g];return G.quebra||G.quebraFim&&G.tipo!=='gelo'?'quebra':G.tipo==='gelo'?'gelo':G.tipo==='agua'?'agua':'outro'};
 class Batalha{
   // grupo: [{id,nivel,runas,forja,hp}], inimigos: [ids]
   constructor(grupo,inimigos,nivel,op={}){
@@ -50,16 +53,16 @@ class Batalha{
   golpesDe(u){return u.golpes?HEROES[u.id].golpes.map(g=>g[0]).filter(g=>u.golpes.includes(g)):HEROES[u.id].golpes.filter(g=>g[1]<=u.nivel).map(g=>g[0])}
   paga(g){const c=GOLPES[g].custo;this.folego=Math.max(0,Math.min(FOLEGO_MAX,this.folego-c))}
   // ---- fila de acoes: escolher nao executa. o folego muda na hora; os golpes saem juntos, na vez do inimigo ----
-  foto(){const F=['av','hp','forca','forcaTurno','provoca','regen','escudo','vivo','gelo','congelado','molhado','preso'],c=u=>{const o={u};for(const k of F)o[k]=u[k];return o};return{folego:this.folego,branca:this.branca,negra:this.negra,n:this.acoes.length,h:this.herois.map(c),i:this.inimigos.map(c)}}
+  foto(){const F=['av','hp','forca','forcaTurno','provoca','regen','escudo','vivo','gelo','congelado','molhado','preso','post','postN'],c=u=>{const o={u};for(const k of F)o[k]=u[k];return o};return{folego:this.folego,branca:this.branca,negra:this.negra,n:this.acoes.length,h:this.herois.map(c),i:this.inimigos.map(c)}}
   desfaz(){const s=this.pilha.pop();if(!s)return null;this.folego=s.folego;this.branca=s.branca;this.negra=s.negra;this.acoes.length=s.n;for(const o of[...s.h,...s.i]){const u=o.u;for(const k in o)if(k!=='u')u[k]=o[k]}this.ativo=s.quem;return s}
   agenda(u,a){ // a: {g,alvo} ou {item,alvo}
     const s=this.foto();s.quem=u;s.item=a.item;this.pilha.push(s);if(a.g)this.paga(a.g);if(a.g&&GOLPES[a.g].dupla){const p=this.par(u,a.g);if(p)p.av+=10000/p.spd}const f={u,forca:u.forca,...a};this.acoes.push(f);return f}
   solta(){const L=this.acoes;this.acoes=[];this.pilha=[];return L}
   devolve(L){for(const f of L)if(f.g&&GOLPES[f.g].custo>0)this.folego=Math.min(FOLEGO_MAX,this.folego+GOLPES[f.g].custo)}
   // como o inimigo vai estar quando chegar a vez de uma acao nova: soma o gelo e as quebras que ja estao na fila
-  previsto(){const M=new Map();for(const e of this.vivos('i'))M.set(e,{gelo:e.gelo,congelado:e.congelado,molhado:e.molhado,escudoC:e.escudoC,carga:e.carga});
-    for(const f of this.acoes){const G=f.g&&GOLPES[f.g];if(!G||!G.mult)continue;for(const e of G.alvo==='todos'?M.keys():[f.alvo]){const o=M.get(e);if(!o)continue;const n=G.mult.length;for(let i=0;i<n;i++){const q=G.quebra||G.quebraFim&&i===n-1;if(q){o.escudoC=false;if(o.congelado){o.congelado=false;o.gelo=0;continue}}else if(G.gelo&&!e.d.degelo&&!o.congelado&&e.geloMax){let k=G.gelo;if(o.molhado){k*=2;o.molhado=false}o.gelo=Math.min(e.geloMax,o.gelo+k);if(o.gelo>=e.geloMax){o.congelado=true;o.carga=null}}}if(G.molha&&!o.congelado)o.molhado=true;if(G.veta)o.carga=null}}return M}
-  comPrevisto(f){const M=this.previsto(),R=[];for(const[e,o]of M)R.push([e,{gelo:e.gelo,congelado:e.congelado,molhado:e.molhado,escudoC:e.escudoC,carga:e.carga}]),Object.assign(e,o);try{return f()}finally{for(const[e,o]of R)Object.assign(e,o)}}
+  previsto(){const M=new Map();for(const e of this.vivos('i'))M.set(e,{gelo:e.gelo,congelado:e.congelado,molhado:e.molhado,escudoC:e.escudoC,carga:e.carga,post:e.post,postN:e.postN});
+    for(const f of this.acoes){const G=f.g&&GOLPES[f.g];if(!G||!G.mult)continue;for(const e of G.alvo==='todos'?M.keys():[f.alvo]){const o=M.get(e);if(!o)continue;const n=G.mult.length;if(o.post&&!o.congelado){const ig=o.post===tipoPostura(f.g);if(!ig)o.postN+=n;if(G.dupla||o.postN>=2)o.post=null;if(ig)continue}for(let i=0;i<n;i++){const q=G.quebra||G.quebraFim&&i===n-1;if(q){o.escudoC=false;if(o.congelado){o.congelado=false;o.gelo=0;continue}}else if(G.gelo&&!e.d.degelo&&!o.congelado&&e.geloMax){let k=G.gelo;if(o.molhado){k*=2;o.molhado=false}o.gelo=Math.min(e.geloMax,o.gelo+k);if(o.gelo>=e.geloMax){o.congelado=true;o.carga=null;o.post=null}}}if(G.molha&&!o.congelado)o.molhado=true;if(G.veta)o.carga=null}}return M}
+  comPrevisto(f){const M=this.previsto(),R=[];for(const[e,o]of M)R.push([e,{gelo:e.gelo,congelado:e.congelado,molhado:e.molhado,escudoC:e.escudoC,carga:e.carga,post:e.post,postN:e.postN}]),Object.assign(e,o);try{return f()}finally{for(const[e,o]of R)Object.assign(e,o)}}
   // quem recebe quando o alvo escolhido ja caiu
   outro(f){const G=f.g&&GOLPES[f.g];if(f.item)return f.alvo;if(!f.alvo||G.alvo==='todos'||G.alvo==='aliados'||G.alvo==='eu'||f.alvo.vivo)return f.alvo;const L=this.vivos(f.alvo.lado),q=G.quebra||G.quebraFim;return L.sort((a,b)=>(q?(b.congelado||b.d&&b.d.degelo?1:0)-(a.congelado||a.d&&a.d.degelo?1:0):0)||a.hp-b.hp)[0]||f.alvo}
   alvos(u,g,alvo){const t=GOLPES[g].alvo;return t==='todos'?this.vivos('i'):t==='aliados'?(GOLPES[g].revive?this.herois:this.vivos('h')):t==='eu'?[u]:[alvo]}
@@ -67,14 +70,14 @@ class Batalha{
     if(!e.vivo||e.congelado||!e.geloMax)return false;
     if(e.molhado){n*=2;e.molhado=false}e.gelo=Math.min(e.geloMax,e.gelo+n);
     // chefe no meio da propria vez: o gelo enche e espera. ele termina todos os golpes e so entao congela
-    if(e.gelo>=e.geloMax){if(e.d.chefe&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;return true}return false;
+    if(e.gelo>=e.geloMax){if(e.d.chefe&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;e.post=null;return true}return false;
   }
-  comecaVez(e){this.agindo=e;e.vaiGelar=false}
+  comecaVez(e){this.agindo=e;e.vaiGelar=false;e.post=null}
   // a vez acabou: devolve true se era a hora de congelar
-  acabaVez(e){this.agindo=null;const c=e.vaiGelar&&e.vivo&&!e.congelado&&e.geloMax&&e.gelo>=e.geloMax&&!this.estado();e.vaiGelar=false;if(c){e.congelado=true;e.carga=null}return!!c}
+  acabaVez(e){this.agindo=null;const c=e.vaiGelar&&e.vivo&&!e.congelado&&e.geloMax&&e.gelo>=e.geloMax&&!this.estado();e.vaiGelar=false;if(c){e.congelado=true;e.carga=null;e.post=null}return!!c}
   asa(l,n){if(l==='b')this.branca=Math.min(ASA_MAX,this.branca+n);else this.negra=Math.min(ASA_MAX,this.negra+n)}
   get penumbra(){return this.branca>=ASA_MAX&&this.negra>=ASA_MAX}
-  mata(e){e.vivo=false;e.vaiGelar=false;e.hp=0;e.congelado=false;e.gelo=0;e.carga=null;e.preso=0;e.molhado=false}
+  mata(e){e.vivo=false;e.vaiGelar=false;e.hp=0;e.congelado=false;e.gelo=0;e.carga=null;e.preso=0;e.molhado=false;e.post=null;e.volta=0}
   fere(o,v,ev,tag={}){ // dano ja calculado
     v=Math.max(1,Math.round(v));
     if(o.escudo>0){const a=Math.min(o.escudo,v);o.escudo-=a;v-=a;if(v<=0){ev.push({t:'bloqueou',u:o,v:a});return 0}}
@@ -93,6 +96,8 @@ class Batalha{
     if(o.escudoC&&!quebra)m*=.25;
     if(E.couro&&!o.congelado&&!quebra)m*=1-E.couro;else if(E.couro&&!o.congelado)m*=1-E.couro*.6;
     if(E.casca&&!o.aberta&&!o.congelado)m*=.5;
+    // postura: o tipo que ele espera nao fere, nao gela nem quebra. metade volta depois, como um golpe que da para aparar
+    if(o.post&&!o.congelado){if(o.post===tipoPostura(g)){if(G.dupla)o.postD=1;o.volta=(o.volta||0)+m*VOLTA;ev.push({t:'absorveu',u:o,p:o.post});return ev}o.postN++;if(G.dupla)o.postD=1}
     let estil=null;
     if(E.degelo){ // ja e gelo
       if(G.tipo==='gelo'){const c=Math.round(o.hpMax*.06);o.hp=Math.min(o.hpMax,o.hp+c);ev.push({t:'cura',u:o,v:c,gelo:1});return ev}
@@ -101,7 +106,7 @@ class Batalha{
     if(estil&&u.qb)m*=1+u.qb/u.atk;if(estil&&u.runas.has('martelo'))m*=1.35;
     if(estil){o.congelado=false;o.gelo=0;o.geloMax&&E.chefe&&(o.geloMax=Math.min(E.gelo+3,o.geloMax+1));o.av+=10000/o.spd*.18;this.quebras++;this.asa('n',2+(u.runas.has('corvo')?2:0));if(u.runas.has('sede'))this.folego=Math.min(FOLEGO_MAX,this.folego+1);ev.push({t:'quebra',u:o,por:u})}
     if(quebra&&o.escudoC){o.escudoC=false;ev.push({t:'escudoCaiu',u:o})}
-    const d=this.fere(o,m,ev,{q,tipo:G.tipo,quebra:!!estil});
+    const d=this.fere(o,m,ev,{q,tipo:G.tipo,quebra:!!estil});if(o.post&&!G.dupla&&o.postN>=2)this.caiPostura(o,ev);
     if(q===2&&u.runas.has('presa')&&d&&u.hp<u.hpMax){const c=Math.min(u.hpMax-u.hp,Math.round(d*.12));if(c>0){u.hp+=c;ev.push({t:'cura',u,v:c})}}
     if(estil){ // estilhacos: reacao em cadeia
       const base=m*(u.runas.has('estilhaco')?.52:.35);
@@ -149,7 +154,7 @@ class Batalha{
     for(const o of this.vivos('i')){
       if(o.d.casca){o.aberta=3;ev.push({t:'casca',u:o})}
       if(o.escudoC){o.escudoC=false;ev.push({t:'escudoCaiu',u:o})}
-      const df=100/(100+o.def*2.2);
+      const df=100/(100+o.def*2.2);if(o.post&&!o.congelado){const ig=o.post===POST_ULT[id];if(ig){o.volta=(o.volta||0)+(id==='frosty'?1.55+.8*s:id==='claudia'?1.5+1.5*s:.8+.7*s)*(u.atk+(u.mag||0))*df*VOLTA;ev.push({t:'absorveu',u:o,p:o.post})}this.caiPostura(o,ev);if(ig)continue}
       if(id==='frosty'){this.fere(o,(1.55+.8*s)*(u.atk+(u.mag||0))*df,ev,{tipo:'penumbra',q:2});if(o.vivo&&!o.d.degelo){if(this.gela(o,o.d.chefe?2+Math.round(3*s):99))ev.push({t:'congelou',u:o});else ev.push({t:'gelo',u:o})}}
       else if(id==='claudia'){let m=(1.5+1.5*s)*(bis?1.4:1)*u.atk*df;const q=o.congelado||o.d.degelo;if(q){m*=2.1*(1+(u.qb||0)/u.atk);o.congelado=false;o.gelo=0;if(o.geloMax&&o.d.chefe)o.geloMax=Math.min(o.d.gelo+3,o.geloMax+1);this.quebras++;ev.push({t:'quebra',u:o})}this.fere(o,m,ev,{tipo:'fisico',q:2,quebra:!!q});if(o.vivo){o.av+=10000/o.spd*.25;if(o.carga){o.carga=null;ev.push({t:'vetou',u:o})}}}
       else{if(o.escudo>0){o.escudo=0;ev.push({t:'lavou',u:o})}this.fere(o,(.8+.7*s)*(u.atk+(u.mag||0))*df,ev,{tipo:'agua',q:2});if(o.vivo&&!o.d.degelo&&o.geloMax){o.molhado=true;if(this.gela(o,1))ev.push({t:'congelou',u:o});else ev.push({t:'gelo',u:o});if(o.vivo&&!o.congelado){o.molhado=true;ev.push({t:'molhou',u:o})}}}
@@ -168,11 +173,12 @@ class Batalha{
     if(a.alvo==='cura'&&!this.vivos('i').some(x=>x.hp<x.hpMax*.75))a=L[0];
     if(a.alvo==='escudo'&&!this.vivos('i').some(x=>!x.escudo))a=L[0];
     if(a.chama&&(this.vivos('i').length>=(a.max||3)||ja(d=>d.a&&d.a.chama)))a=L[0];
+    let post=null;if(a.postura&&!(post=this.escolhePostura(e,a)))a=L.find(x=>x.t.length&&!x.carga)||L[0];
     if(ruim(a))a=L.find(x=>x.t.length&&!x.carga)||L[0];
     // fogo em fila: um tiro por aliado de pe, alem do dele
     if(a.fila){const n=Math.min(4,this.vivos('i').length);a=Object.assign({},a,{t:Array.from({length:n},(_,i)=>.85+i*.42)})}
     if(a.carga)return{a,carregando:1};
-    return{a,alvos:this.mira(e,a)};
+    return{a,alvos:this.mira(e,a),post};
   }
   // chegou a hora da acao: a carga vale a partir daqui, e quem caiu troca de alvo. devolve false se nao ha o que fazer
   comeca(e,d){
@@ -180,7 +186,7 @@ class Batalha{
     if(d.carregando){e.carga=d.a;return true}if(d.solta)e.carga=null;
     d.alvos=d.alvos.filter(x=>x&&x.vivo);if(!d.alvos.length)d.alvos=this.mira(e,d.a).filter(x=>x);return d.alvos.length>0}
   mira(e,a){
-    if(a.chama)return[e];
+    if(a.chama||a.postura)return[e];
     if(a.alvo==='todos')return this.vivos('h');
     if(a.alvo==='cura'){const v=this.vivos('i').sort((x,y)=>x.hp/x.hpMax-y.hp/y.hpMax);return[v[0]]}
     if(a.alvo==='escudo'){const v=this.vivos('i').filter(x=>!x.escudo);return[v[Math.floor(this.rng()*v.length)]]}
@@ -191,6 +197,7 @@ class Batalha{
   // q: 0 levou, 1 segurou, 2 aparou
   recebe(e,a,h,q,eco,resto,n){
     const ev=[];if(!h.vivo||!e.vivo)return ev;
+    if(a.volta){if(q===2){this.asa('b',1);ev.push({t:'aparou',u:h,de:e})}else this.fere(h,a.volta*(q===1?n==null?.45:.66-.42*n:1),ev,{q,golpeInimigo:1});return ev}
     if(q===2&&resto){ev.push({t:'aparou',u:h,de:e});return ev}
     if(q===2){this.asa('b',h.runas.has('pena')?2:1);ev.push({t:'aparou',u:h,de:e});
       if(!e.d.degelo&&this.gela(e,1))ev.push({t:'congelou',u:e});else if(!e.d.degelo)ev.push({t:'gelo',u:e});
@@ -208,6 +215,13 @@ class Batalha{
   // o kanji escrito no duelo estoura no inimigo; limpo, ainda da asa e gelo
   revida(e,h,k,limpo){const ev=[];if(!e.vivo)return ev;this.fere(e,h.atk*k*(100/(100+e.def*2.2)),ev,{tipo:'gelo',contra:1});if(limpo){this.asa('b',h.runas.has('pena')?2:1);if(e.vivo&&!e.d.degelo)ev.push({t:this.gela(e,1)?'congelou':'gelo',u:e})}return ev}
   passaTurnoInimigo(e){if(e.aberta>0)e.aberta--}
+  // ---- postura: por uma vez, o inimigo devolve um tipo de golpe. dois golpes de outro tipo derrubam ----
+  escolhePostura(e,a){const H=this.vivos('h'),tem=t=>H.some(h=>this.golpesDe(h).some(g=>GOLPES[g].mult&&tipoPostura(g)===t)),livre=t=>H.some(h=>this.golpesDe(h).some(g=>GOLPES[g].mult&&GOLPES[g].custo<=Math.max(1,this.folego)&&tipoPostura(g)!==t)),L=a.postura.filter(t=>tem(t)&&livre(t)&&(t!==e.ultPost||a.postura.length<2));
+    if(!L.length)return null;return L[Math.floor(this.rng()*L.length)]}
+  poePostura(e,t){e.post=e.ultPost=t;e.postN=0;e.volta=0;return[{t:'postura',u:e,p:t}]}
+  caiPostura(o,ev){if(!o.post)return;o.post=null;if(o.vivo)ev.push({t:'posturaCaiu',u:o})}
+  // o golpe inteiro acabou: quem tem o que devolver, e a dupla sempre derruba a postura
+  fechaGolpe(u,g){const ev=[],V=[];for(const o of this.vivos('i')){if(o.postD){o.postD=0;this.caiPostura(o,ev)}if(o.volta>0){V.push({e:o,v:Math.min(o.volta,u.hpMax*.4)});o.volta=0}}return{ev,V}}
   estado(){if(!this.vivos('h').length)return'derrota';if(!this.vivos('i').some(e=>!/^roda/.test(e.id)))return this.fila.length?'fase':'vitoria';return null}
   proximaFase(){const id=this.fila.shift(),l=REFORCO[id]||[id];this.inimigos=[];l.forEach(i=>this.entra(i));this.inimigos.forEach(e=>e.av=10000/e.spd*(.7+.2*this.rng()));return this.inimigos}
   get xp(){return this.inimigos.reduce((s,e)=>s+(e.d.xp||0),0)}

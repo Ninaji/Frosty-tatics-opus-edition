@@ -1,6 +1,8 @@
 // Inimigos, lutas e palcos dos oito capitulos. Os antigos continuam em data.js.
 // p: jeito de atacar (padroes.js). fila: um tiro por aliado de pe. chama: traz reforço
 const AP=(p,nome,mult,t,o)=>A(nome,mult,t,Object.assign({p},o));
+// postura: gasta a acao e, ate a proxima vez dele, devolve um tipo de golpe
+const RE=(nome,postura)=>A(nome,0,[],{alvo:'eu',postura});
 const NI=(n,o,velha,tint)=>Object.assign(o,Arte.s(n,velha,tint));
 Object.assign(INIMIGOS,{
   // ---- capitulo 1: docas de Velaryn ----
