@@ -7,7 +7,7 @@ const PERNA=/^(coxa|canela|perna|patas)/,CABECA=new Set(['cabelo','cabeca','rost
 const FOLGA={claudia:[56,24],baleia:[58,44],cavalo:[8,8],caranguejo:[14,16]},ARCO={baleia:{r:84,a0:-20,a1:-210,mao:[-12,60]}},GENTE=new Set(['frosty','claudia','baleia']);
 class Boneco{
   constructor(id,o={}){
-    const D=this.D=PECAS[id];this.id=id;const F=FOLGA[id]||[0,0];this.fx=F[0];this.fy=F[1];this.W=D.w+F[0]*2;this.H=D.h+F[1];this.gente=GENTE.has(id);this.ritmo=this.gente?2.1:id==='cavalo'?3.4:3;this.arma={x:0,v:0};this.fase=Math.random()*6;this.at=pixels('q_'+id+(o.luz&&Gfx.imgs['q_'+id+'_luz']?'_luz':''));this.mk=o.glifo?pixels('q_'+id+'_g'):null;this.es=D.q[0].a!=null?pixels('q_espada'):null;
+    const D=this.D=PECAS[id];this.id=id;const F=FOLGA[id]||[0,0];this.fx=F[0];this.fy=F[1];this.W=D.w+F[0]*2;this.fb=o.baixo||0;this.H=D.h+F[1]+this.fb;this.gente=GENTE.has(id);this.ritmo=this.gente?2.1:id==='cavalo'?3.4:3;this.arma={x:0,v:0};this.fase=Math.random()*6;this.at=pixels('q_'+id+(o.luz&&Gfx.imgs['q_'+id+'_luz']?'_luz':''));this.mk=o.glifo?pixels('q_'+id+'_g'):null;this.es=D.q[0].a!=null?pixels('q_espada'):null;
     const n=this.W*this.H,tx=b=>{const t=new THREE.DataTexture(new Uint8Array(b.buffer),this.W,this.H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;return t};
     this.b=new Uint32Array(n);this.t=tx(this.b);if(this.mk){this.bm=new Uint32Array(n);this.tm=tx(this.bm)}this.tmp=null;
     this.i=0;this.vis=0;this.tp=9;this.ta=Math.random()*6;this.ang=D.q[0].a||0;this.a0=this.a1=this.ang;this.du=0;this.asa={x:0,v:0};this.fio={x:0,v:0};this.saia={x:0,v:0};this.co={x:0,v:0};this.ac=1;this.tomba=0;this.gira=0;this.arco=null;this.monta()}

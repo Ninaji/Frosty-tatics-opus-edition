@@ -39,7 +39,7 @@ void main(){vec2 g=floor(v*K.x),q=(g+.5)/K.x*1.16;float e,d,k;
   bolhas(x,y,z,n,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=rnd(.4,2.6)*f;this.p({x:x+rnd(-.4,.4),y:y+rnd(-.4,.5),z:z+.1,vx:Math.cos(a)*v,vy:Math.abs(Math.sin(a))*v+.3,g:-.5,arr:1.8,ond:.7,s:rnd(.1,.3),s1:rnd(.12,.34),cor:[0xbdeeff,0xffffff,0xffc4ea][i%3],a:.9,vida:rnd(.6,1.3),tipo:i%4?'anel':'estrela'})}},
   // ---- o que sai da arma a cada golpe. v: quem bate na luta; bo: o boneco em pecas; o.d: 1 vira o golpe para a direita; o.g: skill ----
   arma(v,bo,o={}){
-    const id=bo.id,g=o.g||'geada',s=o.d||-1,U=v.s.hc*(v.s.bo?1:1)/bo.D.h,mao=()=>{const h=bo.mao();return[v.px+h[0]*U*(s<0?1:-1),v.y+h[1]*U*ESTICA,v.z]},px=U,n=o.n||0;
+    const id=bo.id,g=o.g||'geada',s=o.d||-1,U=v.s.hc*(v.s.bo?1:1)/bo.D.h,mao=()=>{const h=bo.mao();return[v.px+h[0]*U*(s<0?1:-1),v.y+h[1]*U*ESTICA,v.z]},px=U,n=o.n||0;v.mao=mao;
     if(id==='claudia'){ // a lanca nao gira: fura o ar e empurra tres arcos no caminho
       const m=mao(),y=v.y+.92,x=v.px-1.5;this.talho(x-.5,y,v.z+.1,2.5,0,'fogo',{esp:.13,px,dur:.34,vx:-.9,atraso:.05,ach:1});this.talho(x-.7,y,v.z+.11,1.9,0,'ouro',{esp:.06,px,dur:.3,vx:-1.3,atraso:.05});
       for(let i=0;i<3;i++)this.arco({x:x+.75-i*.62,y,z:v.z+.12,r:.42+i*.16,cor:i%2?'ouro':'fogo',a0:-58,a1:58,dir:-1,lua:1,esp:.42,px,dur:.34,vai:.2,des:.3,cr:.4,vx:-.7,atraso:.06+i*.035});
