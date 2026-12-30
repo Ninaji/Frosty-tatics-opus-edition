@@ -8,7 +8,7 @@ const LUZES={
   trono:{fundo:0x2a1c4c,neb:0x4a3468,ceu:0xffe6c0,chao:0x5a3c78,amb:.78,sol:0xffd890,solF:.66,dir:[-5,12,6],n0:20,n1:40,tinta:[1.03,1,1.01],sombra:[.03,.01,.06]},
   instante:{fundo:0x1c0e48,neb:0x2c1664,ceu:0xd0b4ff,chao:0x3a2080,amb:.8,sol:0xffe0b0,solF:.62,dir:[2,12,6],n0:20,n1:40,tinta:[1.02,.98,1.05],sombra:[.03,0,.08]},
 };
-const SOLIDO='#TtpMrscLHWw~foCAi ',ARV='TtpMbrsc';
+const SOLIDO='#TtpMrscLHWw~foCA ',ARV='TtpMbrsc';
 class Andante{
   constructor(folha,x,z,h,o={}){this.s=new Recorte(folha,h,{mancha:.42,glifo:o.glifo});this.gl=!!o.glifo;this.c3=ATLAS[folha].cols===3;this.folha=folha;this.h=h;this.x=x;this.z=z;this.y=0;this.dir=0;this.fl=false;this.f=0;this.anda=0;this.solo=o.solo;this.poe()}
   poe(){this.s.pos(this.x,this.y,this.z)}

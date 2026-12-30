@@ -42,8 +42,8 @@ Object.assign(MAPAS,{
      N:{t:'npc',heroi:'baleia',dir:0,nome:'Moça do esfregão',se:()=>cap()===2&&!F('baleia'),f:()=>H2n.baleia()},
      G:{t:'saida',w:1,h:1,quieta:0,se:()=>F('baleia'),f:()=>V.bueiro()},
      F:{t:'fogo',dz:1.3},S:{t:'saida',w:1,h:1.6,f:()=>V.leste()}},
-   monta(m){Cena.casa3d(m,8,7.75,6.6,'guilda');Cena.casa3d(m,18.5,7.75,6.2,'sobrado');Cena.casa3d(m,30,7.75,6.8,'forja');Cena.casa3d(m,43.5,7.75,6.2,'sobrado',{flip:1,cor:0xffe0d0});Cena.torre3d(m,54.6,7.7,3.6);
-     if(F('rank'))Cena.placa('c_quadro',4.5,8.55,1.7,{fundo:.5});Cena.placa('c_banca',37.6,8.3,2.1,{janela:.5,fundo:.6});Cena.mesa(m,20.9,8.8,1.1,.7);for(const x of[19.9,21.9])m.caixa('t_tabua',x,0,8.8,.4,.36,.4,{s:.8});
+   monta(m,C){Cena.casa3d(m,8,7.75,6.6,'guilda');Cena.casa3d(m,18.5,7.75,6.2,'sobrado');Cena.casa3d(m,30,7.75,6.8,'forja');Cena.casa3d(m,43.5,7.75,6.2,'sobrado',{flip:1,cor:0xffe0d0});Cena.torre3d(m,54.6,7.7,3.6);
+     if(F('rank'))Cena.placa('c_quadro',4.5,8.55,1.7,{fundo:.5});Cena.placa('c_banca',38.9,8.3,2.1,{janela:.5,fundo:.6});C.L[8][38]=C.L[8][39]='H';Cena.mesa(m,20.9,8.8,1.1,.7);for(const x of[19.9,21.9])m.caixa('t_tabua',x,0,8.8,.4,.36,.4,{s:.8});
      // fonte seca no meio da praça: o ralo que desce para o esgoto
      anelP(m,28,13,1.12,1.52,.46,'t_muro');lampada(28,13.2,{y:.8,cor:cap()===2&&!F('rank2')?0x90ff40:0x80c8ff,f:.9});
      for(const[x,z,s]of[[57.2,8.4,1],[58,8.9,.9],[57.4,9.4,1.05],[63.4,8.2,1]])Cena.barril(m,x,z,s);for(const[x,y,z]of[[60.5,0,6],[61.5,0,6],[61,.92,6],[60.4,0,7.1],[65.6,0,7.4],[66.6,0,7.4]])Cena.caixote(m,x,y,z);
