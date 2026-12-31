@@ -47,8 +47,8 @@ const Estoca9={
   em(u){u=clamp(u,0,4.999);const i=u|0,k=u-i,f=i===0?1-Math.pow(1-k,2):i===1?k*k:1-Math.pow(1-k,3),A=this.Q[i],B=this.Q[i+1],o={};for(const n in A)o[n]=A[n]+(B[n]-A[n])*f;return o},
   des(X,u,t,cab=0,fa=0,asas=1,ce=[150,150]){const o=this.em(u),p='golpe',s=Math.sin,M=Rig.aff(o.g,[142,138],[ce[0]-1+o.fre*-1,ce[1]+26+o.bai*.75]),d=(so,g,N,D)=>Rig.des(X,'frosty',p,N||M,{so,g,d:D}),R=n=>{const a=Rig.peca('frosty',p,n);return[a[7],a[8]]},vol=v=>v*Math.PI/180,r=Rig.ap(M,R('asa_d'));
     // os pes ficam no chao: cada coxa gira ao contrario do corpo e a canela dobra o que sobra
-    if(asas){Rig.asaV(X,[r[0]+3,r[1]-9],fa-.3,1,-4+o.g+o.per*.4);}else d(['asa_e','asa_d'],{asa_e:o.per*.3,asa_d:o.per*.4});
-    d(['cabelo'],{cabelo:cab+o.cab-o.g*.5});if(asas)Rig.asaV(X,[r[0]+3,r[1]+3],fa,0,34+o.g+o.per*.4);
+    const pe=asas===2;if(pe){const e=Rig.ap(M,R('asa_e'));for(const[q,l]of[[e,1],[r,0]])Rig.asaPe(X,[q[0]+(l?-ASA_PE[2][1]:ASA_PE[2][2]),q[1]+(l?-3:0)],clamp((ASA_PE[2][0]+14+o.per*.6+(l?6:0))/6,0,15),l)}else if(asas){Rig.asaV(X,[r[0]+3,r[1]-9],fa-.3,1,-4+o.g+o.per*.4);}else d(['asa_e','asa_d'],{asa_e:o.per*.3,asa_d:o.per*.4});
+    d(['cabelo'],{cabelo:cab+o.cab-o.g*.5});if(asas===1)Rig.asaV(X,[r[0]+3,r[1]+3],fa,0,34+o.g+o.per*.4);
     d(['saia_fundo'],{saia_fundo:-o.per*.4});
     for(const[c,k,gc,gk]of[['coxa_d','canela_d',-o.g-o.per*.75-o.bai*1.5,-o.per*.25+o.bai*1.4],['coxa_e','canela_e',-o.g+(o.per>25?-o.per*.5:o.bai*2),o.per>25?-o.per*.7:-o.bai*2]]){const pc=R(c),pk=R(k),N=Rig.mul(M,Rig.aff(gc,pc,pc));d([c],null,N);d([k],null,Rig.mul(N,Rig.aff(gk,pk,pk)))}
     d(['torso','saia_e','saia_d','saia_centro'],{saia_e:-o.per*.35+5*s(t*9),saia_d:-o.per*.5-5*s(t*9+1),saia_centro:-o.per*.4+4*s(t*8)});

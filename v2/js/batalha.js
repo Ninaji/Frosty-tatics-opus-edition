@@ -249,16 +249,16 @@ const Bat={
     const info=d=>{const a=d.a,AL=d.alvos,w=this.v(AL[0]),todos=a.alvo==='todos',vz=AL.reduce((s,h)=>s+this.v(h).z,0)/AL.length,feixe=a.volta||/Raio|Olhar|Lascas|Lua|Estrela|aurora|Canto|crepúsculo|Eclipse|eclipse|Florada|Jardim|Asa d/.test(a.nome),vai=!feixe;return{a,AL,w,todos,feixe,vai,vx:AL.reduce((s,h)=>s+this.v(h).px,0)/AL.length,vz,perto:vai?Math.max(ox+.7,(todos?Math.min(...AL.map(h=>this.v(h).x)):w.x)-meia):ox+.5,pz:vai?(todos?vz:w.z)-.3:oz}};
     const I=G.map(info),largo=I.some(p=>p.todos),nome=p=>{this.banner={t:p.a.nome,c:COR.mal};if(n>1)this.acaoI={i:i0+I.indexOf(p),n}};
     nome(I[0]);const alto=grande?Math.max(0,v.s.hc-3.6+v.voa*.7):0;Gfx.vel=4;Gfx.foca({x:(largo?.6:1.2)-alto*.62,y:2+alto*.3,z:0,d:(grande?14.6:12.8)+alto*2.1,yaw:-.08,pitch:.12});v.q(1);yield* espera(.22);
-    let ultP=null,feitas=0,parou=false;for(let eco=0;eco<(ecoa?2:1);eco++){
+    let raio=null;const atira=(p,eco)=>{const R=raio=new Raio10(this,v,p.AL.filter(h=>h.vivo),{grande,cor:p.a.cor||(eco?0xd090ff:e.id==='fada'||e.d.degelo?0x90e0ff:0)});R.p=p;return R};let ultP=null,feitas=0,parou=false;for(let eco=0;eco<(ecoa?2:1);eco++){
       if(eco)yield* this.rewind(v,e);else if(ecoa)yield* this.estrelas(v,e);
       const pos=()=>{const p=I[0];return p.todos?{x:p.vx,y:1.25,z:p.vz}:{x:p.w.px-.35,y:p.w.cy,z:p.w.z}},kj=eco&&grande&&!this.robo?yield* this.traca('rewind',()=>({x:v.px,y:v.cy,z:v.z}),v,{inverso:1,cor:'volta'}):null,Pn=eco?Traco.volta(ultP):this.vira(Traco.defesa(G.map(d=>d.a),pos),G[0].a),T=Pn.T,pt=i=>I[Pn.N[i].pt];v.q(2);
       Cor.roda((function*(){let t=0;for(let i=0;i<T.length;i++){const p=pt(i),novo=!i||pt(i-1)!==p,h=T[i],fin=novo&&!eco&&p.a.finta?h-(p.a.t[0]-p.a.finta):0;
         if(novo&&(p.vai||i)){const x0=v.x,z0=v.z,m=Math.max(.06,Math.min(.3,(h-t)*.45));yield* anima(m,k=>{v.x=lerp(x0,p.vai?p.perto-.9:ox,k);v.z=lerp(z0,p.vai?p.pz:oz,k)});t+=m}
         if(parou)return;
         if(fin){yield* espera(Math.max(0,fin-.12-t));if(parou)return;v.q(3);if(p.vai)v.x=p.perto-.35;Som.toca('passo');yield* espera(.14);v.q(2);if(p.vai)v.x=p.perto-1.1;t=fin+.02}
-        yield* espera(Math.max(0,h-.1-t));if(parou)return;v.q(3);const x0=v.x;if(p.vai)yield* anima(.1,k=>{v.x=lerp(x0,p.perto,k)},x=>x);else yield* espera(.1);yield* espera(.1);t=h+.1;if(parou)return;if(i<T.length-1){v.q(2);if(p.vai)v.x=p.perto-.6}}})());
+        yield* espera(Math.max(0,h-.1-t));if(parou)return;v.q(3);if(p.feixe&&e.vivo)atira(p,eco);const x0=v.x;if(p.vai)yield* anima(.1,k=>{v.x=lerp(x0,p.perto,k)},x=>x);else yield* espera(.1);yield* espera(.1);t=h+.1;if(parou)return;if(i<T.length-1){v.q(2);if(p.vai)v.x=p.perto-.6}}})());
       const bateu=(i,q,nq)=>{if(parou)return true;const p=pt(i),{a,AL,w,todos}=p,u=i===T.length-1||pt(i+1)!==p;
-        if(p.feixe){const A=new V3(v.px+v.larg*.2,v.cy,v.z+.3);for(const h of AL)if(h.vivo){const y=this.v(h);Gfx.feixe(A,new V3(y.px,y.cy,y.z+.3),{cor:a.cor||(eco)?a.cor||0xd090ff:e.id==='fada'||e.d.degelo?0x90e0ff:0xff9050,larg:grande?1:.55,dur:.34})}Som.toca('raio',{vol:.7})}
+        if(p.feixe){const R=raio&&raio.p===p&&!raio.usou?raio:atira(p,eco);R.usou=1;for(const h of AL)if(h.vivo)R.fere(h,q);Som.toca('raio',{vol:.7})}
         else{const X=todos?p.vx:w.px;if(q<2){Gfx.corte(X,todos?1.3:w.cy,(todos?p.vz:w.z)+.4,{r:todos?2.8:1.5+(grande?.5:0),rot:i%2?2.4:-2.4,cor:eco?0xc070ff:0xff6060,borda:0xffe0d0,dur:.26,inv:1});Som.toca(q?'bloqueio':grande?'pancada':'batida')}}
         let m=0;for(const h of AL)if(h.vivo&&e.vivo)this.mostra(b.recebe(e,a,h,q,eco,m++>0,nq));if(q===0){Gfx.bate((grande?.5:.26)*(this.meio()?.4:1));this.para(.05)}else if(q===1){Gfx.bate(.12);AL.forEach(h=>{const y=this.v(h);Gfx.faisca(y.px-.4,y.cy,y.z+.3,6)})}
         if(!u)return;if(!eco)feitas=Pn.N[i].pt+1;if(i===T.length-1)return;const pr=pt(i+1);
