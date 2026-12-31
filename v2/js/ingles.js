@@ -1078,7 +1078,7 @@ const EN={
 "A gôndola já está deste lado. Suba nela para partir.":"The gondola is already on this side. Step on to leave.",
 "...Abriu.":"...It opened.",
 "Vaurin fica longe. A estrada sai pelo leste da cidade.\nPasse na forja e no quadro antes, se quiser.":"Vaurin is far away. The road leaves from the east side of the city.\nStop by the forge and the notice board first, if you like.",
-"O Castelo da Aurora fica longe. A estrada sai pelo leste da cidade.\nPasse na forja e no quadro antes, se quiser.":"The Castle of Dawn is far away. The road leaves from the east side of the city.\nStop by the forge and the notice board first, if you like.",
+"O Castelo da Aurora fica longe. A estrada sai pelo leste da cidade.\nPasse na forja e no quadro antes, se quiser.":"The Castle of the Dawn is far away. The road leaves from the east side of the city.\nStop by the forge and the notice board first, if you like.",
 "Corte do Fim do Mundo":"World-Ending Slash",
 "Caldeira no máximo":"Full Boiler",
 "Palma da Aniquilação":"Annihilation Palm",
