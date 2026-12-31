@@ -31,7 +31,7 @@ const Cena={
   penhasco(M,g,o={}){ // g(x,z) verdadeiro onde ha rocha
     const T=o.t||'t_rocha',top=o.topo||'t_neve',H=o.h||1.9,baixo=(x,z)=>o.piso&&[1,2,3,4].some(k=>o.piso(x,z-k)),alt=(x,z)=>baixo(x,z)||baixo(x-1,z)||baixo(x,z-1)?.34+.16*hash(x,z,3):H*(.8+.5*hash(x,z,3)),J=(x,z)=>(hash(x,z,8)-.5)*.34;
     for(let z=o.z0;z<o.z1;z++)for(let x=o.x0;x<o.x1;x++){if(!g(x,z))continue;const P=(i,j)=>[x+i+J(x+i,z+j),0,z+j+J(z+j,x+i)],a=P(0,0),b=P(1,0),c=P(1,1),d=P(0,1),q=[[x,z],[x+1,z],[x+1,z+1],[x,z+1]].map(k=>alt(...k)),up=(p,h)=>[p[0],h,p[2]];
-      M.face(top,[up(d,q[3]),up(c,q[2]),up(b,q[1]),up(a,q[0])],[[x,z+1],[x+1,z+1],[x+1,z],[x,z]].map(k=>[k[0]*.24,-k[1]*.24]));const s=.42;
+      M.face(top,[up(d,q[3]),up(c,q[2]),up(b,q[1]),up(a,q[0])],[[x,z+1],[x+1,z+1],[x+1,z],[x,z]].map(k=>[k[0]*.24,-k[1]*.24]),o.ptopo?{cor:o.ptopo}:undefined);const s=.42;
       const L=(p,r,h1,h2,u)=>M.face(T,[p,r,up(r,h2),up(p,h1)],[[u*s,0],[(u+1)*s,0],[(u+1)*s,h2*s],[u*s,h1*s]]);
       if(!g(x,z+1))L(d,c,q[3],q[2],x);if(!g(x+1,z))L(c,b,q[2],q[1],z);if(!g(x-1,z))L(a,d,q[0],q[3],z)}
   },
