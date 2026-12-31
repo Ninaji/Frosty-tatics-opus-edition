@@ -38,3 +38,12 @@ Bat.golpe=function*(u,g,alvo){const G=GOLPES[g],v=this.v(u),bo=v&&v.s.bo;if(u.id
   yield* espera(pes?.32:.2);const p=ponta(n-1);if(p)yield* anima(.13,k=>es('estoca',{u:3+k}),easeOut);
   // salta de volta: agacha, voa com o corpo solto, e amortece na chegada
   solta();v.q(5);v.ro=0;yield* espera(.05);const px=v.x,pz=v.z;Gfx.poeira(v.x,v.z,5);v.q(0);yield* anima(.27,k=>{v.x=lerp(px,ox,k);v.z=lerp(pz,oz,k);v.y=Math.sin(k*3.14)*.95;v.ro=-.2*Math.sin(k*3.14)},x=>x);v.y=0;v.ro=0;v.q(0);Gfx.poeira(v.x,v.z,6);this.banner=null}}
+// ---- o corte final dos especiais filmados: ela recolhe o corpo entre a decisao e o golpe, dispara, passa do ponto e assenta ----
+{const P=Especial.prototype,de0=P.decide,fe0=P.fecho,pa0=P.passo,tem={};
+P.decide=function(t,...z){this.tc9=t;this.fe9=0;return de0.call(this,t,...z)};
+P.fecho=function(x,y,g,...z){if(this.tc9!=null&&!this.fe9){this.fe9=1;this.F.ex=0;this.an9=g}return fe0.call(this,x,y,g,...z)};
+P.recolhe9=function(t){const F=this.F,T=this.tc9;if(T==null||this.fe9||t<T||t>T+.6||F.des&&(F.des.g9||F.des.e9&&!F.des.w9))return;const a=this.op&&this.op.ato,k=1-Math.pow(1-clamp((t-T)/.14,0,1),2);if(!(tem[a]??=/salta8/.test(String(P[a]))))return;this.estoca9(k);F.des.w9=1;F.ex=(F.fl?-.5:.5)*k};
+P.passo=function(dt){const Q=this.dir,S=this;if(Q&&Q.cena&&!Q.cena.w9){const c=Q.cena;Q.cena=(t,d)=>{c(t,d);S.recolhe9(t)};Q.cena.w9=1}return pa0.call(this,dt)};
+P.salta8=function(t,a,c,x0,y0,x1,y1){const F=this.F,Q9=this.dir,K=(a,c)=>Q9.K(a,c);if(t<a||t>c+.34)return;const k=OUT3(K(a,c)),s=OUT3(clamp((t-c)/.32,0,1)),h=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/h,uy=(y1-y0)/h,p=.55*(1-s);F.oc=1;F.ex=0;
+  F.x=k<1?lerp(x0+(F.fl?-.4:.4),x1+ux*.55,k):x1+ux*p;F.y=k<1?lerp(y0,y1+uy*.3,k):y1+uy*.3*(1-s);F.ras=k<1?[.6,.9,1]:null;
+  const g=((this.an9??90)%180+180)%180,reto=g<16||g>164;if(reto){this.estoca9(k<1?1.1+1.35*k:2.45+1.1*s);F.des.w9=1;F.g=0}else F.g=k<1?lerp(16,-13,k):-13*(1-s)}}

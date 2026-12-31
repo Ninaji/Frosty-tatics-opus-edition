@@ -26,11 +26,15 @@ class Feixe9{
   // faiscas que saem do ponto de contato no angulo do espelho, para os dois lados
   salpica(n,{c,b,m=1,d=[0,1]},cor,f=1){let N=[-b[1],b[0]];if(N[0]*d[0]+N[1]*d[1]<0)N=[-N[0],-N[1]];for(let i=0;i<n;i++){const k=rnd(-1,1),l=k<0?-1:1,g=rnd(.05,1.1),v=rnd(5,13)*f,T=[b[0]*l,b[1]*l];Gfx.p({x:c[0]+b[0]*k*m,y:YV+c[1]+b[1]*k*m,z:.9,vx:(T[0]*Math.cos(g)+N[0]*Math.sin(g))*v,vy:(T[1]*Math.cos(g)+N[1]*Math.sin(g))*v,g:9,arr:.8,s:rnd(.14,.46),s1:.03,cor:cor[i%cor.length],vida:rnd(.25,.6),tipo:i%4?'risco':'brilho',est:.05})}}
 }
-{const P=Especial.prototype,LB=[4,115],GB=[92,115],OM=[143,112],MA=[106,115];
+{const P=Voo8.prototype,LB=[4,115],GB=[92,115],OM=[143,112],MA=[106,115];
 Object.assign(P,{
+  // o ponto p visto da camera, no plano z (para o feixe nascer onde a boca aparece)
+  plano9(p,z){const c=Gfx.cam.position,k=(z-c.z)/((p[2]??-.3)-c.z);return[c.x+(p[0]-c.x)*k,c.y+(p[1]-c.y)*k-YV]},
+  // um feixe para as cenas do ceu: some junto com a cena
+  feixe9(o){const S=this,c=Object.create(S);c.lam=(W,H,ox,oy,e,q)=>{const l=new Lam(W,H,ox,oy,e,{at:.2,...q});S.fx.push({f(){},some(){l.some()}});return l};return new Feixe9(c,o)},
   // ela com a espada erguida por cima da cabeca, segurando o que vem do alto. a: braço (graus), t: inclinação da lamina no mundo (positivo ergue a ponta da mao), g: corpo
   matriz9(){const o=this.gd9,M=Rig.aff(o.g||0,[142,130],[142+8+(o.dx||0),130+38+(o.dy||0)]),A=Rig.mul(M,Rig.aff(o.a,OM,OM));return{M,A,B:Rig.mul(A,Rig.aff(-o.a-(o.g||0)-o.t,MA,MA))}},
-  guarda9(o){this.gd9=o;const BR=['braco_e_baixo','braco_d_baixo','braco_d_cima'],CB=['rosto','orelha','chifre_e','chifre_d','franja'];if(this.F.des&&this.F.des.g9)return;const f=this.F.des=(X,cab)=>{const p='golpe',{M,A,B}=this.matriz9(),t=this.t,s=Math.sin,g=this.gd9.g||0,a=Rig.peca('frosty',p,'asa_d'),r=Rig.ap(M,[a[7],a[8]]),d=(so,G,N)=>Rig.des(X,'frosty',p,N||M,{so,g:G});
+  trava9(o){this.gd9=o;const BR=['braco_e_baixo','braco_d_baixo','braco_d_cima'],CB=['rosto','orelha','chifre_e','chifre_d','franja'];if(this.F.des&&this.F.des.g9)return;const f=this.F.des=(X,cab)=>{const p='golpe',{M,A,B}=this.matriz9(),t=this.t,s=Math.sin,g=this.gd9.g||0,a=Rig.peca('frosty',p,'asa_d'),r=Rig.ap(M,[a[7],a[8]]),d=(so,G,N)=>Rig.des(X,'frosty',p,N||M,{so,g:G});
       Rig.asaV(X,[r[0]+3,r[1]-9],this.fa-.3,1,-4+g);d(['cabelo'],{cabelo:cab-14});Rig.asaV(X,[r[0]+3,r[1]+3],this.fa,0,34+g);d(['saia_fundo','coxa_d','canela_d','coxa_e','canela_e','torso','saia_e','saia_d','saia_centro'],{saia_e:6*s(t*9)-6,saia_d:-6*s(t*9+1)-8,saia_centro:4*s(t*8)-6,coxa_d:3*s(t*3.1),coxa_e:3*s(t*3.1+2)});d(BR,null,A);d(CB);d(['espada'],null,B)};f.g9=1},
   // a estocada na cena filmada: u vai de 0 a 5
   estoca9(u,o={}){this.es9=u;this.F.pg=0;if(this.F.des&&this.F.des.e9)return;const f=this.F.des=(X,cab)=>Estoca9.des(X,this.es9,this.t,cab,this.fa,1);f.e9=1},
