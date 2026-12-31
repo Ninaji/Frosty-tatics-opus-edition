@@ -89,7 +89,7 @@ Object.assign(MAPAS,{
    e:{A:{t:'saida',w:.9,h:1.4,dx:1.6,dz:0,para:'velaryn',em:[67.4,10]},1:{t:'gatilho',id:'a1',h:12,f:()=>H1n.docas()},7:NA3(5,{nome:'Estivador',f:()=>V.estiva()}),
      2:{t:'luta',luta:'a2',id:'a2'},3:{t:'luta',luta:'a3',id:'a3'},4:{t:'luta',luta:'a4',id:'a4'},5:{t:'luta',luta:'a2',id:'a4b'},E:{t:'luta',luta:'aE',id:'aE',antes:()=>H1n.corrente(),vista:5.5,depois:()=>H1n.corrente2()},
      m:{t:'muro',auto:1},H:{t:'bau',id:'d1',runa:'folego'},K:{t:'bau',id:'d2',arma:'cap1'},N:{t:'bau',id:'d3',estil:40},P:{t:'bau',id:'d4',pocao:1},J:{t:'bau',id:'d5',estil:35},j:{t:'repoe'},r:{t:'repoe'},
-     x:{t:'caixa'},y:{t:'caixa'},z:{t:'caixa'},p:{t:'placa',g:'a'},q:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},l:{t:'alavanca',g:'b'},B:{t:'grade',g:'b',quieta:1},u:{t:'obj',acao:'Ler',r:.4,f:()=>H1n.placa()},F:{t:'fogo',dz:-1.3,dx:1,ox:.35}},
+     x:{t:'caixa'},y:{t:'caixa'},z:{t:'caixa'},p:{t:'placa',g:'a'},q:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},l:{t:'alavanca',g:'b'},B:{t:'grade',g:'b',quieta:1},u:{t:'obj',acao:'Ler',r:.4,f:()=>H1n.placa()},F:{t:'fogo',dz:-1.3,dx:1,ox:1.4}},
    sob:{},monta(m,C){for(const x of[17.6,28.2])Cena.tocha(x,2.4);Cena.tocha(4,12.5);Cena.tocha(29.6,10.5);Cena.tocha(35.6,10.5);Cena.tocha(46.2,10.5,{flip:1});Cena.planta(m,'s',26.5,0,19.7,{e:.8});
      for(const[x,z,s]of[[12.6,12.6,1],[13.3,12.4,.9],[12.9,13.2,1],[30.3,10.6,1],[29.6,21.6,1.05],[30.3,21.2,1],[45.8,21.5,1],[2.7,21.6,1],[3.4,21.3,.9]]){Cena.barril(m,x,z,s);C.L[Math.floor(z)][Math.floor(x)]='H'}for(const[x,y,z]of[[29.5,0,2.5],[30.5,0,2.5],[30,.92,2.5],[16.5,0,2.5],[16.5,0,26.5]]){Cena.caixote(m,x,y,z);C.L[Math.floor(z)][Math.floor(x)]='H'}
      barco(m,15,20.2,3.6,1);C.poeEnt({t:'saida',w:1.8,h:.8,para:'armazem',em:'A'},44,9.3,'§')}},

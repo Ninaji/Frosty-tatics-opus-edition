@@ -111,7 +111,7 @@ const Titulo={
     UI.t(F?'A conexão caiu no meio do caminho':'Preparando Cinéria',W/2,y-26,{s:28,p:800,al:'center',max:W-40});X.fillStyle='#0b1030';X.fillRect(x,y,w,10);X.fillStyle='#a8e4ff';X.fillRect(x,y,w*Jogo_.parte,10);X.strokeStyle='#6f8fd0';X.lineWidth=1;X.strokeRect(x,y,w,10);
     if(F&&UI.botao('dz','Tentar de novo',W/2-110,y+34,220,52,{s:24}))Jogo_.desce();if(In.come('volta'))this.fila=null},
   nova(){if(this.falta(()=>this.nova(),'basta'))return;Abertura.toca(()=>{this.on=false;Jogo.novo();Jogo.grava();Campo.abre('velaryn','A');Campo.nomeT=0;Hist.vai(function*(){yield* H1n.abre();Campo.nomeT=0})})},
-  continua(){Som.acorda();if(this.falta(()=>this.continua()))return;this.on=false;Jogo.abre();const e=Jogo.em;Campo.abre(Jogo.mapa,e||undefined);Hist.preto=1;Hist.vai(function*(){if(!Jogo.flags.abriu&&Jogo.mapa==='velaryn')yield* H1n.abre();const c=Jogo.cena,g=c&&Campo.ents.find(q=>q.t==='gatilho'&&q.id===c.id);if(g){Jogo.flags[g.id]=1;Campo.tira(g);yield* Hist.encena(g);yield* Hist.formaNova();return}Jogo.cena=null;yield* Hist.fade(0,.5);yield* Hist.formaNova()})},
+  continua(){Som.acorda();if(this.falta(()=>this.continua()))return;this.on=false;Jogo.abre();const e=Jogo.em;Campo.abre(Jogo.mapa,e||undefined);Campo.livra();Hist.preto=1;Hist.vai(function*(){if(!Jogo.flags.abriu&&Jogo.mapa==='velaryn')yield* H1n.abre();const c=Jogo.cena,g=c&&Campo.ents.find(q=>q.t==='gatilho'&&q.id===c.id);if(g){Jogo.flags[g.id]=1;Campo.tira(g);yield* Hist.encena(g);yield* Hist.formaNova();return}Jogo.cena=null;yield* Hist.fade(0,.5);yield* Hist.formaNova()})},
   ecos(){if(this.falta(()=>this.ecos()))return;this.on=false;Hist.vai(function*(){yield* Ecos.roda()})},
 };
 // ---------- Ecos sem Fim: lutas sorteadas com adjetivos e escolha de premio ----------
