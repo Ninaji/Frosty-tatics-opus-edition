@@ -8,12 +8,14 @@ const UI={
   // camadas: so a ultima recebe entrada
   camada(n){this.cam.push(n)},
   get topo(){return this.camAnt[this.camAnt.length-1]||''},
-  font(s,f,p){if(f==='g'&&s<34){f=null;p=p||800}return`${p||(f==='g'?600:500)} ${s}px "${f==='g'?'Grenze Gotisch':'Alegreya Sans'}", "Trebuchet MS", sans-serif`},
+  font(s,f,p){if(f==='g'&&s<34){f=null;p=p||800}const g=f==='g',J=Lingua.l==='ja';return`${p||(g?600:500)} ${s}px ${J?g?'"Frosty JP Titulo", ':'"Frosty JP", ':''}"${g?'Grenze Gotisch':'Alegreya Sans'}", "Frosty JP Nome", "Trebuchet MS", sans-serif`},
   // t: texto. o: s tamanho, c cor, f 'g' titulo, p peso, al alinhamento, b contorno
   // tudo o que aparece escrito passa por t, larg e linhas, e e aqui que trad troca a lingua. cru: pedaco de frase ja trocada
   t(s,x,y,o={}){if(!o.cru)s=trad(s);const X=this.x;X.font=this.font(o.s||22,o.f,o.p);X.textAlign=o.al||'left';X.textBaseline=o.bl||'alphabetic';if(o.a!=null)X.globalAlpha=o.a;if(o.b!==0){X.lineJoin='round';X.lineWidth=o.b||Math.max(3,(o.s||22)*.18);X.strokeStyle=o.bc||'rgba(6,9,26,.82)';X.strokeText(s,x,y,o.max)}X.fillStyle=o.c||COR.txt;X.fillText(s,x,y,o.max);X.globalAlpha=1},
   larg(s,o={}){if(!o.cru)s=trad(s);this.x.font=this.font(o.s||22,o.f,o.p);return this.x.measureText(s).width},
-  linhas(s,w,o={}){s=trad(s);const r=[],c=Object.assign({},o,{cru:1});for(const par of String(s).split('\n')){let l='';for(const p of par.split(' ')){const n=l?l+' '+p:p;if(l&&this.larg(n,c)>w){r.push(l);l=p}else l=n}r.push(l)}if(Lingua.en)for(const l of r)Lingua.ja.add(l);return r},
+  linhas(s,w,o={}){s=trad(s);const r=[],c=Object.assign({},o,{cru:1});for(const par of String(s).split('\n')){let l='';if(Lingua.l==='ja'){this.quebraJ(par,w,c,r);continue}for(const p of par.split(' ')){const n=l?l+' '+p:p;if(l&&this.larg(n,c)>w){r.push(l);l=p}else l=n}r.push(l)}if(Lingua.D)for(const l of r)Lingua.ja.add(l);return r},
+  // japones nao tem espaco: quebra entre as partes da frase, e nao deixa uma sobra de duas letras na ultima linha
+  quebraJ(par,w,c,r){const P=Lingua.parte(par),L=[[]];let l='';for(const p of P){if(l&&this.larg(l+p,c)>w){L.push([]);l=''}if(!l&&this.larg(p,c)>w){for(const q of p){if(l&&this.larg(l+q,c)>w&&!/[、。！？…」』）ー]/.test(q)){L.push([]);l=''}L[L.length-1].push(q);l+=q}continue}L[L.length-1].push(p);l+=p}const u=L[L.length-1],a=L[L.length-2];if(a&&a.length>1&&u.join('').length<5&&this.larg(a[a.length-1]+u.join(''),c)<w)u.unshift(a.pop());for(const q of L)r.push(q.join('').trim())},
   texto(s,x,y,w,o={}){const L=this.linhas(s,w,o),h=(o.s||22)*(o.lh||1.22);L.forEach((l,i)=>this.t(l,x,y+i*h,o));return L.length*h},
   forma(x,y,w,h,c=12){const X=this.x;X.beginPath();X.moveTo(x+c,y);X.lineTo(x+w,y);X.lineTo(x+w,y+h-c);X.lineTo(x+w-c,y+h);X.lineTo(x,y+h);X.lineTo(x,y+c);X.closePath()},
   painel(x,y,w,h,o={}){const X=this.x;X.save();if(o.a!=null)X.globalAlpha=o.a;this.forma(x,y,w,h,o.c==null?12:o.c);const g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(0,o.c0||'rgba(24,34,74,.92)');g.addColorStop(1,o.c1||'rgba(8,12,32,.92)');X.fillStyle=g;X.fill();X.lineWidth=o.lw||1.5;X.strokeStyle=o.l||'rgba(140,170,235,.55)';X.stroke();if(o.fio!==0){X.beginPath();X.moveTo(x+18,y+4);X.lineTo(x+Math.min(w*.5,160),y+4);X.strokeStyle=o.lf||'rgba(240,200,116,.8)';X.lineWidth=1.5;X.stroke()}X.restore()},

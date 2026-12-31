@@ -1,13 +1,50 @@
 // Segunda lingua do jogo. O texto em portugues e a chave: nada salvo depende dele, e trocar e na hora.
 // trad(s) devolve o texto na lingua atual; js/ui.js chama trad em tudo o que desenha.
 const Lingua={
-  en:false,cache:new Map,ja:new Set,falta:new Set,
-  // primeira visita: portugues para quem usa o navegador em portugues, ingles para os outros
-  acha(){let c=null;try{c=JSON.parse(localStorage.getItem('frosty-v2:cfg'))}catch(e){}if(c)return c.lingua||'pt';let n='pt';try{n=navigator.language||'pt'}catch(e){}return/^pt/i.test(n)?'pt':'en'},
-  poe(l){this.en=l==='en';try{document.documentElement.lang=this.en?'en':'pt-BR';const m=document.querySelector('meta[name=description]');if(m){this.d=this.d||m.content;m.content=this.en?DESC_EN:this.d}}catch(e){}},
+  l:'pt',en:false,cache:new Map,ja:new Set,falta:new Set,seg:new Map,D:null,R:null,
+  // as linguas, no nome que cada uma se da
+  L:[['pt','Português'],['en','English'],['ja','日本語']],
+  get prox(){return this.L[(this.L.findIndex(q=>q[0]===this.l)+1)%this.L.length]},
+  // primeira visita: a lingua do navegador, e ingles para quem nao tem a sua aqui
+  acha(){let c=null;try{c=JSON.parse(localStorage.getItem('frosty-v2:cfg'))}catch(e){}if(c)return c.lingua||'pt';let n='pt';try{n=navigator.language||'pt'}catch(e){}return/^pt/i.test(n)?'pt':/^ja/i.test(n)?'ja':'en'},
+  poe(l){if(!this.L.some(q=>q[0]===l))l='pt';if(l!==this.l){this.cache.clear();this.ja.clear()}this.l=l;this.en=l==='en';this.D=l==='en'?EN:l==='ja'?this.JA:null;this.R=l==='en'?EN_R:l==='ja'?this.JR:null;if(l==='ja'&&typeof Plat!=='undefined')this.fonte();
+    try{document.documentElement.lang=l==='pt'?'pt-BR':l;const m=document.querySelector('meta[name=description]');if(m){this.d=this.d||m.content;m.content=l==='en'?DESC_EN:l==='ja'?DESC_JA:this.d}}catch(e){}},
+  // o dicionario japones chega depois deste arquivo
+  jp(D,R){for(const k in D){const v=D[k],c=v.replace(/\u200b/g,'');if(c!==v){if(v.includes('\n'))for(const l of v.split('\n'))this.seg.set(l.replace(/\u200b/g,''),l);else this.seg.set(c,v);D[k]=c}}this.JA=D;this.JR=R;this.poe(this.acha());try{if(this.l==='ja')document.getElementById('aviso').textContent=trad('Afiando a Geada Eterna. Melhor com som.')}catch(e){}},
+  // as letras japonesas so baixam para quem joga em japones
+  fonte(){return this.fz=this.fz||Promise.all([['500','jp500'],['800','jp800']].map(([p,a])=>Plat.font('Frosty JP',Raiz.u('font/'+a+'.woff2'),p)).concat(Plat.font('Frosty JP Titulo',Raiz.u('font/jpt800.woff2'),'600'),Plat.font('Pixel10 JP',Raiz.u('font/jpx.woff2'),'400'))).then(()=>{if(typeof Pix10!=='undefined')Pix10.M.clear()})},
+  // pedacos de uma frase em japones, para quebrar a linha sem partir palavra
+  parte(s){const g=this.seg.get(s);if(g)return g.split('\u200b');const r=[];for(const c of s.match(/[A-Za-z0-9À-ÿ+%.,:\/×'’-]+|[゠-ヿ]+|[㐀-鿿々]+[぀-ゟ]*|[\s\S]/g)||[])if(r.length&&(/^[、。！？…」』）・：ーぁ-ゟ]/.test(c)||/[「『（]$/.test(r[r.length-1])))r[r.length-1]+=c;else r.push(c);return r},
 };
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
+const DESC_JA='シネリアを舞台にした、フロスティのJRPG。クラウディアとバレイア、そして何でも決める馬と一緒に、線を描いて攻撃し、凍らせ、砕き、パリィしよう。';
 const EN={
+"A cidade antiga, na sombra da rua":"The old city, in the street's shadow",
+"Rua dos Azulejos":"Tile Street",
+"Torre do Sino e lojas":"Bell Tower and shops",
+"Largo do Cano":"Pipe Square",
+"Ponte do Vale":"Valley Bridge",
+"Lá embaixo, os Baixos e o Rio Amarelo":"Below, the Lower City and the Yellow River",
+"Cais da Companhia":"Company Pier",
+"De onde saem os dirigíveis":"Where the airships leave from",
+"Vem vento":"Wind coming",
+"Vento!":"Wind!",
+"O vento parou":"The wind stopped",
+"O eco repete":"The echo repeats",
+"Não se mexa":"Don't move",
+"Sou arqueóloga":"I'm an archaeologist",
+"Sou spellblader":"I'm a spellblade",
+"Estudo pedras antigas":"I study old stones",
+"Fui eu que fiz.":"I made it.",
+"E o que você faz?":"And what do you do?",
+"Arqueóloga! Então você já deve ter andado por muita ruína.":"An archaeologist! Then you must have been through a lot of ruins.",
+"Espada e magia juntas? A gente tá precisando de gente assim!":"Sword and magic together? We need people like that!",
+"Vou colocar \"pesquisadora\" na ficha, pode ser?":"I'll put \"researcher\" on your form, is that okay?",
+"+1 de fôlego":"+1 breath",
+"Hmpf!":"Hmph!",
+"Teamwork Orchestration":"Teamwork Orchestration",
+"Frosty e Claudia aprenderam a CARGA GLACIAL!\nNa luta, abra \"Em dupla\" quando as duas estiverem de pé.":"Frosty and Claudia learned GLACIAL CHARGE!\nIn battle, open \"Duo\" while both of them are standing.",
+"Claudia e Baleia aprenderam TEAMWORK ORCHESTRATION!\nEstá em \"Em dupla\", quando as duas estiverem de pé.":"Claudia and Baleia learned TEAMWORK ORCHESTRATION!\nIt's under \"Duo\", while both of them are standing.",
 "Alto-Velaryn":"Upper Velaryn",
 "Praça das Chamas Unidas":"Square of the Joined Flames",
 "Forja, casa de chá e fonte":"Forge, tea house and fountain",
@@ -16,7 +53,7 @@ const EN={
 "Anéis do Rio":"River Rings",
 "Alfândega e caminho das docas":"Customs and the road to the docks",
 "Quer voltar pra Velaryn?":"Do you want to go back to Velaryn?",
-"Frosty e Baleia aprenderam CHÁ GELADO!\nEstá em \"Em dupla\", quando as duas estiverem de pé.":"Frosty and Baleia learned ICED TEA!\nIt's under \"In pairs\" when both are standing.",
+"Frosty e Baleia aprenderam CHÁ GELADO!\nEstá em \"Em dupla\", quando as duas estiverem de pé.":"Frosty and Baleia learned ICED TEA!\nIt's under \"Duo\", while both of them are standing.",
 "Eu mandei ele pro futuro, longe da coleira. Mas ele voltou de lá ainda mais forte.":"I sent him to the future, away from the leash. But he came back even stronger.",
 "Eu matei ele. Mas o tempo voltou, e saiu outro de dentro do corpo.":"I killed him. But time went back, and another one came out of his body.",
 "O chá é roxo e tem cheiro de uva.":"The tea is purple and smells like grapes.",
@@ -3536,12 +3573,12 @@ const EN_R=[[new RegExp('^(.+) ('+T_NOMES+')$'),m=>{const L=[m[2]];let n=m[1],q;
 ];
 // nomes que sao iguais nas duas linguas: romaji dos kanjis, runas nordicas, teclas
 const igual=s=>/^(WASD|EVERFROST BREAKER|ROYAL CAVALRY CHARGE|GIRA-GIRA TEA MAELSTROM|XP|OK|Frosty|Hagall|Isaz|Ansuz|Naudiz|Raido|Kaunan|Dagaz|Uruz|Eihwaz|Laguz|Thurisaz|Ingwaz|Wunjo|Gebo|Berkana|Fehu)$/.test(s)||typeof KANJI!=='undefined'&&Object.values(KANJI).some(k=>k.r===s);
-function trad(s){if(!Lingua.en||s==null||s==='')return s;s=String(s);if(!/[A-Za-zÀ-ÿ]{2}/.test(s))return s;const C=Lingua.cache;let r=C.get(s);if(r!==undefined)return r;if(Lingua.ja.has(s))return s;
-  if(Object.prototype.hasOwnProperty.call(EN,s))r=EN[s]||s;
-  else{for(const[e,f]of EN_R){const m=e.exec(s);if(m){r=f(m);break}}
+function trad(s){const D=Lingua.D;if(!D||s==null||s==='')return s;s=String(s);if(!/[A-Za-zÀ-ÿ]{2}/.test(s))return s;const C=Lingua.cache,J=Lingua.l==='ja';let r=C.get(s);if(r!==undefined)return r;if(Lingua.ja.has(s))return s;
+  if(Object.prototype.hasOwnProperty.call(D,s))r=D[s]||s;
+  else{for(const[e,f]of Lingua.R){const m=e.exec(s);if(m){r=f(m);break}}
     if(r===undefined&&/ {4,}/.test(s))r=s.split(/( {4,})/).map(q=>/^ *$/.test(q)?q:trad(q)).join('');
-    if(r===undefined){const p=s.split(/(, | e )/);if(p.length>1&&p.every((q,i)=>i%2||EN[q]!==undefined))r=p.map((q,i)=>i%2?q===' e '?' and ':q:EN[q]||q).join('')}
-    if(r===undefined){if(!igual(s))Lingua.falta.add(s);r=s}}
+    if(r===undefined){const p=s.split(/(, | e )/);if(p.length>1&&p.every((q,i)=>i%2||D[q]!==undefined))r=p.map((q,i)=>i%2?q===' e '?J?'と':' and ':J?'、':q:D[q]||q).join('')}
+    if(r===undefined){if(!igual(s)&&!(J&&/[぀-ヿ一-鿿]/.test(s)))Lingua.falta.add(s);r=s}}
   if(C.size>5000)C.clear();C.set(s,r);if(r!==s)Lingua.ja.add(r);return r}
 Lingua.poe(Lingua.acha());
 try{if(Lingua.en)document.getElementById('aviso').textContent=trad('Afiando a Geada Eterna. Melhor com som.')}catch(e){}

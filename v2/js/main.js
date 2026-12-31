@@ -5,7 +5,7 @@ const Jogo_={
   // o primeiro capitulo nao usa estas; descem depois das outras e o jogo ja pode comecar
   tarde:typeof Teste!=='undefined'&&Teste.imagens?[]:['c_barraca','e_vael1','e_vael2','e_vael3','c_casa','c_cha','c_estalagem','c_torre','c_assento'],basta:false,
   // o titulo precisa so disto; o resto desce por tras enquanto a pessoa le o menu
-  capa:['t_ruido','i_titulo','k_logo',...Lingua.en?['k_logo_en']:[]],pronto:false,falha:false,parte:0,
+  capa:['t_ruido','i_titulo','k_logo',...Lingua.l!=='pt'?['k_logo_en']:[]],pronto:false,falha:false,parte:0,
   async baixa(L,n,prog){const T=L.length;let k=0;L=L.slice();await Promise.all(Array.from({length:n},async()=>{while(L.length){const i=L.shift();for(let v=0;!Gfx.imgs[i];v++)try{Gfx.imgs[i]=await Plat.image(Raiz.u('img/'+i+'.webp'))}catch(e){if(v>1)throw e;await new Promise(r=>setTimeout(r,600*(v+1)))}prog&&prog(++k/T)}}))},
   async carrega(prog){this.falha=false;try{const T=this.imagens.length+this.tarde.length,n=L=>L.filter(i=>!Gfx.imgs[i]),p=()=>{this.parte=1-(n(this.imagens).length+n(this.tarde).length)/T;prog&&prog(this.parte)};await this.baixa(n(this.imagens),8,p);this.basta=true;await this.baixa(n(this.tarde),6,p);this.pronto=true}catch(e){this.falha=true;throw e}},
   // passagem de mapa antes de a segunda leva chegar: espera no escuro, tentando de novo se a rede cair
@@ -26,7 +26,7 @@ async function comeca(){
   const cg=document.getElementById('cena'),cu=document.getElementById('ui'),ba=document.getElementById('barra'),av=document.getElementById('aviso');
   Capa.prepara();Abertura.prepara();Jogo.abreCfg();Jogo.cfg.lingua=Lingua.acha();if(Plat.get('cfg')==null){const fraco=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent);Jogo.cfg.q=fraco?1:2}
   Gfx.q=Jogo.cfg.q;let ok=true;
-  try{await Promise.all([Jogo_.baixa(Jogo_.capa,3,p=>{ba.style.width=(p*100)+'%'}),Plat.font('Alegreya Sans',Raiz.u('font/as500.woff2'),'500'),Plat.font('Alegreya Sans',Raiz.u('font/as700.woff2'),'700'),Plat.font('Alegreya Sans',Raiz.u('font/as800.woff2'),'800'),Plat.font('Pixel10',Raiz.u('font/pixel400.woff2'),'400'),Plat.font('Grenze Gotisch',Raiz.u('font/gg600.woff2'),'600')])}catch(e){av.textContent=trad('Não consegui baixar uma parte do jogo. Recarregue a página para tentar de novo.');return}
+  try{await Promise.all([Jogo_.baixa(Jogo_.capa,3,p=>{ba.style.width=(p*100)+'%'}),Plat.font('Alegreya Sans',Raiz.u('font/as500.woff2'),'500'),Plat.font('Alegreya Sans',Raiz.u('font/as700.woff2'),'700'),Plat.font('Alegreya Sans',Raiz.u('font/as800.woff2'),'800'),...Lingua.l==='ja'?[Lingua.fonte()]:[],Plat.font('Frosty JP Nome',Raiz.u('font/jpn.woff2'),'700'),Plat.font('Pixel10',Raiz.u('font/pixel400.woff2'),'400'),Plat.font('Grenze Gotisch',Raiz.u('font/gg600.woff2'),'600')])}catch(e){av.textContent=trad('Não consegui baixar uma parte do jogo. Recarregue a página para tentar de novo.');return}
   try{Gfx.init({canvas:cg})}catch(e){av.textContent=trad('Este navegador está sem WebGL. Ative a aceleração gráfica nas configurações e recarregue a página.');return}
   UI.x=cu.getContext('2d');In.liga(cu);
   const mede=Jogo_.mede=()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2),e=[.7,.85,1][Gfx.q]*Math.min(d,Gfx.q>1?1.5:1.25),lim=Math.min(1,1920/(w*e));UI.tam(w,h);cu.width=Math.round(w*d);cu.height=Math.round(h*d);UI.k=cu.width/UI.W;Gfx.tam(w*e*lim,h*e*lim)};addEventListener('resize',mede);mede();aplicaCfg();
