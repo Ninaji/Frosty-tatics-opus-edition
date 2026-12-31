@@ -66,7 +66,7 @@ const H6n={
   *vorthrax(){
     const g=new Recorte('e_vorthrax2',5.2,{flip:1});g.pos(32,-.1,8.6);g.m.opacity=0;cam(28.5,10.4,{d:17});Som.musica(null,.2);yield* espera(.4);yield* anima(1.2,k=>{g.m.opacity=k});yield* espera(.5);
     yield* D('claudia','Um dragão branco de listras pretas. É ele, né?',{e:'severa'});
-    yield* D('baleia','Ele é lindo... E tá todo machucado.',{e:'comovida'});
+    yield* D('baleia','Ele é lindo... E tá todo machucado.',{e:'timida'});
     yield* D('frosty','Vorthrax! A gente já soltou duas arautas. A gente veio te ajudar!',{e:'calma'});
     g.quadro(2);Som.toca('uivo',{tom:.42});Som.toca('chefe');Gfx.bate(.9);Gfx.onda(30,2,9,{r:8,cor:0xd8a8ff,dur:.8});for(let i=0;i<30;i++)Gfx.p({x:31,y:rnd(.5,4),z:9+rnd(-2,2),vx:-rnd(8,20),s:rnd(.3,.8),cor:0xffffff,a:.7,vida:.4,tipo:'risco',est:.06});yield* espera(1);
     yield* D('claudia','Ele não entende a gente! Ele vai atacar!',{e:'protesto'});

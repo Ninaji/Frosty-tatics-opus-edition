@@ -19,6 +19,23 @@ const Lingua={
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
 const DESC_JA='シネリアを舞台にした、フロスティのJRPG。クラウディアとバレイア、そして何でも決める馬と一緒に、線を描いて攻撃し、凍らせ、砕き、パリィしよう。';
 const EN={
+"Antes, um aviso. Quem cuida do jardim é o Vaelroot, um homem feito de folhas. Ele não gosta que pisem nas mudas.":"One warning first. The gardener is a man made of leaves, named Vaelroot. He doesn't like people stepping on his seedlings.",
+"Ele é bravo?":"Is he mean?",
+"Ele era gentil. Desde que a manhã parou, ele esquece as coisas e ataca quem chega perto.":"He used to be kind. Ever since the morning stopped, he forgets things and attacks anyone who gets close.",
+"Então ninguém pisa nas mudas. Ouviu, Chefe?":"Then nobody steps on the seedlings. You hear that, Chief?",
+"Que mudas? Isso aí é um buraco cheio de estrelas.":"What seedlings? That's a hole full of stars.",
+"É o canteiro do norte. A Senhora me prometeu uma manhã que não acaba. Sem inverno, e sem folha caindo.":"That's the north bed. My Lady promised me a morning that never ends. No winter, and no falling leaves.",
+"Mas a planta precisa do inverno pra descansar, moço. Faz quanto tempo que não nasce nada aqui?":"But plants need winter to rest, mister. How long has it been since anything grew here?",
+"Eu não me lembro.":"I don't remember.",
+"Baleia, volta pra cá. Ele vai atacar.":"Baleia, get back here. He's going to attack.",
+"Só mais um pouco, moço. Depois o senhor descansa.":"Just a little longer, mister. Then you can rest.",
+"Moça. Em que época do ano a gente tá?":"Miss. What time of year is it?",
+"É começo da primavera.":"It's early spring.",
+"Então a laranjeira do riacho já vai dar flor. Não deixa ninguém colher antes da hora.":"Then the orange tree by the stream will bloom soon. Don't let anyone pick the oranges too early.",
+"Pode deixar, moço. Eu espero.":"I won't, mister. I'll wait.",
+"Eu sei. Ele tava preocupado com a colheita.":"I know. He was worried about the harvest.",
+"Toma este pano. ...Tá limpo, viu?":"Here, take this cloth. ...It's clean, okay?",
+"Obrigada, Claudia-san.":"Thank you, Claudia-san.",
 "Último golpe!":"Final blow!",
 "A cidade antiga, na sombra da rua":"The old city, in the street's shadow",
 "Rua dos Azulejos":"Tile Street",
@@ -516,10 +533,10 @@ const EN={
 "A sua mão não vai travar de novo?":"Won't your hand lock up again?",
 "Não. Eu abro e fecho os dedos de vez em quando, como a Baleia me ensinou.":"No. I open and close my fingers now and then, like Baleia taught me.",
 "Quer que eu traga chá pra você na volta?":"Want me to bring you some tea on the way back?",
-"Antes, um aviso. Quem cuida do jardim é um homem feito de folhas. Ele conversa com as mudas como se fossem alunas.":"A warning, first. The one who tends the garden is a man made of leaves. He talks to the seedlings as if they were his students.",
-"De folhas?":"Made of leaves?",
-"Você conhece ele?":"Do you know him?",
-"O meu mestre foi embora há três anos pra cuidar de um jardim. Ele nunca escreveu dizendo onde era.":"My master left three years ago to take care of a garden. He never wrote to say where it was.",
+
+
+
+
 "Vão com calma. Eu aguento a porta.":"Take your time. I can hold the door.",
 "É a última loja antes do castelo da Maou. Se vocês precisam de alguma coisa, a hora é agora.":"This is the last shop before the Maou's castle. If you need anything, now's the time.",
 "Não dá pra saber. Ninguém tem rosto.":"You can't tell. None of them have a face.",
@@ -560,24 +577,24 @@ const EN={
 "Mas eu prometi pra Lia! Então a gente tem que voltar às seis!":"But I promised Lia! So we have to be back by six!",
 "Então eu ponho a água no fogo às seis. Pra três.":"Then I'll put the kettle on at six. For three.",
 "Cuidado onde pisam. As mudas ainda não criaram raiz.":"Watch your step. The seedlings haven't taken root yet.",
-"Mestre?":"Master?",
-"O canteiro do norte virou um buraco cheio de estrelas, mestre. O senhor não tá vendo?":"The north bed turned into a hole full of stars, Master. Can't you see it?",
-"Estou vendo. É lindo. A Senhora me prometeu uma manhã que não acaba. Sem inverno, e sem folha caindo.":"I see it. It's beautiful. My Lady promised me a morning that never ends. No winter, and no falling leaves.",
-"Mas foi o senhor que me ensinou que a planta precisa do inverno.":"But you're the one who taught me that plants need the winter.",
-"Eu ensinei? Não me lembro.":"I taught you that? I don't remember.",
-"Claudia, ele vai atacar.":"Claudia, he's going to attack.",
-"Eu sei. Eu queria tentar conversar primeiro.":"I know. I wanted to try talking first.",
+
+
+
+
+
+
+
 "Vocês estão pisando nas mudas. Vou ter que tirar vocês daqui.":"You're stepping on the seedlings. I'll have to remove you from here.",
 "As folhas ficaram laranja. Já é outono? Eu nem colhi ainda.":"The leaves turned orange. Is it autumn already? I haven't even harvested yet.",
-"Só falta mais um pouco, mestre. Depois o senhor descansa.":"Just a little longer, Master. Then you can rest.",
-"Claudia. Em que época do ano a gente tá?":"Claudia. What time of year is it?",
-"É começo da primavera, mestre.":"It's early spring, Master.",
-"Então a laranjeira do riacho já vai dar flor. Você sempre queria colher antes da hora.":"Then the orange tree by the stream will bloom soon. You always wanted to pick the fruit too early.",
-"Desta vez eu espero. Eu prometo.":"I'll wait this time. I promise.",
+
+
+
+
+
 "A gente tá no outono.":"It's autumn.",
-"Eu sei. Ele parecia preocupado com a colheita.":"I know. He seemed worried about the harvest.",
-"Claudia-san, toma este pano, tá limpinho. Eu chorei no outro.":"Claudia-san, take this cloth, it's clean. I cried on the other one.",
-"...Obrigada, Baleia.":"...Thank you, Baleia.",
+
+
+
 "Três das minhas mãos soltaram a coleira. Foram vocês, não foram?":"Three of my hands let go of the leash. That was you, wasn't it?",
 "Foi. Só falta a sua.":"It was. Only yours is left.",
 "Eu venci aquele dragão sozinha. Se eu soltar, ele vai acordar e queimar o mundo que eu salvei.":"I defeated that dragon alone. If I let go, he'll wake up and burn the world I saved.",

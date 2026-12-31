@@ -219,7 +219,7 @@ const H2n={
   },
   *fim(){
     yield* D('lirana','A água voltou ao normal! A Dona Odália até chorou. Mas a guarda quer saber o que fazer com o dragão.');
-    yield* D('baleia','Deixa ele dormir, por favor! O nome dele é Ralinho, e eu vou cuidar dele!',{e:'comovida'});
+    yield* D('baleia','Deixa ele dormir, por favor! O nome dele é Ralinho, e eu vou cuidar dele!',{e:'timida'});
     yield* D('lirana','Tá bom, eu aviso que ele tem dona. E isto aqui é de vocês.');
     Som.toca('ganha');marca('rank2');
     yield* Hist.narra('Rank Prata!\nVocês ganharam a licença para subir os Montes Dorskal.',{d:6});

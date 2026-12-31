@@ -3,6 +3,8 @@ PRONTO=8;
 OBJV[8]=()=>F('fim')?'Fim de tarde. Converse, cace, tome chá':'Estrada do leste: o Castelo da Aurora';
 VIAGEM[8]=function*(){if(!F('ct8a')){Jogo.flags.ct8a=1;yield* D('odalia','Vocês vão subir a estrada velha de madrugada? Já comeram?');yield* D('baleia','Eu tô levando lanche, Dona Odália! Às seis eu volto pra servir o chá!',{e:'radiante'});yield* D('claudia','Baleia, a gente vai lutar com a Maou. Não dá pra saber que horas acaba.',{e:'severa'});yield* D('baleia','Mas eu prometi pra Lia! Então a gente tem que voltar às seis!',{e:'brava'});yield* D('odalia','Então eu ponho a água no fogo às seis. Pra três.')}
   yield* Hist.viagem('velaryn','castelo');Jogo.flags['foi:castelo']=1;if(!F('ct8')){Jogo.flags.ct8=1;yield* cartao('Capítulo 8','A heroína que virou Maou','O castelo onde é sempre manhã')}yield* Hist.troca('jardim8','A')};
+// alguem do grupo anda ate um ponto e fica la ate solta()
+const chega=function*(q,x,z,t=.6){const h=Campo.her.find(h=>h.id===q);if(!h||Hist.salta)return;h.livre=true;const a=h.x,b=h.z;h.olha(x-a,z-b);h.v=2.6;yield* anima(t,k=>{h.x=lerp(a,x,k);h.z=lerp(b,z,k)},k=>k);h.v=0};
 const H8n={
   *volta(){
     const r=yield* Hist.escolha('claudia','Quer voltar pra Velaryn?',['Voltar','Ficar']);if(r===0){yield* Hist.fade(1,.4);yield* Hist.viagem('castelo','velaryn');yield* Hist.troca('velaryn',[66.5,10])}else yield* anda(Campo.eu.x+1.8,Campo.eu.z,.7)
@@ -21,12 +23,11 @@ const H8n={
     yield* D('seraviel','Não. Eu abro e fecho os dedos de vez em quando, como a Baleia me ensinou.',{e:'sorriso'});
     yield* D('baleia','Quer que eu traga chá pra você na volta?',{e:'sorriso'});
     yield* D('seraviel','Quero.',{e:'sorriso'});
-    yield* D('seraviel','Antes, um aviso. Quem cuida do jardim é um homem feito de folhas. Ele conversa com as mudas como se fossem alunas.');
-    yield* D('claudia','De folhas?',{e:'comovida'});
-    yield* Q('...');
-    yield* D('frosty','Você conhece ele?',{e:'seria'});
-    yield* D('claudia','O meu mestre foi embora há três anos pra cuidar de um jardim. Ele nunca escreveu dizendo onde era.',{e:'comovida'});
-    return}
+    yield* D('seraviel','Antes, um aviso. Quem cuida do jardim é o Vaelroot, um homem feito de folhas. Ele não gosta que pisem nas mudas.');
+    yield* D('baleia','Ele é bravo?',{e:'timida'});
+    yield* D('seraviel','Ele era gentil. Desde que a manhã parou, ele esquece as coisas e ataca quem chega perto.');
+    yield* D('claudia','Então ninguém pisa nas mudas. Ouviu, Chefe?',{e:'severa'});
+    }
     yield* D('seraviel','Vão com calma. Eu aguento a porta.',{e:'sorriso'});
   },
   *loja(){
@@ -34,10 +35,32 @@ const H8n={
     yield* Hist.loja([...['cap7','pei7','luv7','pei6','esp7'].filter(a=>!Jogo.armas.includes(a)),...['luv6','cap6']].slice(0,5),'mercador','Última Loja')
   },
   // ---- Vaelroot ----
-  *vael(){const x=22.5;cam(x,6.6,{d:14});Som.musica(null,.6);const g=new Recorte('e_vael1',2.5,{flip:1,mancha:.7});g.pos(x,0,4.6);yield* espera(.7);yield* D('vaelroot','Cuidado onde pisam. As mudas ainda não criaram raiz.');yield* D('claudia','Mestre?',{e:'comovida'});yield* D('vaelroot','Claudia. Você regou o canteiro do norte?');yield* D('claudia','O canteiro do norte virou um buraco cheio de estrelas, mestre. O senhor não tá vendo?',{e:'comovida'});yield* D('vaelroot','Estou vendo. É lindo. A Senhora me prometeu uma manhã que não acaba. Sem inverno, e sem folha caindo.');yield* D('claudia','Mas foi o senhor que me ensinou que a planta precisa do inverno.',{e:'severa'});yield* D('vaelroot','Eu ensinei? Não me lembro.');yield* D('frosty','Claudia, ele vai atacar.',{e:'triste'});yield* D('claudia','Eu sei. Eu queria tentar conversar primeiro.',{e:'comovida'});yield* D('vaelroot','Vocês estão pisando nas mudas. Vou ter que tirar vocês daqui.');g.some();
-    yield* Hist.luta('iM',{tut:TUT.vael,fica:1,fala:function*(id){if(id==='vaelB'){yield* D('vaelroot','As folhas ficaram laranja. Já é outono? Eu nem colhi ainda.',{fica:1})}else yield* D('claudia','Só falta mais um pouco, mestre. Depois o senhor descansa.',{fica:1,e:'comovida'})}});
-    marca('iMf');Campo.abre('jardim8',[21,6.6]);Campo.lado(-1);Campo.nomeT=9;cam(22.4,5.8,{d:11});Som.musica('saudade');const v=new Recorte('e_vael1',2.4,{flip:1});v.pos(24.2,0,5.8);yield* Hist.fade(0,1);yield* D('vaelroot','Claudia. Em que época do ano a gente tá?');yield* D('claudia','É começo da primavera, mestre.',{e:'honesta'});yield* D('vaelroot','Então a laranjeira do riacho já vai dar flor. Você sempre queria colher antes da hora.');yield* D('claudia','Desta vez eu espero. Eu prometo.',{e:'comovida'});
-    yield* anima(1.6,k=>{v.U.uD.value=k*1.1;if(Math.random()<.6)Gfx.p({x:24.2+rnd(-.6,.6),y:3.4+rnd(.2,1.9),z:5.9,vy:rnd(.3,1.2),vx:rnd(-.6,.4),s:.2,cor:Math.random()<.5?0xc8ffb0:0xffa850,vida:2,ond:1,tipo:'folha',normal:1})});v.some();yield* espera(.8);yield* D('frosty','A gente tá no outono.',{e:'triste'});yield* D('claudia','Eu sei. Ele parecia preocupado com a colheita.',{e:'calma'});yield* vira('claudia',0,-1);yield* D('baleia','Claudia-san, toma este pano, tá limpinho. Eu chorei no outro.',{e:'chora'});yield* D('claudia','...Obrigada, Baleia.',{e:'comovida'});solta();yield* Hist.ganha({estil:120,brasa:1,pocao:1});Jogo.descansa();Jogo.grava()},
+  // ninguem do grupo conhece o jardineiro: a Baleia chega perto para conversar, e a Frosty chama ela de volta
+  *vael(){const x=22.5;cam(x,6.6,{d:14});Som.musica(null,.6);const g=new Recorte('e_vael1',2.5,{flip:1,mancha:.7});g.pos(x,0,4.6);Campo.eu.olha(x-Campo.eu.x,4.6-Campo.eu.z);yield* espera(.7);
+    yield* D('vaelroot','Cuidado onde pisam. As mudas ainda não criaram raiz.');
+    yield* D('claudia','Que mudas? Isso aí é um buraco cheio de estrelas.',{e:'protesto'});
+    yield* D('vaelroot','É o canteiro do norte. A Senhora me prometeu uma manhã que não acaba. Sem inverno, e sem folha caindo.');
+    yield* chega('baleia',x-1.3,5.9);yield* vira('baleia',1,-.6);
+    yield* D('baleia','Mas a planta precisa do inverno pra descansar, moço. Faz quanto tempo que não nasce nada aqui?',{e:'pensa'});
+    yield* D('vaelroot','Eu não me lembro.');
+    if(!Hist.salta){Som.toca('pancada',{tom:.6,vol:.6});Gfx.bate(.25);for(let i=0;i<14;i++)Gfx.p({x:x+rnd(-.9,.9),y:rnd(.4,2.4),z:4.7,vy:rnd(.4,1.4),vx:rnd(-.8,.8),s:.2,cor:Math.random()<.5?0xc8ffb0:0xffa850,vida:1.6,ond:1,tipo:'folha',normal:1});yield* espera(.4)}
+    yield* D('frosty','Baleia, volta pra cá. Ele vai atacar.',{e:'seria'});
+    yield* chega('baleia',x-2.7,7,.4);yield* vira('baleia',1,-.6);
+    yield* D('vaelroot','Vocês estão pisando nas mudas. Vou ter que tirar vocês daqui.');g.some();solta();
+    yield* Hist.luta('iM',{tut:TUT.vael,fica:1,fala:function*(id){if(id==='vaelB'){yield* D('vaelroot','As folhas ficaram laranja. Já é outono? Eu nem colhi ainda.',{fica:1})}else if(Bat.b.herois.some(h=>h.id==='baleia'&&h.vivo))yield* D('baleia','Só mais um pouco, moço. Depois o senhor descansa.',{fica:1,e:'triste'})}});
+    marca('iMf');Campo.abre('jardim8',[21,6.6]);Campo.lado(-1);Campo.nomeT=9;cam(22.4,5.8,{d:11});Som.musica('saudade');const v=new Recorte('e_vael1',2.4,{flip:1});v.pos(24.2,0,5.8);Campo.eu.olha(1,-.1);yield* Hist.fade(0,1);
+    yield* D('vaelroot','Moça. Em que época do ano a gente tá?');
+    yield* chega('baleia',22.7,6.2,.7);yield* vira('baleia',1,-.1);
+    yield* D('baleia','É começo da primavera.',{e:'sorriso'});
+    yield* D('vaelroot','Então a laranjeira do riacho já vai dar flor. Não deixa ninguém colher antes da hora.');
+    yield* D('baleia','Pode deixar, moço. Eu espero.',{e:'sorriso'});
+    yield* anima(1.6,k=>{v.U.uD.value=k*1.1;if(Math.random()<.6)Gfx.p({x:24.2+rnd(-.6,.6),y:3.4+rnd(.2,1.9),z:5.9,vy:rnd(.3,1.2),vx:rnd(-.6,.4),s:.2,cor:Math.random()<.5?0xc8ffb0:0xffa850,vida:2,ond:1,tipo:'folha',normal:1})});v.some();yield* espera(.8);
+    yield* D('frosty','A gente tá no outono.',{e:'triste'});
+    yield* D('baleia','Eu sei. Ele tava preocupado com a colheita.',{e:'chora'});
+    yield* chega('claudia',21.9,6.5,.5);yield* vira('claudia',1,-.2);
+    yield* D('claudia','Toma este pano. ...Tá limpo, viu?',{e:'bico'});
+    yield* vira('baleia',-1,.2);
+    yield* D('baleia','Obrigada, Claudia-san.',{e:'chora'});solta();yield* Hist.ganha({estil:120,brasa:1,pocao:1});Jogo.descansa();Jogo.grava()},
   // ---- a galeria ----
   *galeria(){
     cam(12,17,{d:14});yield* espera(.5);
@@ -78,7 +101,7 @@ const H8n={
     yield* D('nyx1','Três das minhas mãos soltaram a coleira. Foram vocês, não foram?');yield* D('frosty','Foi. Só falta a sua.',{e:'seria'});yield* D('nyx1','Eu venci aquele dragão sozinha. Se eu soltar, ele vai acordar e queimar o mundo que eu salvei.');yield* D('claudia','Ele já tá acordado, e tá sofrendo. A senhora não ouve ele gritar?',{e:'severa'});yield* D('nyx1','E quem é você para falar assim comigo?');yield* D('claudia','Claudia, cavaleira da Ordem do Sol! E este é o meu cavalo, o Chefe!',{e:'altiva'});yield* Q();yield* D('nyx1','Você trouxe um cavalo para dentro do meu salão.');yield* D('claudia','Ele abre a porta sozinho! Eu não tive culpa!',{e:'protesto'});yield* D('frosty','Nyxariel, eu também venci ele, em Vaurin. Não adiantou. Ele só vai descansar se você soltar.',{e:'triste'});yield* D('nyx1','Eu não vou soltar. E vocês não vão sair daqui.');s.some();
     yield* Hist.luta('iB',{fica:1,tut:TUT.nyx,troca:function*(id){if(id==='nyxA')yield* D('nyx1','Esta máscara pesa... Tirem ela de mim!',{fica:1});else yield* D('nyx2','O dragão é meu! Eu perdi tudo pra prender ele!',{fica:1})},fala:function*(id){if(id==='nyxB')yield* D('baleia','Todo mundo atrás de mim! Eu protejo vocês!',{fica:1,e:'brava'});else{yield* D('nyx3','Eu só queria que todo mundo voltasse pra casa... Quem disse isso?',{fica:1});yield* D('frosty','Foi você. Antes de colocar a coroa.',{fica:1,e:'triste'})}}});
     marca('iBf');Campo.abre('trono8',[12.4,12.4]);Campo.lado(-1);Campo.nomeT=9;cam(14,11.2,{d:11.5});Som.musica('saudade');const v=new Recorte('e_nyx3',2.7,{mancha:.6,flip:0});v.pos(15.4,0,11.2);yield* Hist.fade(0,1);yield* D('nyx3','Que horas são?');yield* D('baleia','É de manhãzinha. Você quer um chá?',{e:'timida'});yield* D('nyx3','Eu não posso. Eu saí de casa ao amanhecer e disse que voltava pro café. Tão me esperando.');yield* D('frosty','Então vai. A gente cuida do dragão.',{e:'triste'});yield* D('nyx3','Falem baixinho com ele, tá? Ele tem medo de barulho.');
-    yield* anima(1.8,k=>{v.U.uD.value=k*1.1;if(Math.random()<.5)Gfx.p({x:15.4+rnd(-.8,.8),y:rnd(.3,2.4),z:11.4,vy:rnd(.4,1.3),vx:rnd(-.5,.5),s:.3,s1:.2,cor:0xffe09a,vida:2.2,ond:1,tipo:'pena',normal:1,vr:rnd(-2,2)})});v.some();yield* espera(.7);yield* D('baleia','Eu esqueci de perguntar do desenho...',{e:'comovida'});yield* espera(.5);yield* D('claudia','Desenha o sorriso na volta. Eu ajudo.',{e:'comovida'});yield* R_();yield* Hist.ganha({cha:1,brasa:1,pocao:1});Jogo.descansa();Jogo.grava();yield* this.segundo()},
+    yield* anima(1.8,k=>{v.U.uD.value=k*1.1;if(Math.random()<.5)Gfx.p({x:15.4+rnd(-.8,.8),y:rnd(.3,2.4),z:11.4,vy:rnd(.4,1.3),vx:rnd(-.5,.5),s:.3,s1:.2,cor:0xffe09a,vida:2.2,ond:1,tipo:'pena',normal:1,vr:rnd(-2,2)})});v.some();yield* espera(.7);yield* D('baleia','Eu esqueci de perguntar do desenho...',{e:'timida'});yield* espera(.5);yield* D('claudia','Desenha o sorriso na volta. Eu ajudo.',{e:'comovida'});yield* R_();yield* Hist.ganha({cha:1,brasa:1,pocao:1});Jogo.descansa();Jogo.grava();yield* this.segundo()},
   // ---- ele chega: o chao do trono abre. ninguem mais puxa a coleira, e o corpo nao sabe parar ----
   *segundo(){if(!F('voo8')){const u=Campo.eu;for(const[i,h]of Campo.her.entries()){h.livre=true;h.x=11.9-i*1.35;h.z=13.3+i*.4;h.olha(1,-.3);h.poe()}Som.musica(null,.3);cam(14.8,12,{d:UI.retrato?22:17.5});yield* espera(.5);yield* D('frosty','A coleira soltou. O Vorthrax tá vindo pra cá.',{e:'seria'});Som.toca('uivo',{tom:.42,vol:.5});Gfx.bate(.6);const fe=new Fenda(17,11.4,3.3,{s:5});Som.toca('penumbra');yield* anima(1.1,k=>fe.abre(k));let vivo=1;Cor.roda((function*(){while(vivo){yield;fe.abre(1)}})());
     const g=new Recorte('e_vorthrax2',4.8,{flip:1,mancha:.01});g.quadro(1);g.m.color.setRGB(1.42,1.5,1.5);Gfx.r.localClippingEnabled=true;const pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.03);g.m.clippingPlanes=[pl];yield* anima(.7,k=>{g.pos(17.6,-5+5.2*k,11.2);if(Math.random()<.9)Gfx.p({x:17.4+rnd(-2.4,2.4),y:.1,z:11.6,vy:rnd(2,7),s:.24,s1:.03,cor:[0xd080ff,0xffffff][Math.random()*2|0],vida:.9,tipo:'estrela'})},easeOut);Gfx.bate(.9);Som.toca('pancada');Som.toca('quebra');

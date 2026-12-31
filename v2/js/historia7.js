@@ -115,7 +115,7 @@ const H7n={
     Gfx.bate(.6);Som.toca('pancada');yield* espera(.5);
     yield* D('claudia','Que esqueleto enorme. O que é isso?',{e:'severa'});
     yield* D('frosty','Um Gashadokuro. Ele é feito dos ossos de quem morreu de fome e não foi enterrado.',{e:'triste'});
-    yield* D('baleia','Então ele tá com fome?',{e:'comovida'});
+    yield* D('baleia','Então ele tá com fome?',{e:'timida'});
   },
   *gasha2(){
     yield* D('baleia','Eu deixei o meu lanche pra ele.',{e:'timida'});
