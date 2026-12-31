@@ -37,7 +37,7 @@ Bat.golpe=function*(u,g,alvo){const G=GOLPES[g],v=this.v(u),bo=v&&v.s.bo;if(u.id
     else{solta();v.q(2);Cor.roda((function*(){yield* anima(.09,k=>{v.ro=lerp(v.ro,.17,k);v.x=lerp(x0,x1,k)});yield* anima(.16,k=>{v.ro=.17*(1-k)},easeOut)})())}});
   yield* espera(pes?.32:.2);const p=ponta(n-1);if(p)yield* anima(.13,k=>es('estoca',{u:3+k}),easeOut);
   // salta de volta: agacha, voa com o corpo solto, e amortece na chegada
-  solta();v.q(5);v.ro=0;yield* espera(.05);const px=v.x,pz=v.z;Gfx.poeira(v.x,v.z,5);v.q(0);yield* anima(.27,k=>{v.x=lerp(px,ox,k);v.z=lerp(pz,oz,k);v.y=Math.sin(k*3.14)*.95;v.ro=-.2*Math.sin(k*3.14)},x=>x);v.y=0;v.ro=0;v.q(0);Gfx.poeira(v.x,v.z,6);this.banner=null}}
+  solta();v.q(5);v.ro=0;yield* espera(.05);const px=v.x,pz=v.z;Gfx.poeira(v.x,v.z,5);v.q(0);yield* anima(.27,k=>{v.x=lerp(px,ox,k);v.z=lerp(pz,oz,k);v.y=Math.sin(k*3.14)*.95;v.ro=-.2*Math.sin(k*3.14)},x=>x);v.y=0;v.ro=0;v.q(0);Gfx.poeira(v.x,v.z,6);if(this.total>0&&n>1)this.somaT={v:this.total,k:0};this.banner=null;yield* this.pausaReacao()}}
 // ---- o corte final dos especiais filmados: ela recolhe o corpo entre a decisao e o golpe, dispara, passa do ponto e assenta ----
 {const P=Especial.prototype,de0=P.decide,fe0=P.fecho,pa0=P.passo,tem={};
 P.decide=function(t,...z){this.tc9=t;this.fe9=0;return de0.call(this,t,...z)};
