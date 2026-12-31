@@ -12,7 +12,7 @@ Object.assign(Cena,{
     for(let i=0;i<=n;i++)M.caixa('t_tabua',clamp(x0+i*l,x0+.09,x1-.09),0,f+.07,.18,h,.18,v);
     for(let i=0;i<n;i++){const X=x0+(i+.5)*l,q=R(x0+i,z,3),pt=o.porta?i===Math.floor(n/2):q>.62;if(o.nada&&o.nada(X))continue;
       if(pt){M.caixa('t_tabua',X,0,f+.05,1.5,1.62,.08,{s:1,cor:0x9a6a50});for(const d of[-.37,.37]){M.caixa('t_tabua',X+d,.06,f+.1,.68,1.5,.05,{s:1.4,cor:0xb88060});for(const y of[.3,1.2])M.caixa('t_rocha',X+d,y,f+.13,.66,.07,.03,{s:.6,cor:0x5a5868})}M.caixa('t_rocha',X,1.64,f+.12,1.9,.07,.07,{s:.6,cor:0x6a6878});M.caixa('t_ouro',X+.1,.74,f+.14,.06,.18,.04,{s:.6});this.luzes.push({x:X,y:1.95,z:z+.7,cor:0xffb060,f:.55,r:3.4});this.lanternaD(M,X,1.86,f+.3)}
-      else if(q>.16){const J=.62;Vel.janela(M,X-.36,1.5,f+.05,0,J*.82,{e:0xffc070});Vel.janela(M,X+.36,1.5,f+.05,0,J*.82,{e:q>.4?0xffc070:0x5a6a90});M.caixa('t_tabua',X,1.44,f+.1,1.5,.07,.16,v);if(q>.36)this.luzes.push({x:X,y:1.8,z:z+.6,cor:0xffb870,f:.3,r:2.6})}
+      else if(q>.16){const J=.62;Vel.janela(M,X-.36,1.5,f+.05,0,J*.82,{e:o.jan||0xffc070});Vel.janela(M,X+.36,1.5,f+.05,0,J*.82,{e:o.jan||(q>.4?0xffc070:0x5a6a90)});M.caixa('t_tabua',X,1.44,f+.1,1.5,.07,.16,v);if(q>.36)this.luzes.push({x:X,y:1.8,z:z+.6,cor:o.jan||0xffb870,f:.3,r:2.6})}
       if(q<.5&&!pt)M.caixa('t_lona',X,0,f+.24,.9,.5,.4,{s:.8,cor:0xa89a90})}},
   lanternaD(M,x,y,z){M.caixa('t_rocha',x,y+.24,z-.1,.05,.05,.34,{s:.6,cor:0x4a4858});M.caixa('t_branco',x,y,z,.17,.22,.17,{e:0xffb050,cor:0xffe0a0,s:1});M.caixa('t_rocha',x,y+.21,z,.23,.05,.23,{s:.6,cor:0x4a4858});M.caixa('t_rocha',x,y-.03,z,.21,.04,.21,{s:.6,cor:0x4a4858})},
   // telhado de duas aguas por cima do bloco, com beiral para a frente
@@ -41,3 +41,9 @@ const mo0=M.monta;M.monta=function(m,C){mo0.call(this,m,C);const g=(x,z)=>z<0||z
   Cena.guindaste9(m,8.6,24.2,1);Cena.guindaste9(m,42.6,24.2,-1);
   Cena.varal9(m,[3.2,3.1,11.6],[13.4,3.1,11.6],6);Cena.varal9(m,[17,3.4,8.2],[30,3.4,8.2],7,.9);Cena.varal9(m,[34.5,3.5,17.4],[46.5,3.5,17.4],7,.7);Cena.varal9(m,[17,3.2,23.6],[30.4,3.2,23.6],7,.8);
 }}
+// por dentro do armazem: a mesma madeira, luar pelas janelas e pelo telhado, lampiao pendurado, ganchos e tapete de carga
+{const M=MAPAS.armazem;M.rocha='t_muro';M.rcor=0xa89498;M.rtcor=0x48404e;M.chao=Object.assign({},M.chao,{b:'t_calcada2',cor:0xb8a8b0});Object.assign(LUZES.armazem,{ceu:0xb8bce8,chao:0x3c3648,sol:0xf0dce8,solF:.46,amb:.66,neb:0x1c1a34,fundo:0x100e20,tinta:[1,1,1.02]});
+const mo0=M.monta;M.monta=function(m,C){mo0.call(this,m,C);Cena.armazemF(m,3,21,2,M.rh,{jan:0x7a9ad8});for(const x of[7,17])Cena.claraboia9(x,x<10?5.4:7.6,{cor:0xa8c4ff});
+  for(const z of[4.1]){m.caixa('t_tabua',12,3.5,z,18.4,.2,.24,{s:.8,cor:0x7a5648});for(const x of[3.2,20.8])m.caixa('t_tabua',x,0,z,.26,3.6,.26,{s:.8,cor:0x7a5648})}
+  for(const[x,z]of[[11.5,4.15],[6,4.15],[17.5,4.15]]){Cena.corda9([x,3.5,z],[x,2.75,z],0);Cena.lanternaD(m,x,2.45,z)}
+  for(const[x,z]of[[9.2,4.15],[14.4,4.15]]){Cena.corda9([x,3.5,z],[x,2.4,z],0);m.caixa('t_rocha',x,2.18,z,.08,.24,.08,{s:.6,cor:0x7a7c90});m.caixa('t_rocha',x+.07,2.14,z,.2,.07,.08,{s:.6,cor:0x7a7c90})}}}
