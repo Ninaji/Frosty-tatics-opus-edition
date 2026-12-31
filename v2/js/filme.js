@@ -8,7 +8,7 @@ const Rig={
   // desenha a pose p de n com a matriz M. o: g {peca: graus no pivo}, so, fora, d {peca: [dx,dy]}
   des(X,n,p,M,o={}){const im=Gfx.imgs['q_'+n+(n==='frosty'&&formaLuz()?X.M&&X.M.r.flip&&Gfx.imgs.q_frosty_luz_e?'_luz_e':'_luz':'')],Q=this.pose(n,p);
     for(const[q,x,y,w,h,ax,ay,px,py]of Q.p){if(o.so&&!o.so.includes(q)||o.fora&&o.fora.includes(q))continue;const g=o.g&&o.g[q]||0,d=o.d&&o.d[q]||[0,0],N=g||d[0]||d[1]?this.mul(M,this.aff(g,[px,py],[px+d[0],py+d[1]])):M;X.setTransform(N[0],N[3],N[1],N[4],N[2],N[5]);
-      if(q==='espada'&&Jogo.espada<7&&Gfx.imgs.q_espadas){const T=ESPADAS[Jogo.espada],k=((Math.round(Q.a*T.length/360)%T.length)+T.length)%T.length,E=T[k];X.drawImage(Gfx.imgs.q_espadas,E[0],E[1],E[2],E[3],Math.round(Q.m[0])+E[4],Math.round(Q.m[1])+E[5],E[2],E[3]);continue}
+      if(q==='espada'&&Jogo.espada<7&&!this.espada8&&Gfx.imgs.q_espadas){const T=ESPADAS[Jogo.espada],k=((Math.round(Q.a*T.length/360)%T.length)+T.length)%T.length,E=T[k];X.drawImage(Gfx.imgs.q_espadas,E[0],E[1],E[2],E[3],Math.round(Q.m[0])+E[4],Math.round(Q.m[1])+E[5],E[2],E[3]);continue}
       X.drawImage(im,ax,ay,w,h,x,y,w,h)}},
   CAB:['rosto','orelha','chifre_e','chifre_d','franja'],BR:['braco_e_baixo','braco_d_baixo','braco_d_cima'],H:1,
   // cavalo a galope, com as pernas andando entre um quadro e outro. fase: 0 a 4, sem fim. aga: o corpo desce esse tanto e as patas ficam
