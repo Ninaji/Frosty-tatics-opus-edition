@@ -46,6 +46,8 @@ Object.assign(INIMIGOS,{
 });
 // chefes antigos com a conta dos capitulos finais
 for(const[n,o,hp,atk,xp]of[['vaelA','vael1',560,29,0],['vaelB','vael2',560,31,0],['vaelC','vael3',560,33,380],['nyxA','nyx1',1080,32,0],['nyxB','nyx2',1150,34,0],['nyxC','nyx3',1150,36,600]])INIMIGOS[n]=Object.assign({},INIMIGOS[o],{hp,atk,xp});
+// a Vaelroot tambem guarda um golpe da ficha para cada estacao
+for(const[n,i,g]of[['vaelA',1,AP('filme','Florada',.7,[.9,1.4],{alvo:'todos',cena:'florada'})],['vaelB',1,AP('filme','Vento da Última Estação',.5,[.7,.95,1.4],{alvo:'todos',cena:'ventania'})],['vaelC',2,AP('filme','Flor que Desfaz',.85,[.9,1.25,1.8],{alvo:'todos',carga:1,cena:'desfaz'})]]){const o=INIMIGOS[n];o.at=o.at.slice();o.at[i]=g}
 Object.assign(INIMIGOS.nyxA,{at:[A('Bênção que pesa',.7,[.7,1.1]),AP('contra','A luz obedece',1.15,[1.1],{k:'光',g:1,i:[1,2],tema:'pena'}),AP('filme','Veredito do Céu',.55,[.75,1.1,1.45],{alvo:'todos',cena:'veredito'}),A('Prece',0,[],{alvo:'cura',cura:.05}),RE('Vitral da aurora',['gelo','agua','quebra'])],ordem:[0,1,2,3,4]});
 Object.assign(INIMIGOS.nyxB,{at:[A('Abraço da serpente',.95,[1.2],{finta:.65,rouba:1}),AP('fios','Coleiras',1.15,[1.75],{n:5,alvo:'todos'}),A('Costelas',.42,[.6,.85,1.1,1.5]),AP('esquiva','Cauda da lâmia',.75,[.95,1.55],{alvo:'todos'}),A('Coleira da Maou',1.05,[.8,1.2,1.75],{alvo:'todos',carga:1})],ordem:[0,1,2,3,4]});
 Object.assign(INIMIGOS.nyxC,{at:[A('Lâmina dos dois lados',.6,[.6,.95],{eco:1}),AP('espelho','O outro final',1.3,[1.15]),A('Penas de estrela',.5,[.65,.95,1.3],{alvo:'todos'}),AP('contra','Eu já venci',1.25,[1.05],{alvo:'todos',k:'星',g:2,i:[2],tema:'estrela'}),AP('filme','Caos do Fim do Mundo',1,[.75,1.1,1.45,2.1],{alvo:'todos',carga:1,cena:'caos'})],ordem:[0,1,2,3,0,4]});

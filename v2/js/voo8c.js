@@ -21,8 +21,8 @@ class Direcao8{
     S.slo=f;const dt=Math.max(0,Math.min(d0*f,lim-this.t));this.t+=dt;this.r+=d0*Math.max(f,this.tr?.35:0);S.passo_=dt/Math.max(1e-6,d0);
     this.bar=Math.min(1,this.bar+d0*3);this.cena(this.t,dt,d0);
     // ---- camera ----
-    let P=null,i=0;for(let j=0;j<this.PL.length;j++)if(this.PL[j].t<=this.t+1e-6){P=this.PL[j];i=j}
-    if(P){const fim=this.PL[i+1]?this.PL[i+1].t:P.t+3,k=P.ez(clamp((this.t-P.t)/(fim-P.t),0,1)),C=S.C,g=o=>typeof o==='function'?o():o,R=S.R;for(const n of['x','y','d','yaw','pitch','rolo']){const p={d:12}[n]||0,a=g(P.a[n]??p),b=g((P.b&&P.b[n])??P.a[n]??p);C[n]=lerp(a,b,k)}C.fov=(P.a.fov&&lerp(P.a.fov,(P.b&&P.b.fov)||P.a.fov,k))||30;if(R)C.d*=P.a.fov?1.1:1.24;this.pul*=Math.exp(-7*d0);C.d*=1-this.pul;if(this.pi!==i){this.pi=i;this.corte=1}else this.corte=0}
+    if(S.corta8)S.corta8(this);let P=null,i=0;for(let j=0;j<this.PL.length;j++)if(this.PL[j].t<=this.t+1e-6){P=this.PL[j];i=j}
+    if(P){const fim=this.PL[i+1]?this.PL[i+1].t:P.t+3,k=P.ez(clamp((this.t-P.t)/(fim-P.t),0,1)),C=S.C,g=o=>typeof o==='function'?o():o,R=S.R;for(const n of['x','y','d','yaw','pitch','rolo']){const p={d:12}[n]||0,a=g(P.a[n]??p),b=g((P.b&&P.b[n])??P.a[n]??p);C[n]=lerp(a,b,k)}C.fov=(P.a.fov&&lerp(P.a.fov,(P.b&&P.b.fov)||P.a.fov,k))||30;if(R)C.d*=P.a.fov?1.1:1.24;this.pul*=Math.exp(-7*d0);C.d*=1-this.pul;if(this.pi!==i){this.pi=i;this.corte=1}else this.corte=0;if(S.enquadra)S.enquadra(this,d0)}
     Gfx.vel=900}
   soco(f=.08){this.pul=Math.max(this.pul,f)}
   ui(X,W,H,R){const S=this.S,h=H*(R?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);

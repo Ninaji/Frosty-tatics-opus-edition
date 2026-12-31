@@ -10,16 +10,26 @@ class Especial extends Voo8{
     const o={transparent:true,opacity:0,color:0x03010a,depthWrite:false,fog:false};this.ne=[new THREE.Mesh(new THREE.PlaneGeometry(120,70),new THREE.MeshBasicMaterial(o)),new THREE.Mesh(new THREE.PlaneGeometry(120,80),new THREE.MeshBasicMaterial(o))];this.ne[0].position.set(0,10,-3.4);this.ne[1].position.set(0,.04,33);this.ne[1].rotation.x=-1.5708;for(const m of this.ne){m.renderOrder=-1;m.frustumCulled=false;m.visible=false;Gfx.scene.add(m)}}
   viva(id){const q=this.H.find(q=>q.h.id===id);return!!q&&q.h.vivo}
   // ---- dano e premio passam pelas regras da batalha ----
-  hit(ids,q,f=1){const b=this.B.b,A=Object.assign({},this.a,{mult:this.a.mult*f});let c=q===2&&(this.pf=(this.pf||0)+1)>this.a.t.length?1:0;for(const{h}of this.H)if(ids.includes(h.id)&&h.vivo&&this.e.vivo){const g=this.gp.find(g=>g.id===h.id);if(q===0)g.dor=.4;this.B.mostra(b.recebe(this.e,A,h,q,0,c++>0,q===2?1:q?.5:0))}}
+  hit(ids,q,f=1){const b=this.B.b,A=Object.assign({},this.a,{mult:this.a.mult*f});let c=q===2&&(this.pf=(this.pf||0)+1)>this.a.t.length?1:0;for(const{h}of this.H)if(ids.includes(h.id)&&h.vivo&&this.e.vivo){const g=this.gp.find(g=>g.id===h.id);if(q===0)g.dor=.4;const B=this.B,n=B.num;B.num=(v,t,...z)=>{if(t!=='APAROU')n.call(B,v,t,...z)};try{B.mostra(b.recebe(this.e,A,h,q,0,c++>0,q===2?1:q?.5:0))}finally{B.num=n}}}
   // quem ficou de pe toma o lugar de quem caiu
   get sub(){return this.viva('frosty')?null:this.viva('baleia')?'baleia':'claudia'}
   todas(){return this.H.map(q=>q.h.id)}
   fere(m,quem='frosty',o={}){if(o.cena)return;if(quem!=='todas'&&!this.viva(quem))quem=this.sub||this.todas().find(i=>this.viva(i))||quem;const f=this.op.f||1;if(this.op.todas)this.hit(this.todas(),0,m*f*.55);else this.hit(quem==='todas'?this.todas():[quem],0,m*f)}
   dano(n){if(this.inv>0)return;this.inv=.35;this.F.cor=1;this.fere(.6,this.quem||'todas')}
   acerta(m,x,y,o={}){const b=this.B.b,e=this.e,h=(this.H.find(q=>q.h.vivo)||{}).h,ev=[];if(!h||!e.vivo)return 0;const d=h.atk*.42*m*(100/(100+e.def*2.2));if(d*1.6>=e.hp)return 0;b.fere(e,d,ev,{tipo:'fisico',contra:1});this.B.mostra(ev);this.bo.br=1;return d}
-  lance(b,k,d,at,o={}){if(this.id8&&!o.id)o.id=this.id8;super.lance(b,k,d,at,o)}
+  lance(b,k,d,at,o={}){if(this.id8&&!o.id)o.id=this.id8;o.W=Math.min(o.W||3.6,.9/VB);super.lance(b,k,d,at,o)}
   ap8(t,id,...z){if(!this.viva(id)){id=this.sub||'frosty';if(!this.viva(id))return}this.id8=id;super.ap8(t,id,...z);this.id8=null}
-  fecha(l,q){super.fecha(l,q);if(q){this.ac=(this.ac||0)+1;if(l.id)this.hit([l.id],q,(this.op.f||1)*.6)}}
+  fecha(l,q){super.fecha(l,q);if(q&&l.k==='onda')this.selo(q,l.px.x,l.px.y-26,q===2?'PERFEITO':'SEGUROU');if(q){this.ac=(this.ac||0)+1;if(l.id)this.hit([l.id],q,(this.op.f||1)*.6)}}
+  // ---- quem tem que responder cabe inteira na tela, com a seta, enquanto o comando esta aberto ----
+  pend8(){const Q=this.dir,m=.95/VB,q=Q.RI[0];return!!Q.tr||!!q&&q.t-Q.t<.25||this.La.some(l=>l.q<0&&l.b-this.b<m)}
+  // a camera ia cortar para elas logo depois: corta ja, junto com a seta
+  corta8(Q){const p=this.pend8();if(p&&!this.pe8){const n=Q.PL.find(P=>P.t>Q.t);if(n&&n.t-Q.t<.6)n.t=Q.t}this.pe8=p}
+  caixa8(){const E=this.el,F=this.F,B=[1e9,1e9,-1e9,-1e9],m=(a,b,c,d)=>{B[0]=Math.min(B[0],a);B[1]=Math.min(B[1],b);B[2]=Math.max(B[2],c);B[3]=Math.max(B[3],d)},w={frosty:F,claudia:E.CA,baleia:E.BA};
+    if(this.viva('frosty'))m(F.x-1.3,F.y-1.3,F.x+1.3,F.y+1.5);if(this.viva('claudia'))m(E.CA.x-(E.CA.fl?1.4:1.9),E.CA.y-.1,E.CA.x+(E.CA.fl?1.9:1.4),E.CA.y+2.8);if(this.viva('baleia'))m(E.BA.x-1.1,E.BA.y-1.2,E.BA.x+1.2,E.BA.y+1.4);
+    for(const l of this.La)if(l.q<0&&l.id&&l.b-this.b<l.W&&w[l.id]){const a=w[l.id],x=a.x+l.d[0]*(this.R?1.5:2),y=a.y+(l.id==='claudia'?1.2:.2)-l.d[1]*1.5;m(x-.7,y-.6,x+.7,y+.6)}return B}
+  enquadra(Q,d0){const C=this.C,R=this.R,e=this.en8||(this.en8={x:0,y:0,k:1}),z=n=>Math.max(0,n);let X=0,Y=0,k=1;if(this.pend8()){const B=this.caixa8(),d=C.d*(R?1.12:1)*.268,hh=d*(R?.83:.78),hw=d*UI.W/UI.H*.945,x=C.x,y=C.y+(R?this.D.vis?.3:1.3:0),r=Math.abs(C.rolo||0)*hw*.5;B[1]-=r;B[3]+=r;
+      k=Math.max(1,1+.3*(z(x-hw-B[0])+z(B[2]-x-hw))/hw,1+.3*(z(y-hh-B[1])+z(B[3]-y-hh))/hh,(B[2]-B[0])/2/hw,(B[3]-B[1])/2/hh);X=clamp(x,B[2]-hw*k,B[0]+hw*k)-x;Y=clamp(y,B[3]-hh*k,B[1]+hh*k)-y}
+    const q=Q.corte?1:1-Math.exp(-10*d0);e.x+=(X-e.x)*q;e.y+=(Y-e.y)*q;e.k+=(k-e.k)*q;C.x+=e.x;C.y+=e.y;C.d*=e.k}
   // ---- palco ----
   elenco(){if(this.el)return this.el;const E=super.elenco();E.IL.scale.setScalar(1e-4);return E}
   segue(){this.fim=1}
