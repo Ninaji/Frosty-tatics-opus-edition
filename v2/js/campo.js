@@ -132,7 +132,7 @@ const Campo={
       if(this.obj()){const o=this.obj(),w=Math.min(W-160,UI.larg(o,{s:21,p:700})+46);UI.painel(12,14,w,40,{fio:0,a:.92});UI.t(o,32,41,{s:21,p:700,c:'#ffeec8',max:w-34})}
       const e=this.perto();if(e){const p=Gfx.projeta(e.x,e.t==='npc'?1.9:1.25,e.z),r=this.rotulo(e),n=e.nome&&e.t==='npc'?e.nome:'';const s=r,tk=toq?'':In.zxc?'Z':'Espaço',tw=tk?Math.max(26,UI.larg(tk,{s:16,p:800})+15)+8:0,w=UI.larg(s,{s:21,p:800})+34+tw,y=clamp(p.y-40+Math.sin(UI.T*4)*3,70,H-60);UI.painel(p.x-w/2,y,w,36,{l:COR.ouro,fio:0,c:8});if(tk)UI.tampa(tk,p.x-w/2+14,y+4,26);UI.t(s,p.x+tw/2,y+25,{s:21,p:800,al:'center',c:'#fff'});if(n)UI.t(n,p.x,y-8,{s:20,p:700,al:'center',c:COR.ouro})}
       if(toq){const s=e?this.rotulo(e):'Golpear',bx=W-146,by=H-120;if(UI.botao('acao',s,bx,by,132,76,{s:23})){const q=this.perto();q?this.usa(q):this.golpeia()}}
-      if(kb&&!Jogo.flags.teclas&&this.nomeT>.6){const d=this.tk=this.tk||{t:0,d:0};d.t+=UI.dt;if(In.dir.x||In.dir.y)d.d+=UI.dt;if(d.t>7&&d.d>2.6){Jogo.flags.teclas=1;this.tk=null}this.teclasUI(Math.min(1,d.t*3))}
+      if(kb&&!Jogo.flags.teclas&&this.nomeT>.6){const d=this.tk=this.tk||{t:0,d:0};d.t+=UI.dt;if(In.dir.x||In.dir.y||In.ptr.down&&In.ptr.campo)d.d+=UI.dt;if(d.t>7&&d.d>2.6||d.t>45){Jogo.flags.teclas=1;this.tk=null}this.teclasUI(Math.min(1,d.t*3))}
       if(In.ptr.click){In.ptr.campo=true;In.ptr.click=false;this.seg=0}
     }
     for(const e of this.ents)if(e.t==='luta'&&e.alerta>0){const p=Gfx.projeta(e.x,e.s.h*1.15+(e.D.voa||0),e.z);UI.t('!',p.x,p.y,{s:52,f:'g',al:'center',c:'#ff8a80'})}
