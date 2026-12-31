@@ -63,9 +63,11 @@ void main(){vec2 u=v;
   anim:[],neb:null,nebV:new THREE.Vector2(18,42),
   projeta(x,y,z){const p=new V3(x,y,z).project(this.cam);return{x:(p.x*.5+.5)*UI.W,y:(.5-p.y*.5)*UI.H,z:p.z}},
   // ---- cena ----
-  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>this.larga(x))})}this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1]);this.pLimpa();this.fxs=[];this.quente=0},
+  limpa(){const S=this.scene;for(const o of[...S.children]){S.remove(o);o.traverse(m=>{if(m.isLight&&m.dispose)m.dispose();if(m.geometry&&!m.geometry.fixa)m.geometry.dispose();if(m.material&&!m.material.fixa)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>this.larga(x))})}for(const t of this.suas)t.dispose();this.suas.clear();this.anim=[];this.sol=null;S.add(this.pMesh[0],this.pMesh[1]);this.pLimpa();this.fxs=[];this.quente=0},
   // quando o ultimo material de um programa morre, a placa de video joga o programa fora e compila de novo na vez seguinte: era a engasgada.
   // por isso fica guardado um material de cada programa; o efeito de golpe e aquecido a cada cena, antes do primeiro quadro, porque depende das luzes
+  // texturas feitas para um lugar so (mascara do chao, lago, boneco): saem da placa de video junto com ele
+  suas:new Set(),sua(t){this.suas.add(t);return t},
   progs:new Map(),fica:new Set(),larga(m){const P=this.r&&this.r.properties&&this.r.properties.get(m).programs;if(P&&P.forEach)P.forEach((p,k)=>{if(!this.progs.has(k)){this.progs.set(k,m);this.fica.add(m)}});if(!m.fixa&&!this.fica.has(m))m.dispose()},
   // a sombra de quem entra depois da cena montada pede um programa por quantidade de luzes; um recorte fora do quadro o prepara e fica guardado
   somb:new Map(),aqueceSombra(){let c=null,n=0;this.scene.traverse(o=>{if(o.isPointLight)n++;else if(!c&&o.castShadow&&o.geometry===GEO_Q&&o.material.map)c=o});if(!c||!this.sol||this.somb.has(n))return;const m=c.material.clone();m.fixa=true;this.somb.set(n,m);const M=new THREE.Mesh(GEO_Q,m);M.castShadow=true;M.position.copy(this.sol.target.position);M.position.y+=11;this.scene.add(M);this.r.render(this.scene,this.cam);this.scene.remove(M)},

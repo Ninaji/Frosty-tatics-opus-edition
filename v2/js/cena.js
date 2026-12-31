@@ -18,7 +18,7 @@ const Cena={
   // chao com mistura de texturas. m = funcao(x,z) -> {b,v,c,a} de 0 a 1
   chao(x0,z0,w,d,tex,m,res=3){
     const cw=Math.ceil(w*res),ch=Math.ceil(d*res),C=Plat.makeCanvas(cw,ch),X=C.getContext('2d'),D=X.createImageData(cw,ch);for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const q=m(x0+(i+.5)/res,z0+(j+.5)/res),k=(j*cw+i)*4;D.data[k]=(q.b||0)*255;D.data[k+1]=(q.v||0)*255;D.data[k+2]=(q.a||0)*255;D.data[k+3]=255}X.putImageData(D,0,0);
-    const K=new THREE.Texture(C);K.flipY=false;K.minFilter=K.magFilter=THREE.LinearFilter;K.generateMipmaps=false;K.needsUpdate=true;
+    const K=Gfx.sua(new THREE.Texture(C));K.flipY=false;K.minFilter=K.magFilter=THREE.LinearFilter;K.generateMipmaps=false;K.needsUpdate=true;
     const g=new THREE.PlaneGeometry(w,d,Math.ceil(w/2),Math.ceil(d/2));g.rotateX(-Math.PI/2);g.translate(x0+w/2,0,z0+d/2);const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i),p.getZ(i));
     const M=new THREE.MeshLambertMaterial({map:Gfx.tex(tex.a,1),color:tex.cor||0xffffff});const U={kM:{value:K},kB:{value:Gfx.tex(tex.b,1)},kN:{value:Gfx.ruido},kO:{value:new THREE.Vector4(x0,z0,w,d)},kE:{value:new THREE.Vector3(tex.ea||.22,tex.eb||.3,tex.rel||.5)},kR:{value:new THREE.Color(tex.rim||0xa060ff)},kT:{value:0}};
     M.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D kM,kB,kN;uniform vec4 kO;uniform vec3 kE,kR;uniform float kT;float kG;').replace('#include <map_fragment>',`vec2 w=vMapUv;float n=texture2D(kN,w*.21).r,n2=texture2D(kN,w*.9).g;vec3 q=texture2D(kM,(w-kO.xy)/kO.zw).rgb;
