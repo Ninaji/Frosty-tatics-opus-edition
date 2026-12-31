@@ -8,6 +8,15 @@ const Lingua={
 };
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
 const EN={
+"Crave a coluna!":"Drive the pillar in!",
+"Coice, dois!":"Kick, twice!",
+"Amarre o focinho!":"Tie his snout!",
+"Gire a pedra!":"Swing the stone!",
+"Suba pelas metades!":"Climb the halves!",
+"Costure o vendaval!":"Thread the storm!",
+"Trave a boca!":"Jam his jaws!",
+"Acabe com isso!":"End this!",
+"Segure!":"Hold!",
 "Corra até a ponta!":"Run to the tip!",
 "Corte todos os fios!":"Cut every thread!",
 "Espalha!":"Spread out!",
