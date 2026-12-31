@@ -35,3 +35,14 @@ Object.assign(Campo,{
 // a prancha que liga as Docas do Ceu ao navio da Seraviel, com cordas e lanternas dos dois lados
 function pranchaPalma(m){Cena.nivel(1.7,k=>{for(let i=0;i<7;i++)k.caixa('t_tabua',59.2+i*.5,-.02-i*.012,17.5,.46,.1,1.7,{s:.9,cor:i%2?0xffe0b0:0xf0c890});for(const z of[16.55,18.45]){for(const x of[59.1,60.7,62.3])k.caixa('t_tabua',x,0,z,.12,.78,.12,{s:.8,cor:0xd8a878});P3.tubo(k,'t_latao',[59.1,.72,z],[60.7,.6,z],.035,{N:5});P3.tubo(k,'t_latao',[60.7,.6,z],[62.3,.7,z],.035,{N:5})}});
   Cena.nivel(1.7,k=>{for(const z of[15.4,19.4])Cena.poste(k,58.5,z,{flip:1})});for(const z of[15.4,19.4])Campo.L[Math.floor(z)][58]='H';Cena.nave3(m,66.6,2.2,16.6,10.5);Cena.luzes.push({x:61,y:3,z:18,cor:0xffc880,f:1.4,r:6})}
+
+// ---- o que esta desenhado de pe tambem segura o passo: sebes, quadros, canhoes, colunas, raizes e canos que descem ate o chao ----
+{const q=(x,z,a,b)=>{if(Campo.montando)Cena.corpos.push([x-a,z-b,x+a,z+b])},D={
+  sebe8:(M,a,b,z)=>q((a+b)/2,z,(b-a)/2,.4),quadro3:(M,x,z,l=1.7)=>q(x,z,l/2,.16),coluna:(M,x,z)=>q(x,z,.36,.26),canhao3:(M,x,z,o={})=>q(x,z+(o.cima?.12:-.12),.4,.52),
+  cano3:(M,L)=>{const p=L[L.length-1];if(p[1]<.3)q(p[0],p[2],.16,.16)},
+  // so a parte da raiz que passa baixo, perto da terra
+  raiz3:(M,P,r=.4)=>{for(let i=0;i<P.length-1;i++)for(let k=0;k<6;k++){const t=k/6,[x,y,z]=[0,1,2].map(j=>lerp(P[i][j],P[i+1][j],t));if(y>-.35&&y<.75)q(x,z,r*.8,r*.7)}}};
+for(const n in D)if(Cena[n]){const f=Cena[n];Cena[n]=function(...a){D[n](...a);return f.apply(this,a)}}
+// peças soltas de cada mapa
+const S={palma:[[4.3,5.5,.75,.34],[5.6,4.4,.17,.17]],trono4:[[12,3.75,.8,.5]]};
+for(const id in S){const M=MAPAS[id],m0=M.monta;M.monta=function(...a){for(const s of S[id])q(...s);return m0.apply(this,a)}}}

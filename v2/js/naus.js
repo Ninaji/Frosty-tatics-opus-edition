@@ -66,7 +66,7 @@ Object.assign(Cena,{
       const yq=Y(pol(P.quilha,ax)),yr=cy-ri+.085*e8;m.caixa('t_latao',cx,Math.min(yq,yr)-.02,0,.36*e8,Math.abs(yq-yr)+.1*e8,.24*e8,{s:.5,fd:1,costas:1,cor:0xf0d0a0});rolete(cx,yr,0)}
     m.poe();
     if(P.helice){const[hx,hy,n,r]=P.helice,H=new THREE.Group(),q=new Malha(),b=NAU_P[n],w=19*k;for(let i=0;i<3;i++){const a=i*2.0944,c=Math.cos(a),s=Math.sin(a),p=(e,d)=>[e*w,c*d*k,s*d*k];q.face(b[0],[p(-1,14),p(1,14),p(1,78),p(-1,78)],[U(n,b[1],b[2]+b[4]),U(n,b[1]+b[3],b[2]+b[4]),U(n,b[1]+b[3],b[2]),U(n,b[1],b[2])],T_)}Gfx.scene=H;q.poe();Gfx.scene=G;H.position.set(X(hx),Y(hy),0);G.add(H);mexe.push((t,dt)=>{H.rotation.x+=dt*11})}
-    if(P.anel){const[ax,ay,ar]=P.anel;this.anel3(X(ax),Y(ay),0,ar*k,{yaw:o.anelYaw??P.anelYaw,em:[x,y,z,f],w:.05*e8+.07})}
+    if(P.anel){const[ax,ay,ar]=P.anel;this.anel3(X(ax),Y(ay),0,ar*k,{yaw:o.anelYaw??P.anelYaw,em:[x,y,z,f,o.giro||0],w:.05*e8+.07})}
     Gfx.scene=s0;G.scale.x=f;if(o.giro)G.rotation.y=o.giro;G.position.set(x,y,z);s0.add(G);
     const ca=Math.cos(o.giro||0),sa=Math.sin(o.giro||0),mu=(px,py,pz)=>{const a=X(px)*f;return[x+a*ca+pz*sa,y+Y(py),z-a*sa+pz*ca]};
     for(const[px,py,c]of P.luz){const q=mu(px,py,(c?B:0)+.5);this.luzes.push({x:q[0],y:q[1],z:q[2],cor:0xffb060,f:o.apagada?.3:.7,r:4.2,pisca:1})}
@@ -145,7 +145,7 @@ Object.assign(Cena,{
     // as quatro pontas e os quatro canos do desenho, em volume
     {const O={cor:0xf0d0a0,e:0x201a14};for(let i=0;i<4;i++){const a=i*1.5708,q=(d,t,x)=>[x,(Math.sin(a)*d+Math.cos(a)*t)*e,(Math.cos(a)*d-Math.sin(a)*t)*e],bx=(d0,d1,t,h)=>{const c=[[d0,-t],[d1,-t],[d1,t],[d0,t]];for(let j=0;j<4;j++){const[A,D]=[c[j],c[(j+1)%4]];B.face('t_latao',[q(...A,-h),q(...D,-h),q(...D,h),q(...A,h)],[[0,0],[.12,0],[.12,.12],[0,.12]],O)}for(const f of[-h,h])B.face('t_latao',c.map(g=>q(...g,f)),[[0,0],[.12,0],[.12,.12],[0,.12]],O)};bx(280,320,25,w*.94);bx(286,294,29,w*1.03);bx(312,332,31,w*1.03);{const h=w*.86,t=h/e,u=j=>U(0,272+20*j),q4=[q(333,-t,-h),q(333,t,-h),q(333,t,h),q(333,-t,h)],g=(x,y)=>[(r[5]+(C[0]+272+x*19-r[1])/2)/T[0],1-(r[6]+(C[1]+y*26-r[2])/2)/T[1]];B.face(r[0],q4,[g(-1,1),g(1,1),g(1,-1),g(-1,-1)],{at:1,e:0x384440})}
       const g=a+.7854,L=.2,P=t=>[0,Math.sin(g+t)*300*e,Math.cos(g+t)*300*e];NauLe.tubo(B,P(-L),P(L),15*e,'cobre');for(const t of[-L,L]){const u=P(t),v=P(t*1.12);NauLe.tubo(B,u,v,19*e,'latao');NauLe.tubo(B,v,[0,Math.sin(g+t*1.3)*282*e,Math.cos(g+t*1.3)*282*e],11*e,'latao');NauLe.bola(B,v,19*e,'latao')}}}
-    const s0=Gfx.scene;Gfx.scene=G;B.poe();Gfx.scene=s0;const E=new THREE.Group(),yw=o.yaw==null?.75:o.yaw,m=o.em||[0,0,0,1],cy=Math.cos(yw),sy=Math.sin(yw)*m[3];E.rotation.y=yw;E.add(G);E.position.set(rx,ry,z);s0.add(E);const wx=m[0]+rx*m[3],wy=m[1]+ry,wz=m[2]+z;let k=0;
+    const s0=Gfx.scene;Gfx.scene=G;B.poe();Gfx.scene=s0;const E=new THREE.Group(),yw=o.yaw==null?.75:o.yaw,m=o.em||[0,0,0,1],cy=Math.cos(yw*m[3]+(m[4]||0)),sy=Math.sin(yw*m[3]+(m[4]||0));E.rotation.y=yw;E.add(G);E.position.set(rx,ry,z);s0.add(E);const gi=m[4]||0,wx=m[0]+rx*m[3]*Math.cos(gi)+z*Math.sin(gi),wy=m[1]+ry,wz=m[2]-rx*m[3]*Math.sin(gi)+z*Math.cos(gi);let k=0;
     Gfx.anim.push(dt=>{G.rotation.x+=dt*.5;k+=dt;while(k>.05){k-=.05;const a=Math.random()*6.283,c=Math.cos(a)*R*.86;Gfx.p({x:wx+c*sy+rnd(-.1,.1),y:wy+Math.sin(a)*R*.86,z:wz+c*cy,vy:Math.cos(a)*3,vz:-Math.sin(a)*3*cy,vx:-Math.sin(a)*3*sy,s:rnd(.14,.34),s1:.05,cor:Math.random()<.4?0xe0fff8:0x80e0f0,a:.6,vida:.5,tipo:Math.random()<.3?'anel':'brilho'})}});return E},
 });
 // fora do mapa ninguem anda atras de nada: o furo em volta da heroina apaga
