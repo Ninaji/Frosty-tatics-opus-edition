@@ -55,7 +55,7 @@ Object.assign(MAPAS,{
   // ================= capitulo 1 =================
   docas:{nome:'Docas do Grande Rio',sub:'Velaryn, lado leste',musica:'bosque',seco:1,chao:{a:'t_tabua',b:'t_calcada2',cor:0xb0a4b0,ea:.3},ini:'A',passo:'pedra',agua:0x24589a,rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.5,rcor:0xa88a80,palco:'cais',
    obj:()=>!Jogo.flags['ab:docas:a']?'Atravesse as docas. Congele o canal':!Jogo.flags['ab:docas:b']?'Ache a alavanca do armazém':'Entre no armazém',
-   abriu:{a:function*(){if(Jogo.heroi('claudia'))yield* D('claudia','Abriu! Eu sabia que era só empurrar com convicção.',{e:'altiva'});else yield* D('frosty','Abriu. As duas placas seguram o portão.',{e:'leve'})},b:function*(){yield* D('frosty','O armazém destravou. O recibo deve estar lá dentro.',{e:'seria'})}},
+   abriu:{a:function*(){if(Jogo.heroi('claudia'))yield* D('claudia','Abriu! Viu, Chefe? As duas caixas funcionaram!',{e:'altiva'});else yield* D('frosty','Abriu. As duas placas seguram o portão.',{e:'leve'})},b:function*(){yield* D('frosty','O armazém destravou. O recibo deve estar lá dentro.',{e:'seria'})}},
    g:['################################################',
       '################################################',
       '################...............#################',

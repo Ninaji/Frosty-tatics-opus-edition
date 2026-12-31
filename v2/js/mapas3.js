@@ -8,12 +8,12 @@ Object.assign(MAPAS,{
    obj:()=>!F('cM')?'Suba a garganta. No vento, fique atrás das pedras':!Jogo.flags['ab:garganta:a']?'Empurre os dois blocos até as placas':!F('cE')?'Quando ele uivar, pare':'Suba até a Marca do Lobo',
    vento:{dir:[-1,0],per:5.4,sopro:1.7,f:6.2,zona:[13,31,31,37],cor:0xdcecff,tipo:'risco'},
    olho:{zona:[20,31,10,14],anda:3.3,quieto:1.9,volta:[32.5,12.5]},
-   abriu:{a:function*(){yield* D('claudia','Foi o Chefe que teve a ideia, viu? Eu só empurrei.',{e:'altiva'});yield* D('frosty','A passagem à frente é estreita, e ele escuta tudo dali. Quando uivar, ninguém se mexe.',{e:'seria'})}},
+   abriu:{a:function*(){yield* D('claudia','Foi o Chefe que teve a ideia, viu? Eu só empurrei.',{e:'altiva'});yield* D('frosty','O caminho ali na frente é estreito, e ele escuta tudo. Quando uivar, ninguém se mexe.',{e:'seria'})}},
    e:{A:{t:'saida',w:.9,h:2.6,dx:1.8,dz:.4,f:()=>H3n.volta()},1:{t:'gatilho',id:'c3in',w:1,h:12,f:()=>H3n.entra()},4:NA(4,{nome:'Cinzel-Antigo',f:()=>H3n.cinzel()}),2:{t:'luta',luta:'c1',id:'c1'},3:{t:'luta',luta:'c2',id:'c2'},5:{t:'luta',luta:'c4',id:'c4'},6:{t:'luta',luta:'c3',id:'c3'},7:{t:'luta',luta:'c5',id:'c5'},
      8:{t:'gatilho',id:'cM',w:3,h:1,f:()=>H3n.colosso()},E:{t:'luta',luta:'cE',id:'cE',vista:5.5,antes:()=>H3n.yeti(),depois:()=>H3n.yeti2()},F:{t:'fogo',dz:1.3},H:{t:'fogo',dz:-1.3},m:{t:'muro',auto:1},K:{t:'bau',id:'k1',runa:'neve'},J:{t:'bau',id:'k2',estil:55},M:{t:'bau',id:'k3',arma:'cap3'},N:{t:'bau',id:'k4',arma:'luv3'},O:{t:'bau',id:'k5',pocao:1},
      x:{t:'caixa'},y:{t:'caixa'},u:{t:'placa',g:'a'},v:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},q:{t:'repoe'},g:{t:'obj',acao:'Ler',r:.4,f:()=>H3n.placa()},X:{t:'saida',w:2.6,h:.9,dz:1.6,para:'marca',em:'A'}},
    sob:{x:'.',y:'.',J:'i'},monta(m){Cena.planta(m,'s',37.5,0,28.6,{e:.8});for(const[x,z]of[[9.35,4.75]])Cena.tocha(x,z,{cor:0x90d0ff})}},
-  marca:{nome:'A Marca do Lobo',sub:'Aqui a montanha escuta',musica:'neve',chao:{a:'t_neve',b:'t_rocha',cor:0xb8c8f0},clima:'neve',ini:'A',po:0xf0f6ff,rocha:'t_rocha',rtopo:'t_neve',rh:2.8,palco:'montanha',lim:[9,17,5,14],g:GRADES.marca,
+  marca:{nome:'A Marca do Lobo',sub:'A montanha do Grande Lobo',musica:'neve',chao:{a:'t_neve',b:'t_rocha',cor:0xb8c8f0},clima:'neve',ini:'A',po:0xf0f6ff,rocha:'t_rocha',rtopo:'t_neve',rh:2.8,palco:'montanha',lim:[9,17,5,14],g:GRADES.marca,
    e:{A:{t:'saida',w:1.8,h:.8,dz:-1.4,para:'garganta',em:[10.5,6.4]},X:{t:'gatilho',id:'cB_',w:22,h:1,f:()=>H3n.lobo()}},
    monta(m){const L=[];for(let i=0;i<16;i++){const a=i/16*6.283;L.push([12.5+Math.cos(a)*4.6,-.1,9+Math.sin(a)*3,.35+hash(i,4)*.5,(hash(i,5)-.5)*.5,0xa8d8ff])}Cena.cristais(L);Cena.luzes.push({x:12.5,y:1.5,z:8.5,cor:0x90c0ff,f:.9,r:8})}},
 });
@@ -27,7 +27,7 @@ Object.assign(MAPAS,{
   areia:{nome:'Anel de Vidro',sub:'Deserto das Nagas',musica:'neve',chao:{a:'t_areia',b:'t_arenito',cor:0xd0c4bc},ini:'A',seco:1,tint:0xe8c890,agua:0x2a90a0,rocha:'t_arenito',rtopo:'t_areia',rcor:0xe0b898,rh:2.2,palco:'deserto',g:GRADES.areia,
    obj:()=>!F('dmeio')?'Atravesse o Leito do Leviatã. Se o vento parar, pare':!Campo.aberto('a')?'Leve a luz até o ídolo, para abrir o santuário':'Entre no Santuário das Escamas Falsas',
    olho:{zona:[27,42,8,22.9],anda:3.4,quieto:2,volta:[25.5,14]},
-   abriu:{a:function*(){yield* D('baleia','A cobra de pedra acendeu! Ela está sorrindo!',{e:'radiante'});yield* D('claudia','Essa cobra de pedra parece que tá sorrindo. Para, Chefe, não lambe ela!',{e:'bico'})}},
+   abriu:{a:function*(){yield* D('baleia','Acendeu! Olha, parece que a cobra tá sorrindo!',{e:'radiante'});yield* D('claudia','Essa cobra de pedra parece que tá sorrindo. Para, Chefe, não lambe ela!',{e:'bico'})}},
    e:{A:{t:'saida',w:.9,h:2.4,dx:1.8,dz:.3,f:()=>H4n.volta()},1:{t:'gatilho',id:'c4in',w:1,h:12,f:()=>H4n.entra()},2:NB(0,{nome:'Sahra, guia nagã',f:()=>H4n.sahra()}),4:NB(1,{nome:'Boro, barqueiro',f:()=>H4n.boro()}),3:NA(3,{nome:'Mercador',f:()=>H4n.loja()}),
      5:{t:'luta',luta:'d1',id:'nd1'},6:{t:'luta',luta:'d3',id:'nd3'},7:{t:'luta',luta:'d2',id:'nd2'},F:{t:'fogo',dz:1.3},m:{t:'gatilho',id:'dleito',w:1,h:15,dz:7,f:()=>H4n.leito()},K:{t:'bau',id:'q1',runa:'sede'},N:{t:'bau',id:'q2',arma:'cap4'},
      c:{t:'foco',d:[1,0],g:'a'},d:{t:'espelho',q:1},i:{t:'idolo',g:'a'},G:{t:'grade',g:'a',v:1},S:{t:'saida',w:1,h:2.2,dz:.5,para:'santuario',em:'A'}},
@@ -43,7 +43,7 @@ Object.assign(MAPAS,{
      for(const[x,z,s,c]of[[10.4,8.4,1.2,0xc87848],[10.9,8.8,.9,0x9ab0c0],[16.9,8.5,1.1,0xd89858],[4.2,8.5,1,0xb06848]])Cena.jarro3(m,x,z,s,c);for(const z of[11.6,16.4])Cena.pilar3(m,58.4,z,2.8,{q:z>14?.7:0})}},
   santuario:{nome:'Santuário das Escamas Falsas',sub:'Deserto das Nagas',musica:'bosque',chao:{a:'t_arenito',b:'t_marmore',cor:0xb09488},ini:'A',passo:'pedra',reta:1,seco:1,rocha:'t_arenito',rtopo:'t_areia',rcor:0xc89c84,rh:2.8,palco:'deserto',g:GRADES.santuario,
    obj:()=>!Campo.aberto('a')?'Sala da luz, a oeste: acenda os dois ídolos':!Campo.aberto('b')?'Sala partida, a leste: ache a alavanca':!F('ndE')?'Passe pelo guarda':'Suba até o trono',
-   abriu:{a:function*(){yield* D('frosty','Dois ídolos, uma grade. Falta a outra.',{e:'seria'})},b:function*(){yield* D('claudia','Eu ouvi pedra se mexendo e NÃO gostei.',{e:'protesto'});yield* Q('Prrrf.')}},
+   abriu:{a:function*(){yield* D('frosty','Um lado da grade abriu. Falta o outro.',{e:'seria'})},b:function*(){yield* D('claudia','Vocês ouviram? Tem pedra se mexendo lá na frente!',{e:'protesto'});yield* Q('Prrrf.')}},
    e:{A:{t:'saida',w:2,h:.8,dx:.5,dz:-1.3,para:'areia',em:[57.5,14]},1:{t:'gatilho',id:'dsant',w:10,h:1,f:()=>H4n.santuario()},2:{t:'luta',luta:'d4',id:'nd4'},3:{t:'luta',luta:'d5',id:'nd5'},4:{t:'luta',luta:'d6',id:'nd6'},5:{t:'luta',luta:'d3',id:'nd3b'},E:{t:'luta',luta:'dE',id:'ndE',vista:4.5,antes:()=>H4n.idolo(),depois:()=>H4n.idolo2()},F:{t:'fogo',dz:-1.2},
      c:{t:'foco',d:[1,0],g:'a'},d:{t:'espelho'},i:{t:'idolo',g:'a'},x:{t:'caixa'},q:{t:'repoe'},G:{t:'grade',g:'a'},B:{t:'grade',g:'b'},l:{t:'alavanca',g:'b'},t:{t:'portal',par:1,cor:0xffc060},K:{t:'bau',id:'q3',arma:'pei4'},N:{t:'bau',id:'q4',runa:'gume'},M:{t:'bau',id:'q5',estil:80},X:{t:'saida',w:2,h:.9,para:'trono4',em:'A'}},
    monta(m,C){for(const[x,z]of[[25.5,15.5],[25.5,21.5],[32.5,15.5],[32.5,21.5]]);for(const z of[4.4,7.4,10.4])for(const x of[23.6,34.4]){Cena.pilar3(m,x,z,2.9);C.L[Math.floor(z)][Math.floor(x)]='H'}for(const[x,z]of[[24.6,25],[33.4,25],[4.7,12.7],[21.3,28.7],[36.7,28.7],[51.3,14.7]]){Cena.pilar3(m,x,z,2.7);C.L[Math.floor(z)][Math.floor(x)]='H'}
@@ -61,7 +61,7 @@ Object.assign(LUZES,{
 });
 // casas que passam la embaixo quando o navio anda
 Object.assign(MAPAS,{
-  nexovar:{nome:'Nexovar',sub:'A cidade que não toca o chão',musica:'vila',chao:{a:'t_calcp',b:'t_onda'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,57,6.4,17],g:GRADES.nexovar,
+  nexovar:{nome:'Nexovar',sub:'A cidade nas nuvens',musica:'vila',chao:{a:'t_calcp',b:'t_onda'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,57,6.4,17],g:GRADES.nexovar,
    sobe:(x,z)=>clamp((12.4-z)/2.4,0,1),alto:[[16,3,37,10,1.4],[20,10,22,12,1.4,0,'z'],[31,10,33,12,1.4,0,'z'],[37,12,41,15,0,1.4,'x'],[41,3,65,15,1.4],[46,15,48,21,1.4],[58,15,60,21,1.4]],piso:PISO5,
    obj:()=>!F('n5aur')?'Atravesse a ponte e chegue ao cais dos dirigíveis':'Embarque no cargueiro, no fim do cais',
    e:{A:{t:'saida',w:.9,h:2.6,dx:1.8,dz:.4,f:()=>H5n.volta()},1:{t:'gatilho',id:'c5in',w:1,h:12,f:()=>H5n.entra()},2:NB(4,{nome:'Ilda, afinadora de sinos',f:()=>H5n.ilda()}),3:NB(7,{nome:'Dona Amália, pão de ló',f:()=>H5n.amalia()}),4:NA3(6,{nome:'Cobrador da Companhia',f:()=>H5n.cobrador()}),5:NA(7,{nome:'Menino do cata-vento',f:()=>H5n.menino()}),6:NA3(5,{nome:'Estivador do céu',f:()=>H5n.estiva()}),9:NA(3,{nome:'Mercador',flip:1,f:()=>H5n.loja()}),
@@ -82,8 +82,8 @@ Object.assign(MAPAS,{
   ceu:{nome:'Docas do Céu',sub:'Nexovar, porto da Companhia',musica:'neve',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:NUVEM,ini:'A',passo:'pedra',seco:1,palco:'nexovar',lim:[8,54.5,5,28],g:GRADES.ceu,
    alto:[[1,14,13,21,0],[20,12,32,22,.9],[20,2,31,8,2.8],[32,16,38,18,.9,1.7,'x',1],[38,12,49,23,1.7],[49,14,52,18,1.7],[52,10,59,21,1.7],[24,26,32,32,-.6],[38,26,51,32,.5],[4,26,15,32,-1]],piso:{a:'t_latao',t:{';':'t_conves'},parede:'t_latao',base:'t_tijolo',bcor:0xb0a0c0,cor:0x98a4cc,s:.34,fundo:2.2,},
    gondolas:[[1,[13,15],[18,15],0,.9],[2,[26,22],[26,24],.9,-.6],[3,[28,10],[28,8],.9,2.8],[4,[43,23],[43,25],1.7,.5,2,1],[5,[7,21],[7,24],0,-1]],vaos:[[58,16,1,0,3],[1,16,-1,0,2]],
-   obj:()=>!Campo.aberto('a')?'Chame as gôndolas e puxe as duas alavancas do portão':!F('v5E')?'O portão abriu. Cuidado com o que faz barulho':'Embarque na Palma Aberta',
-   abriu:{a:function*(){yield* D('claudia','Duas alavancas em pontas opostas. Quem projetou isso odeia joelhos.',{e:'severa'});yield* Q('Prrrf.')}},
+   obj:()=>!Campo.aberto('a')?'Chame as gôndolas e puxe as duas alavancas do portão':!F('v5E')?'O portão abriu. Cuidado com o barulho lá na frente':'Embarque na Palma Aberta',
+   abriu:{a:function*(){yield* D('claudia','As duas alavancas ficam em pontas opostas. Que lugar mal planejado!',{e:'severa'});yield* Q('Prrrf.')}},
    e:{A:{t:'saida',w:1,h:2.4,dx:1.6,dz:.3,para:'nexovar',em:[58.9,17.4]},1:{t:'gatilho',id:'v5in',w:1,h:7,f:()=>H5n.docas()},2:{t:'luta',luta:'e2',id:'v2'},3:{t:'luta',luta:'e3',id:'v3'},4:{t:'luta',luta:'e4',id:'v4'},5:{t:'luta',luta:'e5',id:'v5'},6:{t:'luta',luta:'e6',id:'v6'},E:{t:'luta',luta:'eE',id:'v5E',vista:4.6,antes:()=>H5n.rex(),depois:()=>H5n.rex2()},F:{t:'fogo',dz:1.3},
      a:{t:'chama',g:1},b:{t:'chama',g:1},c:{t:'chama',g:2},d:{t:'chama',g:2},h:{t:'chama',g:3},j:{t:'chama',g:3},n:{t:'chama',g:4},q:{t:'chama',g:4},k:{t:'chama',g:5},s:{t:'chama',g:5},l:{t:'alavanca',g:'a'},V:{t:'alavanca',g:'a'},e:{t:'geiser',per:2.8,liga:1.1,vapor:1,cor:0xf0e8f0},G:{t:'grade',g:'a',v:1},
      K:{t:'bau',id:'u3',arma:'cap5'},M:{t:'bau',id:'u4',arma:'luv5'},N:{t:'bau',id:'u5',estil:90},S:{t:'saida',w:1,h:3,para:'palma',em:'A'}},
@@ -100,7 +100,7 @@ Object.assign(MAPAS,{
      // o que segura as plataformas: pilares de ferro, canos e engrenagens
      for(const[x,z,y]of[[3,20,0],[11,20,0],[22,21,.9],[30,21,.9],[40,22,1.7],[47,22,1.7],[54,20,1.7],[57,20,1.7],[26,31,-.6],[40,31,.5],[49,31,.5],[6,31,-1],[12,31,-1]]){P3.tubo(m,'t_latao',[x,y-9,z+.7],[x,y-1.4,z+.7],.34,{N:8,rep:1.4,o:{cor:0xc0a0a8}})}for(const[x,y,z,r,v]of[[7,-1.2,21.24,.8,.5],[26,-.4,22.3,.9,-.5],[44,.3,23.24,.9,.5],[55.5,.4,21.24,.8,-.6],[44.5,-.8,32.24,.9,.4]])Cena.engrenagem(x,y,z,r,{v});
      pranchaPalma(m);Cena.nave3(m,14,-3.6,9,8);Cena.nave3(m,52,-3.4,29,7,{flip:1});Cena.nave3(m,40,2.4,4.4,10,{flip:1})}},
-  palma:{nome:'A Palma Aberta',sub:'O mosteiro que esqueceu de pousar',musica:'bosque',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:Object.assign({},NUVEM,{a:0x3c2c60,b:0xa85c80,c:0xffc8a8}),ini:'A',passo:'pedra',palco:'conves',lim:[9,42,6,12],g:GRADES.palma,
+  palma:{nome:'A Palma Aberta',sub:'O mosteiro que nunca pousa',musica:'bosque',chao:{a:'t_conves',b:'t_latao'},fora:'o',vazioFora:1,nuvens:Object.assign({},NUVEM,{a:0x3c2c60,b:0xa85c80,c:0xffc8a8}),ini:'A',passo:'pedra',palco:'conves',lim:[9,42,6,12],g:GRADES.palma,
    alto:[[2,3,8,14,1],[8,6,10,11,1,0,'x'],[35,6,37,11,0,.9,'x'],[37,2,49,15,.9]],piso:{a:'t_conves',parede:'t_conves',base:'t_tabua',bcor:0xc09888,cor:0xe0c4b8,s:.36,fundo:3},
    obj:()=>F('eBf')?'':'Vento de frente: segure-se atrás dos mastros',vento:{dir:[-1,0],per:5.6,sopro:1.8,f:5.6,zona:[10,35,3,15],cor:0xf0dcff,tipo:'risco'},
    e:{A:{t:'saida',w:.9,h:2.4,dx:1.7,dz:.4,para:'ceu',em:[56.4,17.4]},1:{t:'gatilho',id:'p5in',w:1,h:12,f:()=>H5n.conves()},2:{t:'luta',luta:'e2',id:'p2'},3:{t:'luta',luta:'e4',id:'p3'},F:{t:'fogo',dz:1.2},K:{t:'bau',id:'u6',arma:'pei5'},X:{t:'gatilho',id:'eB_',w:1.4,h:12,f:()=>H5n.seraviel()}},

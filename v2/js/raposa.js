@@ -7,7 +7,7 @@ Object.assign(INIMIGOS.raposa,{chefe:0,nome:'Raposinha',tit:''});Object.assign(I
   const v0=Bat.vezInimigo;Bat.vezInimigo=function*(e){yield* v0.call(this,e);if(e.id==='raposa'&&e.vivo&&!e.congelado&&!this.b.estado())yield* this.embaralha(e)};
   const p0=Bat.passo;let q=0;Bat.passo=function(dt){p0.call(this,dt);if(!this.b||!this.on)return;const R=this.b.inimigos.find(e=>e.id==='raposa');if(!R||!R.vivo)return;q+=dt;if(q<.13)return;q=0;const v=this.v(R);if(v)Gfx.p({x:v.px-v.larg*.24+rnd(-.08,.08),y:v.y+v.voa+v.alt*.82,z:v.z+.12,vx:rnd(-.3,.05),vy:rnd(.6,1),s:.16,s1:.85,cor:0xc4bccf,a:.55,vida:rnd(1.1,1.8),tipo:'fumaca',normal:1,ond:.5})};
   Object.assign(Bat,{*embaralha(R){const b=this.b,L=b.inimigos.filter(e=>/^raposa/.test(e.id)),P=L.map(e=>{const v=this.v(e);return[v.hx,v.hz]}),puf=(x,z)=>{for(let i=0;i<16;i++)Gfx.p({x:x+rnd(-.4,.4),y:rnd(.1,1.4),z:z+.2,vx:rnd(-2,2),vy:rnd(0,2),s:.3,s1:.9,cor:[0xb070ff,0xe0c0ff,0xffffff][i%3],a:.6,vida:.6,tipo:'fumaca',normal:1})};
-    this.aviso('Elas trocam de lugar!','#e0c0ff',1.2);Som.toca('vento',{tom:1.5});
+    this.aviso('Elas trocaram de lugar!','#e0c0ff',1.2);Som.toca('vento',{tom:1.5});
     // as falsas que sumiram voltam, com a mesma vida que a verdadeira mostra
     for(const e of L){if(e===R)continue;if(!e.vivo){e.vivo=true;e.gelo=0;e.congelado=false;e.carga=null;e.post=null;e.av=R.av+rnd(100,900);const w=this.v(e),h=[w.hx,w.hz];w.descongela();Gfx.scene.remove(w.s.g);this.vis.delete(e);const n=this.poe(e,[h[0]/this.apert,h[1]]);n.x=n.hx;puf(n.x,n.z)}e.hp=R.hp}
     const V=L.map(e=>this.v(e)),n=V.length;let I=[0,1,2].slice(0,n);do I.sort(()=>Math.random()-.5);while(I.every((a,i)=>a===i));for(const v of V){v.hp=v.hpL=R.hp/R.hpMax;puf(v.x,v.z)}

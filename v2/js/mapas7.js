@@ -24,7 +24,7 @@ Object.assign(Mec,{
     passo(e,dt,livre){const u=this.eu;if(livre&&Math.abs(u.x-e.X)<1.05&&u.z<e.z+1.3&&!e.foi){e.foi=1;Hist.vai(function*(){yield* H7n.torii(e.i)})}}},
   // fonte da raiz: limpa, e o rio roxo do mesmo numero baixa
   fonte:{rot:'Purificar',poe(e){e.r=1.55;const n=Gfx.scene.children.length,m=new Malha(),ok=(Jogo.flags[fk('nv',this.id)]||0)>=e.nv;Cena.fonte3(m,e.x,e.z,{cor:ok?0x3a9ac8:ROXO});m.poe();e.ag=Gfx.scene.children.slice(n).filter(q=>q.material&&q.material.uniforms&&q.material.uniforms.c).map(q=>q.material.uniforms.c.value);e.lz={x:e.x,y:1.2,z:e.z+1.2,cor:ok?0x60d0ff:0xb060ff,f:.9,r:6};Cena.luzes.push(e.lz);if(ok)e.mudo=true},
-    *usa(e){const n=Jogo.flags[fk('nv',this.id)]||0;if(e.nv>n+1){Som.toca('nao');yield* Hist.diz('baleia','Eu esfrego e volta roxo! Tem outra fonte sujando esta.',{e:'brava'});return}yield* H7n.purifica(e,this)}},
+    *usa(e){const n=Jogo.flags[fk('nv',this.id)]||0;if(e.nv>n+1){Som.toca('nao');yield* Hist.diz('baleia','Eu limpo e fica roxo de novo! Deve ter outra fonte sujando esta.',{e:'brava'});return}yield* H7n.purifica(e,this)}},
 });
 Object.assign(Cena,{
   // lençol de agua com a beirada torta: cada canto sabe se toca a terra, e a cor morre antes dela
@@ -37,9 +37,9 @@ Object.assign(Cena,{
 });
 {const a0=Cena.acidoM;Cena.acidoM=function(T,cor){const M=a0.call(this,T,cor);if(cor){M.material.fragmentShader=M.material.fragmentShader.replace('vec3(.85,1.,.4)','vec3(.95,.8,1.)');M.material.needsUpdate=true}return M}}
 Object.assign(MAPAS,{
-  bordos:{nome:'Floresta dos Bordos',sub:'Tsunari, onde o rio corre doce demais',musica:'bosque',chao:{a:'t_folhas',b:'t_calcada2',cor:0xffd8cc},rocha:'t_rocha',rtopo:'t_folhas',rcor:0xd8b8b0,rh:2,mata:'MMtM',mataD:.2,clima:'folhas',ini:'A',passo:'folha',po:0xb07868,margem:1,get agua(){return limpo7()?0x2f86b0:ROXO},palco:'tsunari',seco:1,g:GRADES.bordos,
+  bordos:{nome:'Floresta dos Bordos',sub:'Tsunari, onde a água do rio ficou doce',musica:'bosque',chao:{a:'t_folhas',b:'t_calcada2',cor:0xffd8cc},rocha:'t_rocha',rtopo:'t_folhas',rcor:0xd8b8b0,rh:2,mata:'MMtM',mataD:.2,clima:'folhas',ini:'A',passo:'folha',po:0xb07868,margem:1,get agua(){return limpo7()?0x2f86b0:ROXO},palco:'tsunari',seco:1,g:GRADES.bordos,
     obj:()=>!F('h7torii')?'Clareira dos toriis: passe pelo fogo certo, três vezes':!Campo.aberto('a')?'Sirva o chá aos três guardiões, na ordem':'Desça até as raízes de Selat’Mura',
-    abriu:{a:function*(){yield* D('baleia','Eles fizeram "aaah". Pedra também gosta de chá!',{e:'radiante'});yield* D('claudia','Pedra não faz "aaah".',{e:'severa'});yield* Q();yield* D('claudia','O Chefe ouviu. Desculpa, eu retiro o que eu disse.',{e:'bico'})}},
+    abriu:{a:function*(){yield* D('baleia','Eles fizeram "aaah"! Pedra também gosta de chá!',{e:'radiante'});yield* D('claudia','Pedra não fala, Baleia.',{e:'severa'});yield* Q();yield* D('claudia','Ué, o Chefe também ouviu? Então tá, desculpa.',{e:'bico'})}},
     e:{A:{t:'saida',w:.9,h:2.6,dx:1.8,dz:.5,f:()=>H7n.volta()},1:{t:'gatilho',id:'h7in',w:1,h:14,f:()=>H7n.entra()},F:{t:'fogo',dz:1.3},2:NB(7,{nome:'Lavradora',f:()=>H7n.lavradora()}),3:NA3(5,{nome:'Barqueiro',flip:1,f:()=>H7n.barqueiro()}),4:NA(6,{nome:'Dona da casa de chá',f:()=>H7n.dona()}),9:NA(3,{nome:'Mercador',f:()=>H7n.loja()}),
       0:NB(5,{nome:'Kaeru da lanterna',f:()=>H7n.kaeru()}),i:NB(6,{nome:'Guardiã do santuário',f:()=>H7n.miko()}),m:{t:'gatilho',id:'h7cl',w:4,h:1,f:()=>H7n.clareira()},
       5:{t:'luta',luta:'h1',id:'h71'},6:{t:'luta',luta:'h4',id:'h74'},7:{t:'luta',luta:'h3',id:'h73'},8:{t:'luta',luta:'h2',id:'h72'},
@@ -54,7 +54,7 @@ Object.assign(MAPAS,{
       Cena.banca3(m,4.6,27.4,1.9);oc(4.2,27.4);oc(5.2,27.4);for(const[x,y,z]of[[18.5,0,27.5],[19.5,0,27.5],[19,.92,27.5]]){Cena.caixote(m,x,y,z);if(!y)oc(x,z)}for(const[x,z]of[[19.4,35.6],[18.6,35.8]]){Cena.barril(m,x,z,1);oc(x,z)}
       // a mesa do cha
       Cena.mesa(m,58.4,11.6,1.6,.9);oc(58,11.6);oc(59,11.6);Cena.nivel(.65,k=>{for(let i=0;i<3;i++)Cena.jarro3(k,57.9+i*.5,11.6,.34,0xe8e0d8)})}},
-  raizes:{nome:'Raízes de Selat’Mura',sub:'A Árvore-Sentinela bebe o que derem a ela',musica:'vaurin',chao:{a:'t_folhas',b:'t_calcada2',cor:0xd8c4e0},rocha:'t_rocha',rtopo:'t_folhas',rcor:0xb8a0c0,rh:2.6,clima:'motas',ini:'A',passo:'folha',po:0x8a6a90,acCor:ROXO,margem:1,palco:'tsunari',seco:1,g:GRADES.raizes,
+  raizes:{nome:'Raízes de Selat’Mura',sub:'A árvore que escuta a terra inteira',musica:'vaurin',chao:{a:'t_folhas',b:'t_calcada2',cor:0xd8c4e0},rocha:'t_rocha',rtopo:'t_folhas',rcor:0xb8a0c0,rh:2.6,clima:'motas',ini:'A',passo:'folha',po:0x8a6a90,acCor:ROXO,margem:1,palco:'tsunari',seco:1,g:GRADES.raizes,
     obj:()=>{const n=Jogo.flags[fk('nv','raizes')]||0;return n<3?`Purifique as fontes da raiz (${n} de 3)`:!F('h7E')?'Atravesse o leito seco':!F('hMf')?'Suba até a escada':'Suba até o santuário'},
     e:{A:{t:'saida',w:.9,h:2.4,dx:1.8,dz:.4,para:'bordos',em:[66,15]},1:{t:'gatilho',id:'h7rz',w:1,h:12,f:()=>H7n.raizes()},F:{t:'fogo',dz:-1.3},O:{t:'bau',id:'x8',brasa:1},a:{t:'fonte',nv:1},b:{t:'fonte',nv:2},c:{t:'fonte',nv:3},
       2:{t:'luta',luta:'h3',id:'h7a'},3:{t:'luta',luta:'h1',id:'h7b'},4:{t:'luta',luta:'h4',id:'h7c'},5:{t:'luta',luta:'h5',id:'h7d'},6:{t:'luta',luta:'h5',id:'h7f'},E:{t:'luta',luta:'hE',id:'h7E',vista:4.6,antes:()=>H7n.gasha(),depois:()=>H7n.gasha2()},
@@ -68,7 +68,7 @@ Object.assign(MAPAS,{
       for(const[x,z,e]of[[3.6,33.6,.9],[18.6,33.6,.9],[25.4,42.4,.95],[37.6,42.4,.9],[42.6,30.4,.9],[42.6,23.4,.9],[20.6,23.6,.9],[14.4,21.6,.85],[62.4,19.6,1],[49.4,24.6,.9],[62.4,12.6,.9],[49.6,40.2,.9]])if(C.t(x,z)==='.'){Cena.planta(m,'M',x,0,z,{e});C.L[Math.floor(z)][Math.floor(x)]='H'}
       for(const[x,z]of[[4.4,36.4],[18.6,39.6],[26.4,36.4],[34.4,32],[37.5,30.4],[34.4,18.8],[37.6,22.6],[21.4,16.2],[43.4,16.2],[50.6,16.2],[54.4,11.6],[57.6,11.6],[53.4,3.4],[58.6,3.4]])if(C.t(x,z)==='.'){Cena.lanternaP(m,x,z,1.6,{cor:0xd8a8ff});C.L[Math.floor(z)][Math.floor(x)]='H'}
       for(let i=0;i<3;i++)m.caixa('t_muro',56,i*.02,4.4-i*.7,3.2-i*.3,.08+i*.09,.7,{s:.7})}},
-  xicara:{nome:'Santuário do Bordo',sub:'A mesa já estava posta',musica:'bosque',chao:{a:'t_tatame',b:'t_calcada2',cor:0xc4bca4},rocha:'t_muro',rtopo:'t_folhas',rcor:0xd8b8b0,rh:1.5,mata:'MM',mataD:.3,clima:'folhas',ini:'A',passo:'pedra',palco:'tatame',seco:1,lim:[10,18,8,16],g:GRADES.xicara,
+  xicara:{nome:'Santuário do Bordo',sub:'A casa de chá da Tamamo',musica:'bosque',chao:{a:'t_tatame',b:'t_calcada2',cor:0xc4bca4},rocha:'t_muro',rtopo:'t_folhas',rcor:0xd8b8b0,rh:1.5,mata:'MM',mataD:.3,clima:'folhas',ini:'A',passo:'pedra',palco:'tatame',seco:1,lim:[10,18,8,16],g:GRADES.xicara,
     e:{A:{t:'saida',w:3,h:.8,dz:-1.4,dx:.5,para:'raizes',em:[56,4.4]},X:{t:'gatilho',id:'hB_',w:22,h:1,f:()=>H7n.tamamo()}},
     monta(m,C){const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};Cena.casa3d(m,14,6.75,9.6,'santuario');lampada(14,8,{y:2,f:.7,r:7});m.caixa('t_tabua',14,.36,12,2.6,.1,1.4,{s:.6,cor:0xb87858});for(const i of[-1,1])for(const j of[-1,1])m.caixa('t_tabua',14+i*1.1,0,12+j*.5,.14,.36,.14,{s:.8,cor:0x8a5a48});for(const x of[13,14,15]){oc(x,11.6);oc(x,12.4)}
       for(const[x,z]of[[13.3,12.2],[14.1,11.8],[14.8,12.3]])Cena.nivel(.46,k=>Cena.jarro3(k,x,z,.32,0xf0e8e0));for(const[x,z]of[[12.2,13.4],[14,13.7],[15.8,13.4]])m.caixa('t_lona',x,0,z,.9,.12,.8,{s:.6,cor:0xc83c48});

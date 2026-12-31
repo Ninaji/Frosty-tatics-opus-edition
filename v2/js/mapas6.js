@@ -9,9 +9,9 @@ Object.assign(PALCOS,{
   vigia:{ceu:'c_instante',chao:{a:'t_branco',b:'t_vaurin',cor:0x8478b8},luz:{fundo:0x1c0e48,neb:0x321a6c,ceu:0xd4ccf4,chao:0x3c3070,amb:.62,sol:0xfff0ea,solF:.3,dir:[-3,12,6],n0:24,n1:60,tinta:[1.01,.98,1.06],sombra:[.02,0,.09]},clima:'cinza',vazio:3},
 });
 Object.assign(MAPAS,{
-  camaras:{nome:'Câmaras de Eco',sub:'Embaixo de Vaurin. Nada se ouve uma vez só',musica:'vaurin',est:'r',chao:{a:'t_vaurin',b:'t_calcada',cor:0xb8ccd4},rocha:'t_vaurin',rtopo:'t_vaurin',rh:2.3,cristais:1,clima:'motas',ini:'A',passo:'pedra',palco:'vaurin',g:GRADES.camaras,
+  camaras:{nome:'Câmaras de Eco',sub:'Embaixo de Vaurin, onde todo som se repete',musica:'vaurin',est:'r',chao:{a:'t_vaurin',b:'t_calcada',cor:0xb8ccd4},rocha:'t_vaurin',rtopo:'t_vaurin',rh:2.3,cristais:1,clima:'motas',ini:'A',passo:'pedra',palco:'vaurin',g:GRADES.camaras,
     obj:()=>!Campo.aberto('a')?'Duas placas e uma pessoa só. Use o cristal que grava passos':!F('f6sin')?'Suba e repita a melodia dos três cristais':!Campo.aberto('b')?'Três placas: a caixa, o eco e você':!F('fMf')?'Siga até a Câmara Mãe':'Saia para a beira',
-    abriu:{a:function*(){yield* D('baleia','A Frosty de luz ajudou a Frosty de verdade! Eu quero uma também!',{e:'radiante'});yield* D('claudia','Uma Baleia já é o limite do orçamento.',{e:'bico'})},b:function*(){yield* D('frosty','Três pesos. Um deles nem está mais aqui.',{e:'seria'})}},
+    abriu:{a:function*(){yield* D('baleia','A Frosty de luz ajudou a Frosty-senpai! Eu quero uma Baleia de luz também!',{e:'radiante'});yield* D('claudia','Duas Baleias? E quem ia lavar tanta louça quebrada?',{e:'bico'})},b:function*(){yield* D('frosty','Funcionou. A caixa ficou em uma placa, e o eco em outra.',{e:'seria'})}},
     e:{A:{t:'saida',w:.9,h:2.4,dx:1.6,dz:.4,f:()=>H6n.volta()},1:{t:'gatilho',id:'f6in',w:1,h:12,f:()=>H6n.entra()},3:NA(3,{nome:'Mercador',f:()=>H6n.loja()}),F:{t:'fogo',dz:1.3},
       e:{t:'eco',dur:7,fica:9},u:{t:'placa',g:'a'},v:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},
       5:{t:'luta',luta:'f1',id:'f61'},6:{t:'luta',luta:'f3',id:'f63'},7:{t:'luta',luta:'f4',id:'f64'},9:{t:'luta',luta:'f2',id:'f62'},E:{t:'luta',luta:'fE',id:'f6E',vista:4.4,antes:()=>H6n.olho(),depois:()=>H6n.olho2()},
@@ -25,7 +25,7 @@ Object.assign(MAPAS,{
       const L=[];for(const[x,z,n]of[[3.4,29.4,3],[14.6,37.2,3],[30.6,38.4,3],[36.5,30.4,2],[55.4,25.4,3],[55.5,37.4,3],[37.4,20.4,3],[54.5,12.4,2],[18.4,17.6,3],[31.4,16.5,2],[3.5,19.5,3],[12.4,17.4,2],[59.5,28.5,2]])if(C.t(x,z)==='.'){for(let k=0;k<n;k++)L.push([x+(hash(x,k)-.5)*.7,-.1,z+(hash(z,k)-.5)*.5,.5+hash(x+k,z)*1.1,(hash(k,x)-.5)*.7,[0xc0fff0,0xc8b8ff,0xffffff][k%3]]);oc(x,z)}Cena.cristais(L);
       for(const[x,z,c]of[[8,31,0x70ffe0],[24,32,0x80e0ff],[45,30,0x90c0ff],[45.5,14,0xb090ff],[24,12,0x70ffe0],[8,12,0xc090ff],[61,31,0xc080ff]])Cena.luzes.push({x,y:1.7,z,cor:c,f:.85,r:8});
       for(const[x,z]of[[37.4,24.6],[41.6,24.6],[48.4,24.6],[52.6,24.6]])Cena.tocha(x,z,{cor:0x80ffe8,flip:x>45})}},
-  beira:{nome:'A Beira do Paradoxo',sub:'Vaurin, onde o chão acaba em estrelas',musica:'instante',est:'r',chao:{a:'t_branco',b:'t_vaurin',cor:0x8c80c0},vazioFora:1,fora:'o',clima:'cinza',ini:'A',passo:'pedra',palco:'beira',lim:[8,33,6,17],g:GRADES.beira,
+  beira:{nome:'A Beira do Paradoxo',sub:'Vaurin, na beira do buraco no tempo',musica:'instante',est:'r',chao:{a:'t_branco',b:'t_vaurin',cor:0x8c80c0},vazioFora:1,fora:'o',clima:'cinza',ini:'A',passo:'pedra',palco:'beira',lim:[8,33,6,17],g:GRADES.beira,
     obj:()=>F('fBf')?'':'Atravesse até o meio da laje',
     e:{A:{t:'saida',w:.9,h:1.6,dx:1.4,dz:.5,para:'camaras',em:[8,4.6]},1:{t:'gatilho',id:'f6be',w:1,h:4,f:()=>H6n.beira()},F:{t:'fogo',dz:1.2},X:{t:'gatilho',id:'fB_',w:1,h:12,f:()=>H6n.vorthrax()}},
     monta(m,C){const oc=(x,z)=>{C.L[Math.floor(z)][Math.floor(x)]='H'};for(const[x,z,h,q]of[[23.5,6.5,3.6],[33.5,6.6,3.2,1],[36.4,13.5,3.4],[21.4,16.4,2.4,1],[33.4,17.3,3.8]])if(C.t(x,z)==='.'){Cena.coluna(m,x,z,h,{quebrada:q});oc(x,z)}Cena.arco(m,28.5,5.6,5.4);
