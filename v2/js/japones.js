@@ -1874,7 +1874,7 @@ const JA={
 "Gele e quebre":"凍らせて砕く",
 "Encha os flocos para congelar: o inimigo perde uma ação para se soltar. Golpe com martelo QUEBRA o congelado, e os cacos gelam os outros.":"雪が​いっぱいに​なると​凍り、​敵は​行動を​1回失う。​槌の​印の​技で​凍った​敵を​ブレイクすると、​かけらが​ほかの​敵を​凍らせる。",
 "Luz e umbra":"光と影",
-"Aparar enche a luz, quebrar enche a umbra. Cheias, quem está na vez solta o golpe máximo dela.":"パリィで​光、​ブレイクで​影が​たまる。​両方たまると、​番の​仲間が​最大の​技を​出せる。",
+"Aparar enche a luz, quebrar enche a umbra. Cheias, quem está na vez solta o golpe máximo dela.":"パリィで​光、​ブレイクで​影が​たまる。​両方たまると、​行動中の​仲間が​最大の​技を​出せる。",
 "É do grupo todo. O golpe básico recupera 1, os outros gastam.":"全員で​使う力。​通常攻撃で​1回復し、​ほかの​技で​減る。",
 "Kanjis: KanjiVG, Ulrich Apel, CC BY-SA 3.0":"漢字：​KanjiVG、​Ulrich Apel、​CC BY-SA 3.0",
 "Treinar":"練習",
