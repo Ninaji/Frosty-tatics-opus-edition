@@ -57,7 +57,7 @@ class Filme{
   asa(dt,w){if(w)this.fa+=w*dt;else this.fa+=(Math.round(this.fa/6.2832)*6.2832-this.fa)*Math.min(1,7*dt);return w?this.fa:this.fa+.2*Math.sin(this.t*17)}
   fala(w,t){const B=this.B;B.balao=B.balao.filter(b=>b.u!==w.u);B.balao.push({u:w.u,t,k:0,d:1.15})}
   static area(P,o={}){const a=Traco.area(),k=Math.min(1.1,(a.x1-a.x0)/680,(a.y1-a.y0)/330),x=(a.x0+a.x1)/2+(UI.retrato?0:40)+(o.x||0)*k,y=(a.y0+a.y1)/2+(o.y||0)*k;return[{i:0,c:o.reto?0:1,p:P.map(([m,w])=>[x+m*k,y+w*k])}]}
-  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);UI.t(this.nome||GOLPES[this.g].nome,W/2,h*.68,{s:UI.retrato?26:28,p:800,al:'center',c:'#fff',a:this.bar});if(this.tr&&this.aj)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
+  faixas(){const X=UI.x,W=UI.W,H=UI.H,h=H*(UI.retrato?.07:.088)*easeOut(this.bar);X.fillStyle='#000';X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h+1);if(!this.B.nm10)Pix10.poe(trad(this.nome||GOLPES[this.g].nome),W/2,h*.52,2,'#c8d4ff',{a:this.bar});if(this.tr&&this.aj)UI.t(this.TX[this.tI],W/2,H-h*.32,{s:UI.retrato?26:30,p:800,al:'center',c:'#ffe2a0',max:W-30,a:this.bar})}
   *roda(acaba,passo){const B=this.B;B.banner=null;const jg={ui:()=>this.faixas(),info:()=>null};B.jogo=jg;
     try{while(this.t<acaba){const d0=(yield)||0;let k=this.ve;B.jogo=jg;
       if(!this.tr&&this.tI<this.QT.length-1&&this.t>=this.QT[this.tI+1]){this.tI++;Som.abafa(true);this.tr=B.traca(this.g,()=>({x:0,y:1.3,z:0}),this.v,{N:this.riscos(this.tI),cor:this.cores[this.tI]});this.tr.next();if(B.desenho)B.desenho.dicaK=this.dk}

@@ -1,7 +1,7 @@
 // Efeitos dos golpes: arcos, talhos, aneis e cristais em pixel, todos no mesmo programa de placa de video.
 // Tudo e desenho chapado: o rastro da arma fica no plano do boneco e o resto fica de frente para a camera. Nada deita no chao nem faz perspectiva.
 const CORFX={ // miolo, corpo, sombra
-  gelo:[0xf6ffff,0x74dcff,0x1f62e0],umbra:[0xffe9ff,0xa45cff,0x35108c],ouro:[0xfffbe2,0xffcf58,0xd4691a],fogo:[0xfff4d4,0xffa63c,0xd8452a],agua:[0xffffff,0x82e0ff,0x2f7fe6],cha:[0xfffbdc,0xffc466,0x8fb84a],carimbo:[0xffeee6,0xff7a62,0xa81e2e],siri:[0xffffe0,0xffe04a,0xd88a10],luz:[0xffffff,0xfff0b0,0xe0a840]};
+  gelo:[0xf6ffff,0x74dcff,0x1f62e0],umbra:[0xffe9ff,0xa45cff,0x35108c],ouro:[0xfffbe2,0xffcf58,0xd4691a],fogo:[0xfff4d4,0xffa63c,0xd8452a],agua:[0xffffff,0x82e0ff,0x2f7fe6],cha:[0xfffbdc,0xffc466,0x8fb84a],casco:[0xfff2dc,0xffa040,0xc8500e],siri:[0xffffe0,0xffe04a,0xd88a10],luz:[0xffffff,0xfff0b0,0xe0a840]};
 Object.assign(Gfx,{
   // o: x,y,z, r raio, a0/a1 graus (0 = direita, 90 = cima), esp grossura, cauda (fracao do arco), lua (1 = fina nas duas pontas),
   //    modo 0 arco / 1 talho reto / 2 fileira de cristais (a0 quantos, a1 altura), cor (nome ou numero), px tamanho do pixel no mundo, dur, atraso, vx/vy deslocamento na tela, cr crescimento, dir
@@ -73,7 +73,7 @@ void main(){vec2 g=floor(v*K.x),q=(g+.5)/K.x*1.16;float e,d,k;
     else if(G.anim==='rabada'){this.lua(x+.2,y+.2,z,1.5*f,'agua',{px,vx:-.9,dur:.4});this.arco({x,y:.5,z,r:1.6*f,a0:10,a1:172,cor:'agua',lua:1,esp:.5,px,dur:.44,cr:.35,vy:.5});this.risca(x,2*f,'agua');this.jorro(x,.3,z,34,1.5);this.bolhas(x,y,z,10,1.4)}
     else if(G.anim==='coice'||G.anim==='investida'){this.lua(x+.3,y,z,1.25*f,'ouro',{px,vx:-1.6,dur:.36});this.lua(x+.5,y+.25,z+.01,.9*f,'fogo',{px,vx:-1.8,dur:.34,atraso:.04});this.talho(x,y,z+.02,1.7*f,58,'ouro',{px,esp:.13});this.talho(x,y,z+.03,1.7*f,-58,'ouro',{px,esp:.13,atraso:.03});this.risca(x,1.8*f,'fogo');this.faisca(x,y,z,14+q*8,0xffd070,1.2);this.poeira(x,z,8,0xeadcc8,1.6)}
     else if(G.anim==='nota'){for(const k of[0,1]){this.arco({x,y,z,r:.72*f,a0:k?-15:15,a1:k?-168:168,cor:'siri',lua:1,esp:.5,px,dur:.34,cr:-.22,atraso:k*.02})}this.faisca(x,y,z,8+q*5,0xffe070)}
-    else if(G.anim==='veto'){this.talho(x,y,z,2*f,40,'carimbo',{px,esp:.14});this.talho(x,y,z+.02,2*f,-40,'carimbo',{px,esp:.14,atraso:.05});this.anel(x,y,z,1.2*f,'carimbo',{px});this.faisca(x,y,z,12,0xff9080)}
+    else if(G.anim==='veto'){this.talho(x,y,z,2*f,40,'casco',{px,esp:.14});this.talho(x,y,z+.02,2*f,-40,'casco',{px,esp:.14,atraso:.05});this.anel(x,y,z,1.2*f,'casco',{px});this.faisca(x,y,z,12,0xffb060)}
     else{this.talho(x,y,z,1.7*f,-4,'fogo',{px,esp:.13});this.lua(x+.35,y,z,.95*f,'ouro',{px,vx:-1.2,dur:.34});this.anel(x,y,z,.7*f,'fogo',{px,dur:.3,cr:.8});this.faisca(x,y,z,12+q*8)}},
   jorro(x,y,z,n,f=1){for(let i=0;i<n;i++){const a=rnd(.25,2.9),s=rnd(1.8,5.4)*f;this.p({x:x+rnd(-.2,.2),y,z:z+rnd(-.1,.2),vx:Math.cos(a)*s,vy:Math.sin(a)*s+.6,g:10,arr:1.1,s:rnd(.1,.28),s1:.05,cor:[0x90d8ff,0xffffff,0x4fa8f4][i%3],vida:rnd(.35,.8),tipo:'ponto',est:.06})}},
   // ---- magia de apoio: pares de arcos que sobem dos dois lados de quem recebe, e a asa de luz que o cobre ----

@@ -79,7 +79,7 @@ const INIMIGOS={
   colosso:{nome:'Colosso do Degelo',chefe:1,hp:570,atk:24,def:14,spd:78,gelo:4,sprite:'e_colosso',h:3.75,xp:90,
     at:[A('Porrete',1.15,[1.1]),A('Varredura',.7,[1],{alvo:'todos'}),A('Terremoto',1.5,[1,1.55],{alvo:'todos',carga:1})],ordem:[0,1,0,2]},
   fiandeira:{nome:'Fiandeira de Horas',hp:104,atk:19,def:8,spd:98,gelo:2,sprite:'e_fiandeira',h:1.7,xp:20,at:[A('Picada',1.05,[.8]),A('Fio do tempo',.45,[.65,.95,1.25],{atrasa:.18})]},
-  besouro:{nome:'Besouro Couraçado',hp:128,atk:22,def:12,spd:80,gelo:3,sprite:'e_besouro',h:1.6,xp:22,couro:.6,at:[A('Pinça',1.1,[.95]),A('Carga',1.3,[1.35])],dica:'A couraça segura quase tudo. Congelado, ela racha.'},
+  besouro:{nome:'Besouro Couraçado',hp:128,atk:22,def:12,spd:80,gelo:3,sprite:'e_besouro',h:1.6,xp:22,couro:.6,at:[A('Pinçada',1.1,[.95]),A('Carga',1.3,[1.35])],dica:'A couraça segura quase tudo. Congelado, ela racha.'},
   raiz:{nome:'Raiz Andante',hp:165,atk:20,def:10,spd:76,gelo:3,sprite:'e_raiz',h:2.4,xp:26,at:[A('Garras',.7,[.9,1.45]),A('Seiva violeta',0,[],{alvo:'cura',cura:.18})]},
   lamina:{nome:'Lâmina sem Nome',hp:108,atk:21,def:7,spd:132,gelo:2,sprite:'e_lamina',h:1.7,xp:24,at:[A('Corte',.95,[.6]),A('Finta',1.2,[1.3],{finta:.6}),A('Rouba-fôlego',.5,[.55,.85],{rouba:1})]},
   fada:{nome:'Sídhe de Vidro',hp:92,atk:19,def:8,spd:114,gelo:2,sprite:'e_fada',h:1.6,voa:.5,xp:24,at:[A('Lascas',.42,[.7,.95,1.2]),A('Véu de vidro',0,[],{alvo:'escudo',escudo:.3})]},

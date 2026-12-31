@@ -1626,7 +1626,7 @@ const EN={
 "Picada":"Sting",
 "Fio do tempo":"Thread of time",
 "Besouro Couraçado":"Armored Beetle",
-"Pinça":"Pincer",
+"Pinçada":"Pincer",
 "Carga":"Charge",
 "A couraça segura quase tudo. Congelado, ela racha.":"Its armor stops almost everything. Frozen, it cracks.",
 "Raiz Andante":"Walking Root",

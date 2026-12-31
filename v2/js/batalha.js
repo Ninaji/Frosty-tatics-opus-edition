@@ -43,7 +43,7 @@ const Bat={
     this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||(/^[fhi]/.test(op.luta||'')&&!op.lista?Math.max(L[1],Math.min(Jogo.nivel-2,L[1]+5)):L[1]);this.apert=UI.retrato?.58:1;
     this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed,alivio:op.alivio||0});
     
-    this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.carimbo=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
+    this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.marca=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
     this.mus=op.musica||'luta';this.selos=[];Cena.palco(op.palco);this.vis=new Map();const P=(UI.retrato?EMPE:LADOS.h)[this.b.herois.length-1];this.b.herois.forEach((u,i)=>this.poe(u,P[i]));this.entraInimigos();
     Gfx.vel=3;Gfx.foca({x:-1,y:2.3,z:0,d:19,yaw:-.16,pitch:.13,fov:30,rolo:0},1);this.on=true;Gfx.u.escuro.value=0;Som.musica(this.mus,.3,{em:MUSICAS[this.mus].volta||0});
     this.b.herois.forEach(u=>{const v=this.v(u);if(!u.vivo)return;v.x=v.hx+6;Cor.roda(anima(.55,k=>{v.x=lerp(v.hx+6,v.hx,k)},easeOut))});
@@ -145,7 +145,7 @@ const Bat={
       const DU=!!G.dupla;if(DU)yield* this.entraDupla(u,g);yield* this.chamaConselho(v);const Q=[],fim=Math.min(...AL.map(e=>this.v(e).px))-4.5,c=this.cavalo(9.5,.45,3.95),P=yield* this.traca(g,pos,v),T=DU?[P.T[0],P.T[0]+.34,P.T[1]]:P.T;this.camBase({x:.2,d:14.6,y:2.1});v.q(2);
       Cor.roda((function*(){yield* espera(Math.max(0,T[0]-.4));Som.toca('galope');Gfx.proa(c,.62);yield* c.vai(9.5,2.2,.4);yield* c.vai(2.2,.1,Math.max(.2,T[1]-T[0]));c.s.quadro(3);Som.toca('relincho');yield* anima(Math.max(.15,T[2]-T[1]-.16),k=>{c.pos(lerp(.1,.8,k),Math.sin(k*3.14)*.35)},x=>x);Som.toca('galope');Gfx.proa(c,.6,2.1);yield* c.vai(.8,fim,.42);c.some()})());
       yield* this.bate(P,(i,q)=>{Q.push(q);if(DU){Gfx.brota(cx+3,.2,14,-6,'gelo',{s:.9})}Gfx.bate(i===2?.7:.3);Gfx.onda(cx,.1,.2,{chao:1,r:i===2?6:3.4,cor:0xffb060,dur:.5});for(let k=0;k<(i===2?26:10);k++)Gfx.p({x:cx+rnd(-2.6,3),y:rnd(.1,1.6),z:rnd(-1,1.4),vx:rnd(-9,-3),vy:rnd(.5,4),g:7,s:rnd(.1,.3),cor:k%2?0xffc070:0xeaf6ff,vida:rnd(.3,.7),tipo:k%3?'risco':'floco',est:.1});if(i===2)Som.toca('impacto');acerta(i,q)});
-      if(DU){yield* espera(.3);v.q(0)}else{yield* espera(.25);const p=b.parecer(Q);this.carimba(['ADIADO','COM RESSALVAS','APROVADO'][p],['#c8b8a0','#ffc080','#8fe8a4'][p]);if(p===2)this.aviso('Parecer favorável: +1 de fôlego.',COR.bem,1.3);yield* espera(.55);v.q(0)}
+      if(DU){yield* espera(.3);v.q(0)}else{yield* espera(.25);const p=b.parecer(Q);this.ferradura(p);if(p===2)this.aviso('+1 de fôlego',COR.bem,1.3);yield* espera(.55);v.q(0)}
     }else if(G.anim==='nota'){ // o caranguejo salta e gruda
       v.q(1);this.camEm(a,{d:11.5,k:.45});const s=Boneco.bicho('caranguejo',.65,{mancha:.2});s.quadro(0);s.pos(v.px-.9,0,v.z+.2);Som.toca('pinca');const x0=v.px-.9,z0=v.z+.2,P=yield* this.traca(g,pos,v);
       Cor.roda((function*(){yield* espera(Math.max(0,P.T[0]-.44));v.q(2);s.quadro(2);yield* anima(.44,k=>{s.pos(lerp(x0,a.px+a.larg*.16,k),lerp(0,a.cy,k)+Math.sin(k*3.14)*1.7,lerp(z0,a.z+.2,k));if(s.gira)s.gira(k*7.2,27);else s.mesh.rotation.z=k*7.2},x=>x);s.some()})());
@@ -153,7 +153,7 @@ const Bat={
     }else if(G.anim==='veto'){
       v.q(3);this.camEm(a,{d:11.5,y:1.9});Som.toca('assobio');const X=a.x+a.larg*.3+1.5,c=this.cavalo(9,a.z+.35),P=yield* this.traca(g,pos,v);
       Cor.roda((function*(){yield* espera(Math.max(0,P.T[0]-.8));Som.toca('galope');yield* c.vai(9,X,.42);c.s.quadro(3);yield* anima(.26,k=>{c.pos(lerp(X,X-.35,k),k*.35)},easeOut);yield* anima(.1,k=>{c.pos(X-.35,.35*(1-k))},x=>x);c.s.quadro(4)})());
-      yield* this.bate(P,(i,q)=>{Som.toca('carimbo');Gfx.bate(.4);this.carimba('VETADO','#ff8a7a',a);acerta(i,q)});yield* espera(.45);Cor.roda((function*(){yield* c.vai(X-.35,9.5,.5,1);c.some()})());v.q(0);yield* espera(.12);
+      yield* this.bate(P,(i,q)=>{Gfx.bate(.4);this.ferradura(q,a);acerta(i,q)});yield* espera(.45);Cor.roda((function*(){yield* c.vai(X-.35,9.5,.5,1);c.some()})());v.q(0);yield* espera(.12);
     }else if(G.anim==='faxina'){
       v.q(1);this.camBase({x:0,d:14});const P=yield* this.traca(g,pos,v),T=P.T,onda=k=>{Som.toca('onda');v.q(2);Gfx.mare(v.px-1.2,-9.5,1.5+k*.35);Gfx.bolhas(v.px-1.4,.7,v.z,10,1.3);for(let i=0;i<64;i++)Gfx.p({x:v.px-.8+rnd(0,1.2),y:rnd(.05,1.5),z:rnd(-2.2,2.2),vx:rnd(-15,-9),vy:rnd(0,2.4),g:4,s:rnd(.16,.42),s1:.1,cor:[0x8fd8ff,0xffffff,0x4aa0f0][i%3],a:.85,vida:rnd(.4,.7),tipo:i%4?'ponto':'anel',est:.04});for(let i=0;i<5;i++)Gfx.onda(v.px-1.2-i*1.5,.07,.4-i%2,{chao:1,r:1.7,cor:0x70c8ff,dur:.5,atraso:i*.05})};
       Cor.roda((function*(){yield* espera(T[0]-.12);onda(0);yield* espera(.3);v.q(1);yield* espera(Math.max(.05,T[1]-T[0]-.3));onda(1)})());
@@ -180,7 +180,7 @@ const Bat={
   *chamaConselho(v){v.q(3);this.camEm(v,{d:8.6,k:1,y:1.7,vel:8});Som.toca('assobio');yield* espera(.5);Som.toca('relincho');if(!this.viuCav||!Jogo.cfg.rapido){this.cut={k:0,im:'i_investida',t:'Conselho!',c1:'#ffb060',c2:'#ffffff',fx:.36,fy:.42};this.viuCav=1;yield* anima(1.05,k=>{this.cut.k=k},x=>x);this.cut=null}this.clarao(1,.85,.6,.7)},
   // as duas se encontram antes do golpe em dupla
   *entraDupla(u,g){const p=this.b.par(u,g);if(!p)return;const v=this.v(u),w=this.v(p),x0=w.x,z0=w.z;Som.toca('luz');this.camBase({x:3,d:10.4,yaw:.08});yield* anima(.22,k=>{w.x=lerp(x0,v.x+.95,k);w.z=lerp(z0,v.z-.35,k)});v.q(3);w.q(3);Gfx.onda((v.x+w.x)/2,1.3,v.z+.2,{r:2.6,cor:0xfff0c0});for(let i=0;i<20;i++)Gfx.p({x:(v.x+w.x)/2+rnd(-1,1),y:.1,z:v.z+rnd(-.2,.4),vy:rnd(1,3.4),s:rnd(.1,.28),cor:i%2?0x9fe4ff:0xffc870,vida:.8,tipo:'brilho'});this.palavra={t:'EM DUPLA!',k:0};yield* espera(.5);Cor.roda((function*(){yield* espera(1.4);w.q(2);yield* espera(.5);w.q(0);const x1=w.x,z1=w.z;yield* anima(.3,k=>{w.x=lerp(x1,w.hx,k);w.z=lerp(z1,w.hz,k)});w.x=w.hx;w.z=w.hz})())},
-  carimba(t,c,v){this.carimbo={t,c,k:0,v};Som.toca('carimbo')},
+  ferradura(n,v){this.marca={n:clamp(Math.round(n),0,2),k:0,v};Som.toca('casco',{tom:.55,vol:1});Som.toca('batida',{tom:n>1.5?1.25:.9,vol:n>.5?.7:.35})},
   // ---------- frases curtas ----------
   bordao(u,ev,op={}){if(u.lado!=='h'||!u.vivo||this.op.mudo)return;const L=BORDOES[u.id]&&BORDOES[u.id][ev];if(!L)return;if(!op.sempre&&(this.falaT>0||Math.random()>(op.p||.55)))return;const ab=u.id==='baleia'&&Jogo.flags.fB,F=L.filter(f=>typeof f==='string'||(f[1]==='depois'?ab:!ab));if(!F.length)return;const n=this.ulF===undefined?0:this.ulF;let f=F[Math.random()*F.length|0];if(f===n&&F.length>1)f=F[(F.indexOf(f)+1)%F.length];this.ulF=f;const t=typeof f==='string'?f:f[0];this.falaT=5.5;this.balao=this.balao.filter(b=>b.u!==u);this.balao.push({u,t,k:0,d:1.5+t.length*.035})},
   // rastro e gelo tambem compilam programa: aparecem uma vez, invisiveis, no quadro de entrada
@@ -299,7 +299,7 @@ const Bat={
     this.combo=this.menu?0:this.combo;
     for(const n of this.nums)n.k+=dt;this.nums=this.nums.filter(n=>n.k<n.d);for(const a of this.avisos.slice(0,1))a.k+=dt;this.avisos=this.avisos.filter(a=>a.k<a.d);
     if(this.palavra&&!this.grito&&(this.palavra.k+=dt)>.9)this.palavra=null;if(this.somaT&&(this.somaT.k+=dt)>1.2)this.somaT=null;
-    this.falaT-=dt;if(!(this.desenho&&this.desenho.fase!=='some'))for(const b of this.balao)b.k+=dt;this.balao=this.balao.filter(b=>b.k<b.d);if(this.carimbo&&(this.carimbo.k+=dt)>1.15)this.carimbo=null;
+    this.falaT-=dt;if(!(this.desenho&&this.desenho.fase!=='some'))for(const b of this.balao)b.k+=dt;this.balao=this.balao.filter(b=>b.k<b.d);if(this.marca&&(this.marca.k+=dt)>1.15)this.marca=null;
     Gfx.u.croma.value*=Math.exp(-6*dt);
   },
   pt(x,y,z){return Gfx.projeta(x,y,z)},

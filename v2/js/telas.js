@@ -1,7 +1,7 @@
 // Telas: dialogo, fogueira, menu, titulo, opcoes, final e o modo Ecos sem Fim.
 Hist.ui=function(){
   const X=UI.x,W=UI.W,H=UI.H,R=UI.retrato;
-  if(this.im){const i=this.im;i.k+=UI.dt;const im=Gfx.imgs[i.n],z=Math.max(W/im.width,H/im.height)*(1.04+Math.min(i.k,14)*(i.o.lento?.004:.008)),iw=im.width*z,ih=im.height*z;X.globalAlpha=i.a;X.fillStyle='#070a1c';X.fillRect(0,0,W,H);const F=R?{i_vorth2:.22,i_caixao:.6,i_skjoldrun:[.3,.76],i_espada:[.235,.74],i_cha:[.22,.78]}[i.n]||.5:.5,fx=F.length?lerp(F[0],F[1],(k=>k*k*(3-2*k))(clamp((i.k-1.5)/9,0,1))):F;X.drawImage(im,clamp(W/2-iw*fx,W-iw,0),(H-ih)*(i.n==='i_espada'?.12:.5),iw,ih);if(i.o.roxo){X.fillStyle='rgba(110,20,160,.42)';X.fillRect(0,0,W,H)}X.globalAlpha=1}
+  if(this.im){const i=this.im;i.k+=UI.dt;const im=Gfx.imgs[i.n],z=Math.max(W/im.width,H/im.height)*(1.04+Math.min(i.k,14)*(i.o.lento?.004:.008)),iw=im.width*z,ih=im.height*z;X.globalAlpha=i.a;X.fillStyle='#070a1c';X.fillRect(0,0,W,H);const F=R?{i_vorth2:.22,i_caixao:.6,i_skjoldrun:[.3,.76],i_espada:[.235,.74],i_cha:.5}[i.n]||.5:.5,fx=F.length?lerp(F[0],F[1],(k=>k*k*(3-2*k))(clamp((i.k-1.5)/9,0,1))):i.n==='i_cha'&&R?lerp(lerp(.5,.23,(k=>k*k*(3-2*k))(clamp((i.k-6)/4,0,1))),.78,(k=>k*k*(3-2*k))(clamp((i.k-11.5)/6,0,1))):F;X.drawImage(im,clamp(W/2-iw*fx,W-iw,0),(H-ih)*(i.n==='i_espada'?.12:.5),iw,ih);if(i.o.roxo){X.fillStyle='rgba(110,20,160,.42)';X.fillRect(0,0,W,H)}X.globalAlpha=1}
   if(this.preto>0){X.fillStyle=`rgba(3,4,14,${this.preto})`;X.fillRect(0,0,W,H)}
   if(this.nt)this.narraUI(this.nt,R);
   if(this.cx)this.falaUI(this.cx,R);
