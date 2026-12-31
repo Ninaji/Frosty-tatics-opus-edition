@@ -4,7 +4,10 @@ const Hist={
   roda:false,cx:null,im:null,preto:0,
   vai(f){if(this.roda)return;this.roda=true;this.pula=false;Cor.roda((function*(){yield* f();Hist.roda=false;Hist.pula=false;Hist.cx=null;Campo.camO=null})())},
   // ---- fala ----
-  *diz(q,t,o={}){if(this.pula&&!o.fica)return;t=trad(t);const c=this.cx={q,t,k:0,o,nome:o.nome||NOMES[q]||''};let bl=0;const v={frosty:1.15,claudia:1.12,baleia:1.28,cavalo:.55,rodape:1.9,nyx1:.95,nyx2:.72,nyx3:1,lia:1.5,abel:.7,brasa:.85,odalia:.9,vaelroot:.6,arauto:.5,vorthrax:.4}[q]||1,vel=Jogo.cfg.rapido?140:58;
+  // quem ainda nao entrou no grupo nao fala fora da cena em que e apresentado (o.nome ou Hist.apres)
+  ausente(q,o={}){const d={claudia:'claudia',cavalo:'claudia',rodape:'claudia',baleia:'baleia'}[q];return!!d&&!o.nome&&!this.apres&&!Jogo.heroi(d)},
+  *apresenta(g){this.apres=1;try{yield* g}finally{this.apres=0}},
+  *diz(q,t,o={}){if(this.pula&&!o.fica||this.ausente(q,o))return;t=trad(t);const c=this.cx={q,t,k:0,o,nome:o.nome||NOMES[q]||''};let bl=0;const v={frosty:1.15,claudia:1.12,baleia:1.28,cavalo:.55,rodape:1.9,nyx1:.95,nyx2:.72,nyx3:1,lia:1.5,abel:.7,brasa:.85,odalia:.9,vaelroot:.6,arauto:.5,vorthrax:.4}[q]||1,vel=Jogo.cfg.rapido?140:58;
     while(1){const dt=(yield)||0;const n0=Math.floor(c.k);c.k=Math.min(t.length,c.k+dt*vel);if(Math.floor(c.k)>n0&&(bl-=1)<=0&&/[a-zà-ú]/i.test(t[n0]||'')){bl=3;Som.toca('fala',{tom:v,vol:.3,varia:.12})}
       if(this.pula)break;if(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)||Bat.robo){if(c.k<t.length&&!Bat.robo)c.k=t.length;else{Som.toca('mover',{vol:.4});break}}}
     this.cx=null},
@@ -34,7 +37,9 @@ const Hist={
   *ganha(e){return yield* this.op(()=>this.ganha_(e))},
   *ganha_(e){const L=[];if(e.estil){Jogo.estil+=e.estil;L.push(['estil',`${e.estil} estilhaços`,'Servem para forjar as armas na fogueira.'])}for(const k of['pocao','brasa','cha'])if(e[k]){Jogo.max_[k]+=e[k];Jogo.itens[k]+=e[k];L.push([k,`${ITENS[k].nome} +${e[k]}`,'Você carrega mais um. Volta cheio em toda fogueira.'])}if(e.runa){Jogo.runas.push(e.runa);L.push(['runa','Glifo achado: '+RUNAS[e.runa].nome,RUNAS[e.runa].desc])}
     for(const l of L){Som.toca('ganha');this.pr={l,k:0};let k=0;while(1){k+=(yield)||0;this.pr.k=k;if(Bat.robo||k>.4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}this.pr=null}
-    if(e.runa&&!Jogo.flags.dicaRuna){Jogo.flags.dicaRuna=1;yield* this.diz('frosty','Uma runa gravada na pedra. É um glifo que alguém escreveu antes de mim. Este eu copio de graça.',{e:'leve'});yield* this.diz('claudia','Você acabou de desenhar isso em si mesma?',{e:'severa'});yield* this.diz('frosty','E posso desenhar na sua lança também. Duas por arma, pelo menu.')}Jogo.grava()},
+    const jaR=Jogo.flags.dicaRuna,cl=Jogo.heroi('claudia');if(e.runa&&!jaR){Jogo.flags.dicaRuna=cl?1:2;yield* this.diz('frosty','Uma runa gravada na pedra. É um glifo que alguém escreveu antes de mim. Este eu copio de graça.',{e:'leve'});if(!cl)yield* this.diz('frosty','Cabem duas na minha espada. É só abrir o menu.')}
+    // a parte da lança espera a Claudia estar junto
+    if(e.runa&&cl&&jaR!==1){Jogo.flags.dicaRuna=1;yield* this.diz('claudia','Você acabou de desenhar isso em si mesma?',{e:'severa'});yield* this.diz('frosty','E posso desenhar na sua lança também. Duas por arma, pelo menu.')}Jogo.grava()},
   // os dois glifos que so a forma final acende. quem ja tinha passado da fuga ve ao carregar
   *formaNova(){const f=Jogo.flags;if(!f.luz||!f.fBf||f.viuLuz)return;for(const k of['asa','chifre']){Som.toca('ganha');Som.toca('luz',{vol:.5});this.pr={l:['runa','Glifo aceso: '+GLIFOS[k].nome,GLIFOS[k].luz,k],k:0};let t=0;while(1){t+=(yield)||0;this.pr.k=t;if(Bat.robo||t>.4&&(In.come('ok')||In.ptr.click&&!(In.ptr.click=false)))break}this.pr=null}f.viuLuz=1;Jogo.grava()},
   // primeiro traco: a arvore se apresenta

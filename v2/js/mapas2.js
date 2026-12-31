@@ -39,7 +39,7 @@ Object.assign(MAPAS,{
      1:{t:'saida',w:1.8,h:.7,quieta:0,para:'guilda',em:'A'},
      O:NV(2,{nome:'Dona Odália, casa de chá',f:()=>V.odalia()}),2:NA(2,{nome:'Tibério, ferreiro',f:()=>V.tiberio()}),3:NA(3,{nome:'Mercador',flip:1,f:()=>V.mercador()}),
      4:NV(3,{h:1.3,nome:'Lia',se:()=>!F('fB'),f:()=>V.lia()}),5:NA(1,{nome:'Capitã Brega',f:()=>V.brega()}),7:NV(0,{nome:'Abel, chefe do correio',f:()=>V.abel()}),8:NA3(6,{nome:'Arquivista',f:()=>V.arquivista()}),9:NA3(5,{nome:'Barqueiro',flip:1,f:()=>V.barqueiro()}),
-     N:{t:'npc',heroi:'baleia',dir:0,nome:'Moça do esfregão',se:()=>cap()===2&&!F('baleia'),f:()=>H2n.baleia()},
+     N:{t:'npc',heroi:'baleia',dir:0,nome:'Moça do esfregão',se:()=>cap()===2&&!F('baleia'),f:()=>Hist.apresenta(H2n.baleia())},
      G:{t:'saida',w:1,h:1,quieta:0,se:()=>F('baleia'),f:()=>V.bueiro()},
      F:{t:'fogo',dz:1.3},S:{t:'saida',w:1,h:1.6,f:()=>V.leste()}},
    monta(m,C){Cena.casa3d(m,8,7.75,6.6,'guilda');Cena.casa3d(m,18.5,7.75,6.2,'sobrado');Cena.casa3d(m,30,7.75,6.8,'forja');Cena.casa3d(m,43.5,7.75,6.2,'sobrado',{flip:1,cor:0xffe0d0});Cena.torre3d(m,54.6,7.7,3.6);
@@ -55,7 +55,7 @@ Object.assign(MAPAS,{
   // ================= capitulo 1 =================
   docas:{nome:'Docas do Grande Rio',sub:'Velaryn, lado leste',musica:'bosque',seco:1,chao:{a:'t_tabua',b:'t_calcada2',cor:0xb0a4b0,ea:.3},ini:'A',passo:'pedra',agua:0x24589a,rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.5,rcor:0xa88a80,palco:'cais',
    obj:()=>!Jogo.flags['ab:docas:a']?'Atravesse as docas. Congele o canal':!Jogo.flags['ab:docas:b']?'Ache a alavanca do armazém':'Entre no armazém',
-   abriu:{a:function*(){yield* D('claudia','Abriu! Eu sabia que era só empurrar com convicção.',{e:'altiva'})},b:function*(){yield* D('frosty','O armazém destravou. Vamos cobrar o recibo.',{e:'seria'})}},
+   abriu:{a:function*(){if(Jogo.heroi('claudia'))yield* D('claudia','Abriu! Eu sabia que era só empurrar com convicção.',{e:'altiva'});else yield* D('frosty','Abriu. O guindaste está em greve, a física não.',{e:'leve'})},b:function*(){yield* D('frosty','O armazém destravou. Vamos cobrar o recibo.',{e:'seria'})}},
    g:['################################################',
       '################################################',
       '################...............#################',
@@ -95,7 +95,7 @@ Object.assign(MAPAS,{
      barco(m,15,20.2,3.6,1);C.poeEnt({t:'saida',w:1.8,h:.8,para:'armazem',em:'A'},44,9.3,'§')}},
   armazem:{nome:'Armazém Sete',sub:'A porta que ninguém devia abrir',musica:'bosque',chao:{a:'t_tabua',b:'t_tabua',cor:0xb09080,ea:.3},ini:'A',passo:'pedra',rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.8,rcor:0x907068,palco:'cais',lim:[8,16,4,10],
    g:['########################','########################','###HHHH........HHHHHH###','###HHH...........HHHH###','###H...............HH###','###........X.........###','###..................###','###..................###','###..................###','###H................H###','###HH..............HH###','###HHH............HHH###','###HHHH....A....HHHHH###','########################','########################'],
-   e:{A:{t:'saida',w:2,h:.6,dz:-1.4,para:'docas',em:[44,11.2]},X:{t:'gatilho',id:'aB_',w:18,h:2,f:()=>H1n.garras()}},
+   e:{A:{t:'saida',w:2,h:.6,dz:-1.4,para:'docas',em:[44,11.2]},X:{t:'gatilho',id:'aB_',w:18,h:2,f:()=>Hist.apresenta(H1n.garras())}},
    monta(m,C){for(let z=2;z<13;z++)for(let x=3;x<21;x++)if(C.L[z][x]==='H'){const n=1+(hash(x,z,3)*2.4|0);for(let i=0;i<n;i++)hash(x,z,7)<.7?Cena.caixote(m,x+.5,i*.92,z+.5):i||Cena.barril(m,x+.5,z+.5,1.15)}for(const x of[7.4,13.9])Cena.tocha(x,2.3);lampada(11.5,6,{y:2.4,f:1,r:9})}},
   // ================= capitulo 2 =================
   esgoto:{nome:'Galerias de Velaryn',sub:'O que a cidade não quer ver',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0xb0bca8,ea:.3},ini:'A',passo:'pedra',agua:0x3a7a4a,rocha:'t_tijolo',rtopo:'t_rocha',reta:1,rh:2.4,rcor:0x90a08c,palco:'esgoto',

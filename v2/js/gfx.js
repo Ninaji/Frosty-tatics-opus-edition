@@ -179,6 +179,6 @@ Object.assign(Gfx,{
   // ---- receitas de efeito ----
   neveFina(x,y,z,n,cor=0xcfeeff,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=rnd(.6,3.4)*f;this.p({x,y,z,vx:Math.cos(a)*v,vy:Math.sin(a)*v+.6,vz:rnd(-.6,1.2),g:1.6,arr:2.4,s:rnd(.12,.34),s1:.02,cor,vida:rnd(.5,1.1),tipo:Math.random()<.6?'floco':'brilho',vr:rnd(-4,4)})}},
   faisca(x,y,z,n,cor=0xffd890,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=rnd(3,10)*f;this.p({x,y,z,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:rnd(-1,2),g:9,arr:3.2,s:rnd(.05,.12),s1:.01,cor,vida:rnd(.22,.5),tipo:'risco',est:.45})}},
-  poeira(x,z,n,cor=0xdfe9f5,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3;this.p({x:x+Math.cos(a)*.2,y:.12,z:z+Math.sin(a)*.15,vx:Math.cos(a)*rnd(.5,2)*f,vy:rnd(.2,.8),vz:Math.sin(a)*rnd(.2,1)*f,arr:3,s:rnd(.2,.45),s1:rnd(.5,.9),cor,a:.4,vida:rnd(.4,.8),tipo:'fumaca',normal:1})}},
+  poeira(x,z,n,cor=0xdfe9f5,f=1){const y0=typeof Campo!=='undefined'&&Campo.on&&Campo.chao0?Campo.chao0(x,z):0;for(let i=0;i<n;i++){const a=Math.random()*6.3;this.p({x:x+Math.cos(a)*.2,y:y0+.12,z:z+Math.sin(a)*.15,vx:Math.cos(a)*rnd(.5,2)*f,vy:rnd(.2,.8),vz:Math.sin(a)*rnd(.2,1)*f,arr:3,s:rnd(.2,.45),s1:rnd(.5,.9),cor,a:.4,vida:rnd(.4,.8),tipo:'fumaca',normal:1})}},
   penas(x,y,z,n,branca,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3;this.p({x:x+rnd(-.5,.5),y:y+rnd(-.4,.6),z:z+.1,vx:Math.cos(a)*rnd(.5,2.6)*f,vy:rnd(.4,3)*f,vz:rnd(0,.8),g:1.1,arr:1.8,ond:1,s:rnd(.2,.36),s1:.12,cor:branca?0xffffff:0x2a1c4a,a:.95,vida:rnd(.9,1.8),tipo:'pena',vr:rnd(-3,3),normal:1});}},
 });

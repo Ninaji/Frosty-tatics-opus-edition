@@ -1846,6 +1846,8 @@ const EN={
 "Servem para forjar as armas na fogueira.":"Used to forge your weapons at a campfire.",
 "Você carrega mais um. Volta cheio em toda fogueira.":"You can carry one more. Refilled at every campfire.",
 "Uma runa gravada na pedra. É um glifo que alguém escreveu antes de mim. Este eu copio de graça.":"A rune carved in the stone. Someone wrote this glyph before me. This one I can copy for free.",
+"Cabem duas na minha espada. É só abrir o menu.":"Two fit on my sword. Just open the menu.",
+"Abriu. O guindaste está em greve, a física não.":"It opened. The crane is on strike. Physics is not.",
 "Você acabou de desenhar isso em si mesma?":"Did you just draw that on yourself?",
 "E posso desenhar na sua lança também. Duas por arma, pelo menu.":"I can draw on your lance as well. Two per weapon, from the menu.",
 "Espera. Está coçando.":"Wait. It itches.",
