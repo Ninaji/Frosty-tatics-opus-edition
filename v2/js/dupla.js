@@ -13,12 +13,12 @@ Object.assign(Bat,{
     const casco=(x,q,v=0)=>{for(let i=0;i<q;i++)Gfx.p({x:x+rnd(-.9,1.3),y:rnd(.03,.25),z:Z+rnd(-.5,.3),vx:v*rnd(.3,.75)+rnd(-.4,1),vy:rnd(.5,2.6),g:7,s:rnd(.1,.3),s1:.05,cor:i%4?te:0xffffff,a:.9,vida:rnd(.25,.55),tipo:i%3?'ponto':'fumaca',normal:1})};
     try{yield* f.roda(T.acaba,(t,dt,d0)=>{const cor=t>=T.vai;fas+=dt*(cor&&t<T.volta?13.5:10.5);
         faz('g',T.cav,()=>{Som.toca('galope');Gfx.vel=5});
-        faz('pega',T.pega,()=>{ver(C,false);ver(F,false);Som.toca('passo');this.para(.05);f.fala(C,'Pela gola NÃO!');mo.chute('cab cc sai',160);Gfx.vel=7;Gfx.foca({x:XC-.1,y:1.75,z:.3,d:R?11:8.4,yaw:.05,pitch:.13})});
+        faz('pega',T.pega,()=>{ver(C,false);ver(F,false);Som.toca('passo');this.para(.05);f.fala(C,'Pela gola não!');mo.chute('cab cc sai',160);Gfx.vel=7;Gfx.foca({x:XC-.1,y:1.75,z:.3,d:R?11:8.4,yaw:.05,pitch:.13})});
         faz('sobe',T.sobe,()=>{Som.toca('vento',{tom:1.2});Gfx.poeira(XF-.9,Z,10,te,1.5);Gfx.penas(XF,1.8,Z,8,formaLuz());mo.chute('cab sai',-150)});
         faz('arma',T.arma-.2,()=>{cam({x:.9,d:13.2,y:2.1});Gfx.vel=4});
         faz('joga',T.joga,()=>{Som.toca('vento');Som.toca('corte',{vol:.5});f.fala(F,'Voa!');Gfx.bate(.16);this.para(.05);mo.chute('cab',-260);mo.chute('sai',180);Gfx.lua(XF-1.2,2.7,Z+.2,1.1,'gelo',{vx:-2.6,esp:.3,dur:.4})});
         faz('senta',T.senta,()=>{Som.toca('pancada',{vol:.8});Gfx.bate(.24+.2*n[0]);this.para(.07);casco(HX,16);Gfx.poeira(HX,Z,14,te,2);Gfx.onda(HX,.2,Z,{chao:1,r:1.6+1.8*n[0],cor:0xffc070,dur:.45});mo.chute('ca2 sa2 fi2',230)});
-        faz('emp',T.emp,()=>{Som.toca('relincho');f.fala(C,'Conselho, INVESTIDA!');mo.chute('ca2',140);mo.chute('sa2',-90)});
+        faz('emp',T.emp,()=>{Som.toca('relincho');f.fala(C,'Chefe, INVESTIDA!');mo.chute('ca2',140);mo.chute('sa2',-90)});
         faz('vai',T.vai,()=>{Som.toca('galope');Som.toca('vento',{tom:.8});f.dx=K0.DX;K0.entra();casco(HX+f.dx,22,6);for(const w of VJ)w.x=w.hx+f.dx;Object.assign(Gfx.g,{x:-.3*ap+f.dx,y:1.8,z:.3,d:R?12.4:10.4,yaw:.07,pitch:.15});Gfx.vel=2.6;mo.chute('ca2 fi2',200)});
         faz('mer',T.mer,()=>Som.toca('vento',{tom:1.1}));
         const x1=cavx(),dx=f.dx,cab=mo.q('cab',t<T.joga?6*s(t*6):-6,dt),sai=mo.q('sai',4*s(t*5+1),dt,90,7),cc=mo.q('cc',-10*K(T.sobe,T.sobe+.2)*(1-K(T.arma,T.joga)),dt,60,5),ca2=mo.q('ca2',cor?-10+7*s(t*13):3*s(t*4),dt,70,6),sa2=mo.q('sa2',cor?-6+4*s(t*15+1):0,dt,90,7),fi2=mo.q('fi2',cor?-14+12*s(t*17):0,dt,60,5);

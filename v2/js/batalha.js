@@ -177,7 +177,7 @@ const Bat={
   // ---------- o cavalo ----------
   cavalo(x,z,h=2.358){const s=Boneco.bicho('cavalo',h,{mancha:1.1});s.pos(x,0,z);return{s,x,z,pos(x,y){this.x=x;s.pos(x,y,z)},some(){s.some()},
     *vai(a,b,d,volta){s.flip=b>a;let n=0;yield* anima(d,k=>{const p=(k*d*11)%3;s.quadro(p|0);this.pos(lerp(a,b,k),Math.abs(Math.sin(k*d*17))*.13);if(++n%3===0)Gfx.poeira(this.x+.6,z,2,0xeef4ff,1.4)},x=>x);s.flip=false;s.quadro(4)}}},
-  *chamaConselho(v){v.q(3);this.camEm(v,{d:8.6,k:1,y:1.7,vel:8});Som.toca('assobio');yield* espera(.5);Som.toca('relincho');if(!this.viuCav||!Jogo.cfg.rapido){this.cut={k:0,im:'i_investida',t:'Conselho!',c1:'#ffb060',c2:'#ffffff',fx:.36,fy:.42};this.viuCav=1;yield* anima(1.05,k=>{this.cut.k=k},x=>x);this.cut=null}this.clarao(1,.85,.6,.7)},
+  *chamaConselho(v){v.q(3);this.camEm(v,{d:8.6,k:1,y:1.7,vel:8});Som.toca('assobio');yield* espera(.5);Som.toca('relincho');if(!this.viuCav||!Jogo.cfg.rapido){this.cut={k:0,im:'i_investida',t:'Chefe!',c1:'#ffb060',c2:'#ffffff',fx:.36,fy:.42};this.viuCav=1;yield* anima(1.05,k=>{this.cut.k=k},x=>x);this.cut=null}this.clarao(1,.85,.6,.7)},
   // as duas se encontram antes do golpe em dupla
   *entraDupla(u,g){const p=this.b.par(u,g);if(!p)return;const v=this.v(u),w=this.v(p),x0=w.x,z0=w.z;Som.toca('luz');this.camBase({x:3,d:10.4,yaw:.08});yield* anima(.22,k=>{w.x=lerp(x0,v.x+.95,k);w.z=lerp(z0,v.z-.35,k)});v.q(3);w.q(3);Gfx.onda((v.x+w.x)/2,1.3,v.z+.2,{r:2.6,cor:0xfff0c0});for(let i=0;i<20;i++)Gfx.p({x:(v.x+w.x)/2+rnd(-1,1),y:.1,z:v.z+rnd(-.2,.4),vy:rnd(1,3.4),s:rnd(.1,.28),cor:i%2?0x9fe4ff:0xffc870,vida:.8,tipo:'brilho'});this.palavra={t:'EM DUPLA!',k:0};yield* espera(.5);Cor.roda((function*(){yield* espera(1.4);w.q(2);yield* espera(.5);w.q(0);const x1=w.x,z1=w.z;yield* anima(.3,k=>{w.x=lerp(x1,w.hx,k);w.z=lerp(z1,w.hz,k)});w.x=w.hx;w.z=w.hz})())},
   ferradura(n,v){this.marca={n:clamp(Math.round(n),0,2),k:0,v};Som.toca('casco',{tom:.55,vol:1});Som.toca('batida',{tom:n>1.5?1.25:.9,vol:n>.5?.7:.35})},
@@ -212,7 +212,7 @@ const Bat={
       case'orgulho':v.forcaV=1;break;
       case'molhou':this.num(v,'Molhado',{s:28,c:'#8fd8ff'});for(let i=0;i<10;i++)Gfx.p({x:x+rnd(-.5,.5),y:y+rnd(0,.8),z,vy:-.5,g:5,s:.16,cor:0x90d8ff,vida:.6,tipo:'ponto'});break;
       case'lavou':this.num(v,'Escudo lavado!',{s:30,c:'#a8e4ff',d:1.3});Gfx.onda(x,y,z,{cor:0x90d8ff,r:2});break;
-      case'grudou':v.gruda();this.num(v,'O Rodapé grudou',{s:28,c:'#ffe070',d:1.2});break;
+      case'grudou':v.gruda();this.num(v,'O Pinça grudou',{s:28,c:'#ffe070',d:1.2});break;
       case'belisca':if(v.siri)v.siri.pulo=1;this.num(v,'clac',{s:30,c:'#ffe070',vx:.3});Gfx.faisca(x+.3,y+.2,z,5,0xffe070);Som.toca('pinca',{vol:.8});break;
       case'vetou':this.num(v,'Golpe cancelado!',{s:32,c:'#ffb0a0',d:1.5});Gfx.onda(x,y,z,{cor:0xff8060,r:2.6});break;
       case'avancou':this.num(v,'Agora!',{s:30,c:'#c8f4ff'});Gfx.onda(x,y,z,{cor:0xc8f4ff,r:1.8});break;

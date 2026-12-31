@@ -55,7 +55,7 @@ Object.assign(MAPAS,{
   // ================= capitulo 1 =================
   docas:{nome:'Docas do Grande Rio',sub:'Velaryn, lado leste',musica:'bosque',seco:1,chao:{a:'t_tabua',b:'t_calcada2',cor:0xb0a4b0,ea:.3},ini:'A',passo:'pedra',agua:0x24589a,rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.5,rcor:0xa88a80,palco:'cais',
    obj:()=>!Jogo.flags['ab:docas:a']?'Atravesse as docas. Congele o canal':!Jogo.flags['ab:docas:b']?'Ache a alavanca do armazém':'Entre no armazém',
-   abriu:{a:function*(){if(Jogo.heroi('claudia'))yield* D('claudia','Abriu! Eu sabia que era só empurrar com convicção.',{e:'altiva'});else yield* D('frosty','Abriu. O guindaste está em greve, a física não.',{e:'leve'})},b:function*(){yield* D('frosty','O armazém destravou. Vamos cobrar o recibo.',{e:'seria'})}},
+   abriu:{a:function*(){if(Jogo.heroi('claudia'))yield* D('claudia','Abriu! Eu sabia que era só empurrar com convicção.',{e:'altiva'});else yield* D('frosty','Abriu. As duas placas seguram o portão.',{e:'leve'})},b:function*(){yield* D('frosty','O armazém destravou. O recibo deve estar lá dentro.',{e:'seria'})}},
    g:['################################################',
       '################################################',
       '################...............#################',
@@ -93,12 +93,12 @@ Object.assign(MAPAS,{
    sob:{},monta(m,C){for(const x of[17.6,28.2])Cena.tocha(x,2.4);Cena.tocha(4,12.5);Cena.tocha(29.6,10.5);Cena.tocha(35.6,10.5);Cena.tocha(46.2,10.5,{flip:1});Cena.planta(m,'s',26.5,0,19.7,{e:.8});
      for(const[x,z,s]of[[12.6,12.6,1],[13.3,12.4,.9],[12.9,13.2,1],[30.3,10.6,1],[29.6,21.6,1.05],[30.3,21.2,1],[45.8,21.5,1],[2.7,21.6,1],[3.4,21.3,.9]]){Cena.barril(m,x,z,s);C.L[Math.floor(z)][Math.floor(x)]='H'}for(const[x,y,z]of[[29.5,0,2.5],[30.5,0,2.5],[30,.92,2.5],[16.5,0,2.5],[16.5,0,26.5]]){Cena.caixote(m,x,y,z);C.L[Math.floor(z)][Math.floor(x)]='H'}
      barco(m,15,20.2,3.6,1);C.poeEnt({t:'saida',w:1.8,h:.8,para:'armazem',em:'A'},44,9.3,'§')}},
-  armazem:{nome:'Armazém Sete',sub:'A porta que ninguém devia abrir',musica:'bosque',chao:{a:'t_tabua',b:'t_tabua',cor:0xb09080,ea:.3},ini:'A',passo:'pedra',rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.8,rcor:0x907068,palco:'cais',lim:[8,16,4,10],
+  armazem:{nome:'Armazém Sete',sub:'O depósito das docas',musica:'bosque',chao:{a:'t_tabua',b:'t_tabua',cor:0xb09080,ea:.3},ini:'A',passo:'pedra',rocha:'t_tabua',rtopo:'t_kawara',reta:1,rh:2.8,rcor:0x907068,palco:'cais',lim:[8,16,4,10],
    g:['########################','########################','###HHHH........HHHHHH###','###HHH...........HHHH###','###H...............HH###','###........X.........###','###..................###','###..................###','###..................###','###H................H###','###HH..............HH###','###HHH............HHH###','###HHHH....A....HHHHH###','########################','########################'],
    e:{A:{t:'saida',w:2,h:.6,dz:-1.4,para:'docas',em:[44,11.2]},X:{t:'gatilho',id:'aB_',w:18,h:2,f:()=>Hist.apresenta(H1n.garras())}},
    monta(m,C){for(let z=2;z<13;z++)for(let x=3;x<21;x++)if(C.L[z][x]==='H'){const n=1+(hash(x,z,3)*2.4|0);for(let i=0;i<n;i++)hash(x,z,7)<.7?Cena.caixote(m,x+.5,i*.92,z+.5):i||Cena.barril(m,x+.5,z+.5,1.15)}for(const x of[7.4,13.9])Cena.tocha(x,2.3);lampada(11.5,6,{y:2.4,f:1,r:9})}},
   // ================= capitulo 2 =================
-  esgoto:{nome:'Galerias de Velaryn',sub:'O que a cidade não quer ver',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0xb0bca8,ea:.3},ini:'A',passo:'pedra',agua:0x3a7a4a,rocha:'t_tijolo',rtopo:'t_rocha',reta:1,rh:2.4,rcor:0x90a08c,palco:'esgoto',
+  esgoto:{nome:'Galerias de Velaryn',sub:'Embaixo da cidade',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0xb0bca8,ea:.3},ini:'A',passo:'pedra',agua:0x3a7a4a,rocha:'t_tijolo',rtopo:'t_rocha',reta:1,rh:2.4,rcor:0x90a08c,palco:'esgoto',
    obj:()=>{const n=Jogo.flags['nv:esgoto']||0;return n<3?`Gire as válvulas para baixar o ácido (${n} de 3)`:'O ralo mais fundo está aberto'},
    g:['####################################################',
       '####################################################',
@@ -136,7 +136,7 @@ Object.assign(MAPAS,{
      W:{t:'valvula',nv:1},V:{t:'valvula',nv:2},U:{t:'valvula',nv:3},K:{t:'bau',id:'s1',runa:'martelo'},H:{t:'bau',id:'s2',arma:'pei2'},k:{t:'bau',id:'s3',arma:'luv2'},M:{t:'bau',id:'s4',cha:1},
      x:{t:'caixa'},y:{t:'caixa'},z:{t:'caixa'},p:{t:'placa',g:'a'},q:{t:'placa',g:'a'},G:{t:'grade',g:'a',v:1},r:{t:'repoe'},F:{t:'fogo',dz:1.3},D:{t:'saida',w:.8,h:1,para:'toca',em:'A'}},
    monta(m,C){for(const[x,z]of[[4,2.4],[20,2.4],[31,2.4],[41,2.4],[47.5,2.4],[4,14.4],[12.6,14.4],[20.5,17.4],[30.5,17.4],[40,17.4],[48,17.4]])Cena.tocha(x,z,{flip:x%2>.9});for(const P of[[[8.5,1.5,2.35],[12.6,1.5,2.35],[12.6,.1,2.5]],[[18.4,1.9,2.32],[32.8,1.9,2.32]],[[19,1.2,2.32],[22.4,1.2,2.32],[22.4,.05,2.4]],[[37.3,1.6,2.32],[44.8,1.6,2.32],[44.8,.05,2.45]],[[46.3,1.2,2.32],[50.9,1.2,2.32]],[[2.4,1.5,14.32],[8.8,1.5,14.32]],[[15.4,1.8,17.32],[23.5,1.8,17.32],[23.5,.1,17.5]],[[26.5,1.8,17.32],[32.8,1.8,17.32]],[[37.4,1.7,17.32],[50.8,1.7,17.32]],[[38,1.05,17.32],[43,1.05,17.32],[43,.05,17.4]]])Cena.cano3(m,P,.15);for(let i=0;i<5;i++)m.caixa('t_rocha',5.5,i*.42+.1,3.0,.9,.07,.1,{s:.6,cor:0xb0a090});for(const s of[-.42,.42])m.caixa('t_rocha',5.5+s,0,3,.09,2.4,.09,{s:.6,cor:0xb0a090})}},
-  toca:{nome:'O Ralo Mais Fundo',sub:'Aqui a água não desce mais',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0x98a88c,ea:.3},ini:'A',passo:'pedra',agua:0x5aa82a,rocha:'t_rocha',rtopo:'t_rocha',rh:3,palco:'esgoto',lim:[9,19,4,12],
+  toca:{nome:'O Ralo Mais Fundo',sub:'Onde o ácido se junta',musica:'vaurin',chao:{a:'t_tijolo',b:'t_rocha',cor:0x98a88c,ea:.3},ini:'A',passo:'pedra',agua:0x5aa82a,rocha:'t_rocha',rtopo:'t_rocha',rh:3,palco:'esgoto',lim:[9,19,4,12],
    g:['############################','############################','########~~~~~~~~~~##########','#####~~~~~~~~~~~~~~~~#######','####~~~............~~~######','###~~................~~#####','###~..................~#####','A,,,,,,,,,X............#####','A,,,,,,,,,.............#####','###~..................~#####','###~~................~~#####','####~~~............~~~######','######~~~~~~~~~~~~~~########','############################','############################'],
    e:{A:{t:'saida',w:.8,h:1,dx:1.6,dz:0,para:'esgoto',em:[49.4,23]},X:{t:'gatilho',id:'bB_',w:1,h:12,f:()=>H2n.dragao()}},
    monta(m){for(const[x,z]of[[7,4.4],[18.5,4.4]])Cena.tocha(x,z,{cor:0xa8f040});lampada(13,7,{y:1.6,cor:0xb0ff50,f:1,r:9})}},

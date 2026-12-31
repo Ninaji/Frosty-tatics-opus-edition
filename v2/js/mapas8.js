@@ -52,7 +52,7 @@ Object.assign(MAPAS,{
   jardim8:{nome:'Jardim da Aurora',sub:'O castelo onde nunca deixa de ser de manhã',musica:'neve',chao:{a:'t_marmore',b:'t_marmore'},fora:'o',vazioFora:1,nuvens:AURORA,ini:'A',passo:'pedra',seco:1,palco:'jardim',lim:[8,56,5,40],g:GRADES.jardim8,piso:PISO8,
    alto:[[3,34,20,43,0],[9,30,13,34,1.6,0,'z'],[4,17,42,30,1.6],[42,21,47,25,1.6],[47,15,62,31,1.6],[20,12,24,17,3.4,1.6,'z'],[9,2,39,12,3.4]],
    obj:()=>!Campo.aberto('a')?'Duas placas e uma alavanca abrem a escadaria':!F('iMf')?'Suba ao último terraço':'Entre no castelo',
-   abriu:{a:function*(){yield* D('baleia','A escada disse "clac"! Igual ao Rodapé!',{e:'radiante'});yield* R_('Clac.')}},
+   abriu:{a:function*(){yield* D('baleia','A escada fez "clac"! Igual ao Pinça-kun!',{e:'radiante'});yield* R_('Clac.')}},
    e:{A:{t:'saida',w:.9,h:2.6,dx:1.4,dz:.5,f:()=>H8n.volta()},1:{t:'gatilho',id:'h8in',w:1,h:9,f:()=>H8n.entra()},F:{t:'fogo',dz:-1.1},S:NPC('e_sera2',0,{h:2.3,nome:'Seraviel',f:()=>H8n.sera()}),9:NA(3,{nome:'Mercador',flip:1,f:()=>H8n.loja()}),
      2:{t:'luta',luta:'i1',id:'n8a'},3:{t:'luta',luta:'i2',id:'n8b'},K:{t:'bau',id:'c8a',arma:'cap8'},N:{t:'bau',id:'c8b',cha:1,estil:90},R:{t:'repoe'},x:{t:'caixa'},p:{t:'placa',g:'a'},l:{t:'alavanca',g:'a'},G:{t:'grade',g:'a'},M:{t:'gatilho',id:'iM_',w:32,h:1.2,f:()=>H8n.vael()},X:{t:'saida',w:3,h:.9,dx:.5,dz:1.6,para:'galeria8',em:'A'}},
    monta(m,C){const Y=(y,f)=>{Cena.yz=y;Cena.nivel(y,f);Cena.yz=0};

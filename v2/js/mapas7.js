@@ -39,7 +39,7 @@ Object.assign(Cena,{
 Object.assign(MAPAS,{
   bordos:{nome:'Floresta dos Bordos',sub:'Tsunari, onde o rio corre doce demais',musica:'bosque',chao:{a:'t_folhas',b:'t_calcada2',cor:0xffd8cc},rocha:'t_rocha',rtopo:'t_folhas',rcor:0xd8b8b0,rh:2,mata:'MMtM',mataD:.2,clima:'folhas',ini:'A',passo:'folha',po:0xb07868,margem:1,get agua(){return limpo7()?0x2f86b0:ROXO},palco:'tsunari',seco:1,g:GRADES.bordos,
     obj:()=>!F('h7torii')?'Clareira dos toriis: passe pelo fogo certo, três vezes':!Campo.aberto('a')?'Sirva o chá aos três guardiões, na ordem':'Desça até as raízes de Selat’Mura',
-    abriu:{a:function*(){yield* D('baleia','Eles fizeram "aaah". Pedra também gosta de chá!',{e:'radiante'});yield* D('claudia','Pedra não faz "aaah".',{e:'severa'});yield* Q();yield* D('claudia','O Conselho ouviu. Retiro o que disse.',{e:'bico'})}},
+    abriu:{a:function*(){yield* D('baleia','Eles fizeram "aaah". Pedra também gosta de chá!',{e:'radiante'});yield* D('claudia','Pedra não faz "aaah".',{e:'severa'});yield* Q();yield* D('claudia','O Chefe ouviu. Desculpa, eu retiro o que eu disse.',{e:'bico'})}},
     e:{A:{t:'saida',w:.9,h:2.6,dx:1.8,dz:.5,f:()=>H7n.volta()},1:{t:'gatilho',id:'h7in',w:1,h:14,f:()=>H7n.entra()},F:{t:'fogo',dz:1.3},2:NB(7,{nome:'Lavradora',f:()=>H7n.lavradora()}),3:NA3(5,{nome:'Barqueiro',flip:1,f:()=>H7n.barqueiro()}),4:NA(6,{nome:'Dona da casa de chá',f:()=>H7n.dona()}),9:NA(3,{nome:'Mercador',f:()=>H7n.loja()}),
       0:NB(5,{nome:'Kaeru da lanterna',f:()=>H7n.kaeru()}),i:NB(6,{nome:'Guardiã do santuário',f:()=>H7n.miko()}),m:{t:'gatilho',id:'h7cl',w:4,h:1,f:()=>H7n.clareira()},
       5:{t:'luta',luta:'h1',id:'h71'},6:{t:'luta',luta:'h4',id:'h74'},7:{t:'luta',luta:'h3',id:'h73'},8:{t:'luta',luta:'h2',id:'h72'},

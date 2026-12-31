@@ -1,20 +1,20 @@
 // Frases curtas da luta. ['texto','depois'] so aparece quando Baleia ja lembrou da Lia; ['texto','antes'], so ate la.
 const BORDOES={
   frosty:{
-    geada:['Esfria.','Uma camada de cada vez.','Fica quieto um instante.'],negra:['Agora quebra.','Isso vai fazer barulho.'],rajada:['Três traços, um glifo.','Fonte: a minha espada.'],branca:['Segurem a luz.','Este aqui eu decorei.'],
-    nevasca:['Inverno, capítulo um.','Todo mundo parado.'],crepusculo:['Escreve, escreve, risca.'],quebra:['Anotado.','Limpo.','Mais um para a contagem.'],apara:['Previsto.','Li esse antes.'],
-    curada:['Obrigada. De verdade.','O chá ajuda em tudo.'],fraca:['Os óculos ainda estão inteiros.','Só mais uma página.'],caiu:['Aguenta. Já chego aí.'],levanta:['Voltei. Onde a gente estava?'],vitoria:['Fim do parágrafo.','Todo mundo inteiro? Contem os dedos.','Depois eu escrevo isso direito.']},
+    geada:['Não se mexe.','Mais uma camada de gelo.','Congela.'],negra:['Agora quebra!','Acabou.'],rajada:['Três cortes. Consigo.','Não vai desviar desta.'],branca:['Fiquem perto da luz.','Eu protejo vocês.'],
+    nevasca:['Que venha a nevasca!','Ninguém sai daqui.'],crepusculo:['Luz e sombra, juntas!'],quebra:['Quebrou.','Menos um.','O próximo.'],apara:['Eu vi esse golpe.','Lento demais.'],
+    curada:['Obrigada. Já tô melhor.','Esse chá é muito bom.'],fraca:['Ainda consigo lutar.','Só mais um pouco.'],caiu:['Aguenta! Eu tô indo!'],levanta:['Voltei. Desculpa a demora.'],vitoria:['Acabou. Podem respirar.','Alguém se machucou? Deixa eu ver.','Vocês lutaram bem.']},
   claudia:{
-    estocada:['Em linha reta, por favor.','Com sua licença. Ou sem.','Não é pessoal.'],coice:['Ele só queria cumprimentar.','Por trás também conta!','Conselho, se for possível...'],conselho:['Reunião extraordinária!','Eu ia pedir isso agora mesmo!','O Conselho decidiu!'],
-    nota:['Rodapé, uma observação.','Ver nota.','Não chame ele de siri.'],palavra:['A palavra é sua. Aproveite.','N-não me olha assim. Vai logo.'],veto:['Indeferido.','Eu disse que ia dar nisso.'],
-    quebra:['Eu avisei com educação.','Isso... foi ideia minha, viu?','Consta em ata.'],apara:['Hm! Nem amassou.','Previsível.'],
-    curada:['Eu não pedi. ...Está bom. Obrigada.','Nem estava doendo!','Guarda isso para quem precisa. ...Mas obrigada.'],fraca:['Eu estou ótima. Não olha.','É só a armadura que está cansada.'],caiu:['Levanta! Isso é uma ordem! ...Por favor.','Conselho, faz alguma coisa!'],levanta:['Eu só estava descansando os olhos.'],
-    vitoria:['Não foi por vocês. Foi pela ata.','O cavalo quer que eu diga que foi ele. Foi ele.','Hmpf. Trabalho aceitável. O de vocês também.','Alguém se machucou? É só curiosidade.']},
+    estocada:['Toma isso!','Sai da frente!','Nem vi você aí!'],coice:['Coice, Chefe!','Boa, Chefe!','Vai, Chefe! Por favor!'],conselho:['Chefe, CARGA!','Ei, eu que dou as ordens!','Passa por cima deles!'],
+    nota:['Vai, Pinça!','Belisca ele!','Não solta, Pinça!'],palavra:['É a sua vez! Vai!','N-não me olha assim! Vai logo!'],veto:['Nem vem!','Você não vai atacar ninguém!'],
+    quebra:['É isso aí!','V-você viu? Fui eu!','Quebrou mesmo!'],apara:['Hmpf! Nem doeu!','Só isso?'],
+    curada:['Eu não pedi ajuda! ...Mas obrigada.','N-nem tava doendo!','Guarda pra você, baka!'],fraca:['Eu tô ótima! Não olha pra mim!','I-isso não é nada!'],caiu:['Levanta! Não me assusta assim!','Chefe, ajuda ela!'],levanta:['Eu só escorreguei, tá?'],
+    vitoria:['N-não é como se eu tivesse lutado por vocês!','O Chefe foi bem. Eu também fui, né?','Hmpf! Até que vocês lutam bem.','Alguém se machucou? S-só tô perguntando!']},
   baleia:{
-    pano:['Lá vai o pano!','Estava sujinho aqui!','Limpei! ...Ele, não o chão.'],rabada:['Opa! Foi a cauda!','Eu nem estava olhando!','Desculpa! Funcionou?'],bule:['Abre a boquinha!','Quentinho! Assopra antes!',['Fiz do jeitinho que você gosta!','depois']],faxina:['Pés para cima, gente!','Faxina, faxina!'],
-    licenca:['Atrás de mim! Eu sou grandona!','Pode bater, eu nem ligo!',['Nos meus amigos, NÃO!','depois']],banquete:['Tem para todo mundo!',['Contei as xícaras! Duas vezes! Deu número diferente!','depois']],quebra:['Quebrou! Que barulho bonito!','Eu varro! ...Depois!'],apara:['Bandeja!','Peguei! Vocês viram? Vocês viram?'],
-    curada:['Para mim? Eu te amo!','Que delícia! Fui eu que fiz?'],fraca:['Está doendo, mas eu estou feliz!','Eu ainda dou! Olha como eu dou!'],caiu:['Não, não, não! Eu já vou!','Segura o chá que eu busco ela!'],levanta:['Eu sonhei com bolo!'],
-    vitoria:['Ganhamos! Abraço em grupo! Vem, Claudia!','Todo mundo inteiro! Hora do lanche!',['Eu amo voltar para casa com vocês!','depois'],['A gente ganhou! ...Do que mesmo?','antes']]},
+    pano:['Lá vai o pano!','Vou limpar você!','Prontinho, limpinho!'],rabada:['Opa! Foi a cauda!','Desculpa, eu não vi você!','Doeu? Desculpa!'],bule:['Abre a boquinha!','Tá quentinho! Assopra antes!',['Fiz do jeitinho que você gosta!','depois']],faxina:['Levanta o pé, gente! Vai molhar!','Hora da faxina!'],
+    licenca:['Fica atrás de mim!','Pode bater, eu aguento!',['Nos meus amigos, não!','depois']],banquete:['Tem comida pra todo mundo!',['Come bastante, tá?','depois']],quebra:['Quebrou! Deu certo!','Depois eu varro os caquinhos!'],apara:['Bandeja!','Peguei! Vocês viram?'],
+    curada:['Pra mim? Obrigada, eu te adoro!','Que gostoso! Agora eu consigo!'],fraca:['Tá doendo, mas eu aguento!','Eu ainda consigo! Juro!'],caiu:['Não, não! Eu já tô indo!','Aguenta aí, eu te ajudo!'],levanta:['Eu sonhei com bolo!'],
+    vitoria:['A gente ganhou! Abraço, Claudia-san!','Todo mundo tá bem? Então vamos lanchar!',['Eu adoro viajar com vocês!','depois'],['A gente ganhou! Eu fiquei com tanto medo!','antes']]},
 };
 // falas gravadas que existem em snd/voz/ (sem extensao). quem nao estiver aqui fica so na legenda
 const VOZES=['frosty_1','frosty_2','claudia_1','claudia_2','baleia_1','baleia_2'];

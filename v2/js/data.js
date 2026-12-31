@@ -3,7 +3,7 @@ const HEROES={
   frosty:{nome:'Frosty',titulo:'Arqueóloga da Trama',hp:118,atk:25,def:14,spd:104,cor:'#8fd0ff',sprite:'b_frosty',
     passiva:'Luz escrita: cada glifo aceso dá +1% de dano.',
     golpes:[['geada',1],['negra',1],['rajada',2],['branca',3],['nevasca',5],['crepusculo',7]]},
-  claudia:{nome:'Claudia',titulo:'Cavaleira do Conselho',hp:104,atk:23,def:11,spd:117,cor:'#ff9a5c',sprite:'b_claudia',
+  claudia:{nome:'Claudia',titulo:'Cavaleira da Ordem do Sol',hp:104,atk:23,def:11,spd:117,cor:'#ff9a5c',sprite:'b_claudia',
     passiva:'Orgulho: quando alguém a cura, ela reclama e bate 20% mais forte no próximo golpe.',
     golpes:[['estocada',1],['coice',1],['conselho',1],['nota',3],['palavra',4],['veto',6]]},
   baleia:{nome:'Baleia',titulo:'Maid da Casa de Chá',hp:150,atk:20,def:21,spd:94,cor:'#8cc4ff',sprite:'b_baleia',
@@ -22,10 +22,10 @@ const GOLPES={
   // Claudia: a lança é dela, o resto quem decide é o cavalo
   estocada:{nome:'Estocada',custo:-1,alvo:'um',mult:[.8],tipo:'fisico',anim:'corte',geloPerf:1,desc:'Recupera 1 fôlego. Traço afiado põe 1 floco.'},
   coice:{nome:'Coice',custo:1,alvo:'um',mult:[1.15],quebra:1,tipo:'fisico',anim:'coice',desc:'QUEBRA quem está congelado, com o cavalo.'},
-  conselho:{nome:'Chamar o Conselho',custo:3,alvo:'todos',mult:[.25,.3,1.05],quebraFim:1,parecer:1,tipo:'fisico',anim:'investida',desc:'O cavalo atropela todos e QUEBRA os congelados.'},
-  nota:{nome:'Nota de Rodapé',custo:1,alvo:'um',mult:[.5],gelo:1,tipo:'fisico',anim:'nota',gruda:4,desc:'Caranguejo no alvo: 1 floco nos próximos 4 golpes.'},
-  palavra:{nome:'Com a Palavra',custo:1,alvo:'aliado',tipo:'vento',anim:'magia',avanca:1,forca:.25,desc:'O aliado age agora, com 25% mais dano.'},
-  veto:{nome:'Veto',custo:2,alvo:'um',mult:[1.1],tipo:'fisico',anim:'veto',veta:1,atrasa:.5,desc:'Cancela o golpe carregado e atrasa o alvo.'},
+  conselho:{nome:'Carga do Chefe',custo:3,alvo:'todos',mult:[.25,.3,1.05],quebraFim:1,parecer:1,tipo:'fisico',anim:'investida',desc:'O cavalo atropela todos e QUEBRA os congelados.'},
+  nota:{nome:'Ataque do Pinça',custo:1,alvo:'um',mult:[.5],gelo:1,tipo:'fisico',anim:'nota',gruda:4,desc:'Caranguejo no alvo: 1 floco nos próximos 4 golpes.'},
+  palavra:{nome:'Sua Vez!',custo:1,alvo:'aliado',tipo:'vento',anim:'magia',avanca:1,forca:.25,desc:'O aliado age agora, com 25% mais dano.'},
+  veto:{nome:'Nem Vem!',custo:2,alvo:'um',mult:[1.1],tipo:'fisico',anim:'veto',veta:1,atrasa:.5,desc:'Cancela o golpe carregado e atrasa o alvo.'},
   // Baleia: maid. Molha, serve e bate com a cauda
   pano:{nome:'Passar o Pano',custo:-1,alvo:'um',mult:[.75],tipo:'agua',anim:'corte',molha:1,geloPerf:1,desc:'Molha: o próximo floco vale 2. Recupera 1 fôlego.'},
   rabada:{nome:'Rabada',custo:1,alvo:'um',mult:[1.4],quebra:1,tipo:'fisico',anim:'rabada',desc:'QUEBRA quem está congelado, com a cauda.'},

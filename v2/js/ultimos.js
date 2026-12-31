@@ -35,7 +35,7 @@ Object.assign(Bat,{
   *fim_claudia(u,v,s){const I=this.b.vivos('i'),cx=I.reduce((a,e)=>a+this.v(e).px,0)/Math.max(1,I.length),bis=s>.9||Math.random()<.28;const passa=function*(z,volta){const B=Bat,c=B.cavalo(volta?-10:10,z,4.1);Som.toca('galope');Som.toca('relincho');B.camBase({x:-.4,d:14.8,y:2.2,rolo:volta?-.03:.03});if(!volta)Gfx.proa(c,.6,2.2);yield* c.vai(volta?-10:10,cx+(volta?-1:1),.42,volta);return c};
     v.q(2);const c=yield* passa(.5);Som.toca('impacto');Gfx.bate(1);this.clarao(1,.85,.6,.9);for(let k=0;k<50;k++)Gfx.p({x:cx+rnd(-3,3),y:rnd(.1,2.4),z:rnd(-1,1.4),vx:rnd(-14,-4),vy:rnd(1,7),g:9,s:rnd(.12,.36),cor:k%2?0xffc070:0xeaf6ff,vida:rnd(.4,.9),tipo:k%3?'risco':'floco',est:.1});Gfx.onda(cx,.1,.2,{chao:1,r:8,cor:0xffb060,dur:.7});
     if(!bis)this.mostra(this.b.ultimo('claudia',s));yield* c.vai(cx+1,-10,.4);c.some();
-    if(bis){yield* espera(.25);this.ferradura(2);this.bordaoU(u,'Eu não autorizei a segunda!');yield* espera(.55);const c2=yield* passa(.6,1);Som.toca('impacto');Gfx.bate(1.2);this.clarao(1,.85,.6,1);Gfx.onda(cx,.1,.2,{chao:1,r:9,cor:0xffd090,dur:.8});this.mostra(this.b.ultimo('claudia',s,1));yield* c2.vai(cx-1,11,.42,1);c2.some()}
+    if(bis){yield* espera(.25);this.ferradura(2);this.bordaoU(u,'Ei! Eu não mandei dar outra volta!');yield* espera(.55);const c2=yield* passa(.6,1);Som.toca('impacto');Gfx.bate(1.2);this.clarao(1,.85,.6,1);Gfx.onda(cx,.1,.2,{chao:1,r:9,cor:0xffd090,dur:.8});this.mostra(this.b.ultimo('claudia',s,1));yield* c2.vai(cx-1,11,.42,1);c2.some()}
     yield* espera(.4)},
   bordaoU(u,t){this.balao=this.balao.filter(b=>b.u!==u);this.balao.push({u,t,k:0,d:1.9})},
   // ---- Baleia: mexer o cha ate virar mare ----
