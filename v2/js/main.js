@@ -21,7 +21,7 @@ const Jogo_={
   pinta(){if(Abertura.on){const X=UI.x;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,X.canvas.width,X.canvas.height);X.setTransform(UI.k,0,0,UI.k,0,0);UI.antes();Abertura.ui();UI.depois();In.depois();return}
     if(!Titulo.on&&!Ecos.op&&!Ecos.men)Gfx.desenha();const X=UI.x;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,X.canvas.width,X.canvas.height);X.setTransform(UI.k,0,0,UI.k,0,0);UI.antes();Titulo.ui();if(!Titulo.on){Campo.ui();Bat.ui();Ecos.ui()}Hist.ui();Menu.ui();UI.depois();In.depois()},
 };
-Hist.ui0=Hist.ui;Hist.ui=function(){if(Ecos.op||Ecos.men||Ecos.fim){const p=this.preto;this.preto=0;this.ui0();this.preto=p}else this.ui0()};
+Hist.ui0=Hist.ui;Hist.ui=function(){if(Ecos.op||Ecos.men||Ecos.fim||Ecos.ach){const p=this.preto;this.preto=0;this.ui0();this.preto=p}else this.ui0()};
 async function comeca(){
   const cg=document.getElementById('cena'),cu=document.getElementById('ui'),ba=document.getElementById('barra'),av=document.getElementById('aviso');
   Capa.prepara();Abertura.prepara();Jogo.abreCfg();Jogo.cfg.lingua=Lingua.acha();if(Plat.get('cfg')==null){const fraco=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent);Jogo.cfg.q=fraco?1:2}
