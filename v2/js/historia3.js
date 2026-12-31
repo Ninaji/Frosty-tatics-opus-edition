@@ -3,7 +3,7 @@ PRONTO=5;
 const irPara=function*(n){yield* Hist.fade(1,.5);yield* VIAGEM[n]()};
 VIAGEM[3]=function*(){Jogo.flags['foi:velaryn']=1;yield* Hist.viagem('velaryn','dorskal');Jogo.flags['foi:dorskal']=1;if(!F('ct3')){Jogo.flags.ct3=1;yield* cartao('Capítulo 3','A que cheira a você','Montes Dorskal, onde o Lobo escuta')}yield* Hist.troca('garganta','A')};
 PROX=function*(n){if(n>PRONTO||!VIAGEM[n]){yield* Hist.fade(1,.6);yield* cartao('Continua',CONT[n]||'','O próximo capítulo está sendo escrito. Velaryn continua aberta.');yield* Hist.troca('velaryn',[24.5,10]);Jogo.grava();return}
-  yield* Hist.narra(`${CONT[n]} fica longe. A estrada sai pelo leste da cidade.\nPasse na forja e no quadro antes, se quiser.`,{d:6});Jogo.grava()};
+  yield* Hist.narra(`${n===3?'Os Montes Dorskal ficam':(n===4?'O ':'')+CONT[n]+' fica'} longe. A estrada sai pelo leste da cidade.\nPasse na forja e no quadro antes, se quiser.`,{d:6});Jogo.grava()};
 const CONT={3:'Montes Dorskal',4:'Deserto das Nagas',5:'Nexovar',6:'Vaurin',7:'Tsunari',8:'O Castelo da Aurora'};
 OBJV[3]=()=>F('cBf')?'Volte ao balcão do Nexus':'Estrada do leste: Montes Dorskal';OBJV[4]=()=>F('dBf')?'Volte ao balcão do Nexus':'Estrada do leste: Deserto das Nagas';OBJV[5]=()=>F('eBf')?'Volte ao balcão do Nexus':'Estrada do leste: Nexovar';OBJV[6]=()=>F('fBf')?'Volte ao balcão do Nexus':'Estrada do leste: Vaurin';OBJV[7]=()=>F('hBf')?'Volte ao balcão do Nexus':'Estrada do leste: Tsunari';OBJV[8]=()=>F('fim')?'':'Estrada do leste: Castelo da Aurora';
 // a saida leste vira encruzilhada quando ha viagem
