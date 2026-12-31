@@ -70,7 +70,7 @@ class Voo8{
     const F=this.F,D=this.D,mo=this.mo;this.inv=Math.max(0,this.inv-dt);if(this.foge&&b>this.foge.b)this.foge=null;const al=this.foge?this.foge.v:[0,0];F.ex+=(al[0]-F.ex)*Math.min(1,dt*(this.foge?17:6));F.ey+=(al[1]-F.ey)*Math.min(1,dt*(this.foge?17:6));F.kx*=Math.exp(-5*dt);F.ky*=Math.exp(-5*dt);D.kx*=Math.exp(-4*dt);D.ky*=Math.exp(-4*dt);F.cor=Math.max(0,F.cor-dt*3);
     this.fa+=dt*F.bat;const[fx,fy]=this.fp(),gir=mo.q('gir',0,dt,90,9),bx=.1*s(this.t*2.3),by=.13*s(this.t*3.1),X=this.M.limpa(),cab=mo.q('cab',-clamp((fx-(this.ax??fx))/Math.max(dt,.004)*(F.fl?-1:1)*2.2,-26,26)+5*s(this.t*9),dt,70,7);this.ax=fx;
     this.ela(X,cab);
-    const fz=F.z||.25;poeGira(this.M,fx+bx,YV+fy+by,fz,(F.g+gir)*Math.PI/180,F.fl,F.s);this.M.r.mesh.visible=F.vis&&!(this.inv>0&&Math.floor(this.inv*14)%2);this.M.r.flash(1,.5,.6,F.cor*.7);this.fw=[fx+bx,fy+by];
+    const fz=F.z||.25;poeGira(this.M,fx+bx,YV+fy+by,fz,(F.g+gir)*Math.PI/180,F.fl,F.s);this.M.r.mesh.visible=!!F.vis&&!(this.inv>0&&Math.floor(this.inv*14)%2);this.M.r.flash(1,.5,.6,F.cor*.7);this.fw=[fx+bx,fy+by];
     if((this.rs-=dt)<0&&F.ras){this.rs=.045;this.rastro(this.M,F.ras)}
     // ---- ele ----
     const v=this.v,p=v.p,[dx,dy]=this.dp();v.t+=dt;v.fa+=dt*p.bat;v.molas(Math.min(dt,.033));v.des();v.poe(dx+.12*s(this.t*1.9),YV+dy+.18*s(this.t*2.4),D.z||0,D.g*Math.PI/180,D.fl,D.s);v.M.r.mesh.visible=!!D.vis;if(this.gelado&&!(D.cor>0))v.M.r.flash(.72,.93,1,.45);else v.M.r.flash(1,.96,1,D.cor||0);D.cor=Math.max(0,(D.cor||0)-dt*5);if((this.rd=(this.rd||0)-dt)<0&&D.ras){this.rd=.06;this.rastro(v.M,D.ras)}

@@ -10,11 +10,11 @@ class OndaCha{
     // os pedaços em que ela quebra: cada um e a mesma onda vista por uma celula
     this.S=[];for(let i=0;i<18;i++){const x=-90+i*27+(hash(i,3)-.5)*30,h=x>10?165*Math.pow(1-(x-10)/430,1.5):140;this.S.push(new THREE.Vector2(x,(i%3+.5)/3*h*(.7+.3*hash(i,5))))}
     const U=this.U={c:{value:T},n:{value:Gfx.ruido},t:{value:0},g:{value:0},r:{value:0},px:{value:1},S:{value:this.S},luz:{value:new THREE.Color(1,1,1)}};
-    this.mk=cel=>new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:Object.assign({cel:{value:cel}},U),vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    this.mk=cel=>new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:Object.assign({cel:{value:cel}},U),vertexShader:'varying vec2 v;uniform float cel;uniform vec2 S[18];void main(){v=position.xy+(cel<-.5?vec2(0.):S[int(cel+.5)]);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec2 v;uniform sampler2D c,n;uniform float t,g,r,px,cel;uniform vec2 S[18];uniform vec3 luz;
 float N(vec2 p){return texture2D(n,p).r;}
 void main(){vec2 q=(floor(v/px)+.5)*px;float X=q.x,Y=q.y;if(X<-169.||X>449.)discard;
- float d1=1e9,d2=1e9,id=0.;for(int i=0;i<18;i++){vec2 w=q-S[i];w.y*=.8;float d=length(w+vec2(sin(q.y*.13+float(i))*3.,0.));if(d<d1){d2=d1;d1=d;id=float(i);}else if(d<d2)d2=d;}
+ float d1=0.,d2=1e9,id=0.;if(cel>-.5||g>0.)d1=1e9;if(d1>1.)for(int i=0;i<18;i++){vec2 w=q-S[i];w.y*=.8;float d=length(w+vec2(sin(q.y*.13+float(i))*3.,0.));if(d<d1){d2=d1;d1=d;id=float(i);}else if(d<d2)d2=d;}
  if(cel>-.5&&abs(id-cel)>.5)discard;
  vec4 k=texture2D(c,vec2((X+170.)/620.,.5));
  // o gelo nasce no corte e corre para tras, em dentes
@@ -56,7 +56,7 @@ void main(){vec2 q=(floor(v/px)+.5)*px;float X=q.x,Y=q.y;if(X<-169.||X>449.)disc
   anda(t){this.U.t.value=t}
   // ponto da crista em X (medida da onda), no mundo
   topo(X,h=this.w){const D=this.T.image.data,j=clamp(Math.round(X+170),0,619)*4;return[this.x+X*this.e*h,Math.max(0,D[j])*this.e*h*ESTICA*(this.sq||1)]}
-  quebra(){this.M.visible=false;this.P=this.S.map((s,i)=>{const g=this.geo.clone();g.translate(-s.x,-s.y,0);const m=this.mk(i);m.vertexShader='varying vec2 v;uniform vec2 S[18];void main(){v=position.xy+S['+i+'];gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';const M=new THREE.Mesh(g,m);M.frustumCulled=false;M.renderOrder=3;M.scale.copy(this.M.scale);M.position.set(this.x+s.x*this.e*this.w,s.y*this.e*this.w*ESTICA,this.z+.04+i*.004);Gfx.scene.add(M);const f=hash(i,9);
+  quebra(){this.M.visible=false;const B=this.S.map(()=>[1e9,1e9,-1e9,-1e9]);for(let x=-168;x<450;x+=5)for(let y=-2;y<200;y+=5){let m=1e9,k=0;this.S.forEach((q,i)=>{const d=Math.hypot(x-q.x+Math.sin(y*.13+i)*3,(y-q.y)*.8);if(d<m){m=d;k=i}});const b=B[k];b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}this.P=this.S.map((s,i)=>{const b=B[i],g=new THREE.PlaneGeometry(Math.max(1,b[2]-b[0]+14),Math.max(1,b[3]-b[1]+14));g.translate((b[0]+b[2])/2-s.x,(b[1]+b[3])/2-s.y,0);const m=this.mk(i);const M=new THREE.Mesh(g,m);M.frustumCulled=false;M.renderOrder=3;M.scale.copy(this.M.scale);M.position.set(this.x+s.x*this.e*this.w,s.y*this.e*this.w*ESTICA,this.z+.04+i*.004);Gfx.scene.add(M);const f=hash(i,9);
       return{M,vx:-(2.4+3.2*f)-(s.x>150?1.6:0),vy:2.2+4.6*hash(i,4)*(1-clamp(s.x/420,0,.7)),vr:(hash(i,7)-.5)*7,q:0,k:0}})}
   // pedaços: voam para cima dos inimigos, batem no chao, quicam e somem
   passo(dt){if(!this.P)return;for(const p of this.P){p.k+=dt;p.vy-=13*dt;p.M.position.x+=p.vx*dt;p.M.position.y+=p.vy*dt;p.M.rotation.z+=p.vr*dt;if(p.M.position.y<.1&&p.vy<0){p.M.position.y=.1;if(p.q<2){Gfx.caco(p.M.position.x,.3,this.z+.3,3,.6)}p.q++;p.vy*=-.32;p.vx*=.5;p.vr*=.4}const k=clamp((p.k-.75)/.5,0,1),s=1-k*k;p.M.scale.set(this.e*this.w*s,this.e*this.w*ESTICA*s,1);p.M.visible=k<1}}
