@@ -1101,6 +1101,7 @@ const EN={
 "Veredito do Céu":"Heaven's Verdict",
 "Caos do Fim do Mundo":"World-Ending Chaos",
 "Parta a lâmina!":"Break the blade!",
+"Corte a luz até ela!":"Cut through the light to her!",
 "Abra a mão dela!":"Split her hand!",
 "Arrebente a correia!":"Snap the belt!",
 "Devolva o sol!":"Send the sun back!",
