@@ -41,7 +41,7 @@ const Bat={
   // ---------- entrada ----------
   *lutar(op){
     this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||(/^[fhi]/.test(op.luta||'')&&!op.lista?Math.max(L[1],Math.min(Jogo.nivel-2,L[1]+5)):L[1]);this.apert=UI.retrato?.58:1;
-    this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed});
+    this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed,alivio:op.alivio||0});
     
     this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.carimbo=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
     this.mus=op.musica||'luta';this.selos=[];Cena.palco(op.palco);this.vis=new Map();const P=(UI.retrato?EMPE:LADOS.h)[this.b.herois.length-1];this.b.herois.forEach((u,i)=>this.poe(u,P[i]));this.entraInimigos();

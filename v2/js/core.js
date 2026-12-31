@@ -172,7 +172,7 @@ class Batalha{
     e.passo++;let a=L[i];
     if(a.alvo==='cura'&&!this.vivos('i').some(x=>x.hp<x.hpMax*.75))a=L[0];
     if(a.alvo==='escudo'&&!this.vivos('i').some(x=>!x.escudo))a=L[0];
-    if(a.chama&&(this.vivos('i').length>=(a.max||3)||ja(d=>d.a&&d.a.chama)))a=L[0];
+    if(a.chama&&(this.vivos('i').length>=(a.max||3)-((this.op.alivio||0)>=.24?1:0)||ja(d=>d.a&&d.a.chama)))a=L[0];
     let post=null;if(a.postura&&!(post=this.escolhePostura(e,a)))a=L.find(x=>x.t.length&&!x.carga)||L[0];
     if(ruim(a))a=L.find(x=>x.t.length&&!x.carga)||L[0];
     // fogo em fila: um tiro por aliado de pe, alem do dele
