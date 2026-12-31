@@ -30,10 +30,12 @@ const V={
   // caçadas opcionais
   *quadro(){const L=[{id:'cg1a',luta:'g1a',arma:'ferradura',n:1,nome:'Portas que andam',d:'Dois bandidos roubaram a porta do banco. Estão usando a porta.'},{id:'cg1b',luta:'g1b',arma:'tiara',n:1,rosto:'lobo',nome:'Lobos na estrada',d:'Três lobos no caminho do norte. O carteiro mandou avisar: três.'},{id:'cg1c',luta:'g1c',arma:'oculos',n:1,nome:'Outra corrente',d:'A Mão de Corrente tem um primo. O primo tem uma corrente.'},
     {id:'cg2a',luta:'g2a',arma:'capa',n:2,nome:'Ninhada',d:'Duas crias de dragão no poço da padaria. O pão está crocante demais.'},{id:'cg2b',luta:'g2b',arma:'avental',n:2,nome:'O novo rei',d:'O trono do ralo ficou vago por um dia.'},{id:'cg2c',luta:'g2c',arma:'laco',n:2,rosto:'lamina',nome:'Lâminas sem dono',d:'Espadas que lutam sozinhas, e um bandido que diz que são dele.'},...CACADAS].filter(q=>cap()>q.n),v=L.filter(q=>!F(q.id)),M=(v.length?v:L).slice(0,3);if(!M.length){yield* D('frosty','Vazio. Alguém passou aqui antes de mim.');return}
-    const r=yield* Hist.quadro(M);if(r==null||r<0||!M[r])return;const q=M[r];yield* Hist.luta(q.luta,{palco:q.palco||'cais'});marca(q.id);yield* Hist.ganha({estil:30+q.n*12,arma:q.arma})},
+    const r=yield* Hist.quadro(M);if(r==null||r<0||!M[r])return;const q=M[r];yield* Hist.luta(q.luta,{palco:q.palco||'cais'});marca(q.id);yield* Hist.ganha({estil:q.estil||30+q.n*12,arma:q.arma,runa:q.runa&&!Jogo.aceso(q.runa)?q.runa:null})},
   *bueiro(){yield* D('frosty',F('bBf')?'O esgoto está limpo. Bom, limpo de dragão.':'A água verde vem daqui.');yield* Hist.troca('esgoto','A')},
 };
 const CACADAS=[];
+// o que o quadro promete: peca, glifo (se ainda nao foi aceso) ou estilhacos
+const premioDe=q=>q.arma?ARMAS[q.arma].nome:q.runa&&!Jogo.aceso(q.runa)?'Glifo: '+RUNAS[q.runa].nome:(q.estil||30+q.n*12)+' estilhaços';
 // ================= capitulo 1: Rank Cobre =================
 const H1n={
   *abre(){Hist.preto=1;Campo.on=true;Som.musica('titulo');yield* Hist.imagem('i_skjoldrun',{zoom:1});Hist.preto=0;yield* Hist.narra('Toda cidade nasce em volta de alguma coisa.\nDe um rio, de um mercado, de um poço.',{d:5});yield* Hist.narra('Skjoldrun nasceu em cima de uma espada.',{d:4.5});yield* Hist.narra('Ninguém sabe de quem ela é. Nem os Sussurros da Trama, em Kaldorae,\nque dizem saber de tudo.',{d:6});yield* Hist.narra('Uma aluna deles nasceu lá, e nunca parou de perguntar.',{d:4.5});Hist.preto=1;Hist.im=null;yield* cartao('Capítulo 1','Rank Cobre','Velaryn, a cidade das Sete Portas');
