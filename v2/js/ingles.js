@@ -19,6 +19,7 @@ const Lingua={
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
 const DESC_JA='シネリアを舞台にした、フロスティのJRPG。クラウディアとバレイア、そして何でも決める馬と一緒に、線を描いて攻撃し、凍らせ、砕き、パリィしよう。';
 const EN={
+"Último golpe!":"Final blow!",
 "A cidade antiga, na sombra da rua":"The old city, in the street's shadow",
 "Rua dos Azulejos":"Tile Street",
 "Torre do Sino e lojas":"Bell Tower and shops",

@@ -67,7 +67,7 @@ class Batalha{
   outro(f){const G=f.g&&GOLPES[f.g];if(f.item)return f.alvo;if(!f.alvo||G.alvo==='todos'||G.alvo==='aliados'||G.alvo==='eu'||f.alvo.vivo)return f.alvo;const L=this.vivos(f.alvo.lado),q=G.quebra||G.quebraFim;return L.sort((a,b)=>(q?(b.congelado||b.d&&b.d.degelo?1:0)-(a.congelado||a.d&&a.d.degelo?1:0):0)||a.hp-b.hp)[0]||f.alvo}
   alvos(u,g,alvo){const t=GOLPES[g].alvo;return t==='todos'?this.vivos('i'):t==='aliados'?(GOLPES[g].revive?this.herois:this.vivos('h')):t==='eu'?[u]:[alvo]}
   gela(e,n){ // devolve true se congelou agora
-    if(!e.vivo||e.congelado||!e.geloMax)return false;
+    if(!e.vivo||e.cai||e.congelado||!e.geloMax)return false;
     if(e.molhado){n*=2;e.molhado=false}e.gelo=Math.min(e.geloMax,e.gelo+n);
     // chefe no meio da propria vez: o gelo enche e espera. ele termina todos os golpes e so entao congela
     if(e.gelo>=e.geloMax){if((e.d.chefe||this.filma)&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;e.post=null;return true}return false;
@@ -78,12 +78,19 @@ class Batalha{
   asa(l,n){if(l==='b')this.branca=Math.min(ASA_MAX,this.branca+n);else this.negra=Math.min(ASA_MAX,this.negra+n)}
   get penumbra(){return this.branca>=ASA_MAX&&this.negra>=ASA_MAX}
   mata(e){e.vivo=false;e.vaiGelar=false;e.hp=0;e.congelado=false;e.gelo=0;e.carga=null;e.preso=0;e.molhado=false;e.post=null;e.volta=0}
+  devendo(o){return o.lado==='i'&&!!this.op.ultimo&&!o.fez&&!/^vorth/.test(o.id)&&o.d.at.some(a=>a.p==='filme')}
+  // o ultimo golpe: de pe com a vida no zero, e nada mais mexe nela
+  ultimoGolpe(e){e.fim=0;e.fez=1;e.cai=1;e.vivo=true;e.hp=0;const a=e.d.at.find(a=>a.p==='filme');this.comecaVez(e);return{a,alvos:this.mira(e,a),solta:1}}
+  cai(e){this.agindo=null;e.cai=0;this.mata(e);this.asa('n',1);return[{t:'morreu',u:e}]}
   fere(o,v,ev,tag={}){ // dano ja calculado
+    if(o.cai)return 0;
     v=Math.max(1,Math.round(v));
     if(o.escudo>0){const a=Math.min(o.escudo,v);o.escudo-=a;v-=a;if(v<=0){ev.push({t:'bloqueou',u:o,v:a});return 0}}
     if(v>=o.hp&&o.lado==='h'&&o.runas.has('teimosia')&&!o.usouTeimosia){o.usouTeimosia=true;v=o.hp-1;ev.push({t:'teimosia',u:o})}
     o.hp-=v;ev.push(Object.assign({t:'dano',u:o,v},tag));
     if(o.hp<=0&&o.lado==='i'&&o.d.volta&&!o.voltou&&!tag.caldeira){o.voltou=1;o.vaiGelar=false;o.hp=Math.round(o.hpMax*o.d.volta);o.congelado=false;o.gelo=0;o.carga=null;ev.push({t:'religou',u:o});return v}
+    // chefe que ainda nao mostrou o especial filmado nao cai de uma vez: para no zero e solta ele como ultimo golpe
+    if(o.hp<=0&&this.devendo(o)){this.mata(o);o.fim=1;ev.push({t:'resiste',u:o});return v}
     if(o.hp<=0){this.mata(o);ev.push({t:'morreu',u:o});if(o.lado==='i'){this.asa('n',1);if(o.d.explode){ev.push({t:'explodiu',u:o});for(const e of this.vivos('i'))this.fere(e,o.atk*o.d.explode*(100/(100+e.def*2.2)),ev,{tipo:'fogo',contra:1})}}}
     return v;
   }
@@ -207,7 +214,7 @@ class Batalha{
     let m=a.mult*e.atk*(100/(100+h.def*(h.provoca>0?2:1)*1.6))*(eco?.6:1)*(.95+this.rng()*.1);if(q===1)m*=n==null?.45:.66-.42*n;
     const d=this.fere(h,m,ev,{q,golpeInimigo:1});
     if(d&&q===0){if(a.atrasa){h.av+=10000/h.spd*a.atrasa;ev.push({t:'atrasou',u:h})}if(a.rouba&&this.folego>0){this.folego--;ev.push({t:'roubou',u:h})}}
-    if(d&&e.d.vamp){const c=Math.round(d*e.d.vamp);e.hp=Math.min(e.hpMax,e.hp+c);ev.push({t:'cura',u:e,v:c})}
+    if(d&&e.d.vamp&&!e.cai){const c=Math.round(d*e.d.vamp);e.hp=Math.min(e.hpMax,e.hp+c);ev.push({t:'cura',u:e,v:c})}
     return ev;
   }
   // o tiro rebatido volta. quem voa cai depois de alguns
@@ -222,7 +229,7 @@ class Batalha{
   caiPostura(o,ev){if(!o.post)return;o.post=null;if(o.vivo)ev.push({t:'posturaCaiu',u:o})}
   // o golpe inteiro acabou: quem tem o que devolver, e a dupla sempre derruba a postura
   fechaGolpe(u,g){const ev=[],V=[];for(const o of this.vivos('i')){if(o.postD){o.postD=0;this.caiPostura(o,ev)}if(o.volta>0){V.push({e:o,v:Math.min(o.volta,u.hpMax*.4)});o.volta=0}}return{ev,V}}
-  estado(){if(!this.vivos('h').length)return'derrota';if(!this.vivos('i').some(e=>!/^roda/.test(e.id)))return this.fila.length?'fase':'vitoria';return null}
+  estado(){if(!this.vivos('h').length)return'derrota';if(!this.vivos('i').some(e=>!/^roda/.test(e.id)))return this.inimigos.some(e=>e.fim)?'ultimo':this.fila.length?'fase':'vitoria';return null}
   proximaFase(){const id=this.fila.shift(),l=REFORCO[id]||[id];this.inimigos=[];l.forEach(i=>this.entra(i));this.inimigos.forEach(e=>e.av=10000/e.spd*(.7+.2*this.rng()));return this.inimigos}
   get xp(){return this.inimigos.reduce((s,e)=>s+(e.d.xp||0),0)}
 }

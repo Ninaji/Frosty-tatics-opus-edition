@@ -62,7 +62,7 @@ Object.assign(Bat,{
     finally{b.filma=0;if(S)S.some();YV=y0;Rig.espada8=espada;this.jogo=null;this.esp=null;this.desenho=null;v.s.g.visible=true;v.x=ox;v.z=oz;v.y=0;v.ro=0;Som.abafa(false);Gfx.u.croma.value=0;Gfx.u.rebob.value=0;Gfx.vel=4}
     this.clarao(1,1,1,.08);v.q(1);Gfx.poeira(ox,oz,18,0xd8d0f0,2.4);Gfx.bate(.4);Som.toca('pancada',{vol:.6});this.camBase();yield* espera(.45);v.q(0);this.banner=null}
 });
-{const p0=Bat.padrao;Bat.padrao=function*(e,v,d,i,n){if(d.a.p==='filme'){yield* this.especial(e,v,d,i,n);return}yield* p0.call(this,e,v,d,i,n)}}
+{const p0=Bat.padrao;Bat.padrao=function*(e,v,d,i,n){if(d.a.p==='filme'){e.fez=1;yield* this.especial(e,v,d,i,n);return}yield* p0.call(this,e,v,d,i,n)}}
 // ---- Vorthrax: ele salta do chao, e os golpes da ficha acontecem no ar, por cima do palco ----
 const abreV=(S,v)=>{v.s.g.visible=false;Object.assign(S.D,{x:v.x,y:-YV+1.7,vis:1,g:8,fl:0});S.D.kx=0;Gfx.poeira(v.x,v.z,30,0xd8d0f0,3);Som.toca('vento',{tom:.7});Som.toca('impacto',{vol:.6});Gfx.bate(.7);for(const n in S.el.PD.p){S.el.PD.p[n].x=v.x+rnd(-3,3);S.el.PD.p[n].y=4}};
 ESPECIAIS.estrela={ato:'estrela',alto:3.1,f:1.9,abre:abreV};

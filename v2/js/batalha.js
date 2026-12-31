@@ -41,7 +41,7 @@ const Bat={
   // ---------- entrada ----------
   *lutar(op){
     this.op=op;const L=op.lista||LUTAS[op.luta],nv=op.nivel||(/^[fhi]/.test(op.luta||'')&&!op.lista?Math.max(L[1],Math.min(Jogo.nivel-2,L[1]+5)):L[1]);this.apert=UI.retrato?.58:1;
-    this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed,alivio:op.alivio||0});
+    this.b=new Batalha(op.so?Jogo.grupo().filter(h=>op.so.includes(h.id)):Jogo.grupo(),L[0],nv,{dif:Jogo.cfg.dif,duplas:op.semDupla?[]:Jogo.duplas,acoes:op.acoes,fila:L[2],emboscada:op.emboscada,branca:Jogo.branca||0,negra:Jogo.negra||0,seed:op.seed,alivio:op.alivio||0,ultimo:!op.final&&!op.treino});
     
     this.itens=Object.assign({},Jogo.itens);this.nums=[];this.avisos=[];this.menu=null;this.fimv=null;this.banner=null;this.letra=0;this.guia=null;this.lento=1;this.dicas=op.tut||null;this.total=0;this.combo=0;this.rec=[];this.falas=[];this.balao=[];this.falaT=2;this.marca=null;this.jogo=null;this.cut=null;this.titulo=null;this.desenho=null;this.riscos=null;
     this.mus=op.musica||'luta';this.selos=[];Cena.palco(op.palco);this.vis=new Map();const P=(UI.retrato?EMPE:LADOS.h)[this.b.herois.length-1];this.b.herois.forEach((u,i)=>this.poe(u,P[i]));this.entraInimigos();
@@ -51,7 +51,8 @@ const Bat={
     this.camBase();
     if(op.treino)return yield* op.treino(this);
     while(1){
-      const s=this.b.estado();
+      const s=this.b.estado(),z=s!=='derrota'&&this.b.inimigos.find(e=>e.fim);
+      if(z){yield* this.ultimoAto(z);continue}
       if(s)this.esvazia();
       if(s==='fase'){yield* this.fase();continue}
       if(s)return yield* this.acaba(s);
@@ -59,6 +60,9 @@ const Bat={
       if(u.lado==='h')yield* this.vezHeroi(u);else{let mais=0;if(this.b.acoes.length){const r=yield* this.descarrega(u);if(r==='pula')continue;mais=r}yield* this.vezInimigo(u);u.av+=mais}
     }
   },
+  // o chefe chegou a zero sem ter usado o especial: ele se segura de pe, solta, e so entao cai
+  *ultimoAto(e){const b=this.b,v=this.v(e);yield* this.pausaReacao();this.menu=null;this.banner=null;const d=b.ultimoGolpe(e);v.descongela();v.q(1);this.camEm(v,{d:12,k:.4});this.aviso('Último golpe!',COR.mal,1.5);Som.toca('carga',{vol:.7,tom:.8});for(let i=0;i<18;i++)Gfx.p({x:v.px+rnd(-1,1),y:v.cy+rnd(-.8,1),z:v.z+.3,vy:rnd(.6,2),s:rnd(.2,.5),s1:.05,cor:0xff7088,a:.8,vida:rnd(.5,1),tipo:'brilho'});yield* espera(this.robo?.1:.8);
+    yield* this.padrao(e,v,d,0,1);yield* this.pausaReacao();if(b.estado()==='derrota')return;this.mostra(b.cai(e));yield* espera(.4)},
   poe(u,p){const v=new Vis(u,p);this.vis.set(u,v);return v},
   // reforco no meio da luta: cada um entra pelo lado
   *chegam(L){const I=this.b.vivos('i'),P=(UI.retrato?EMPEI:LADOS.i)[Math.min(3,I.length-1)],us=I.filter(u=>this.v(u)).map(u=>this.v(u)),liv=P.filter(p=>!us.some(w=>Math.hypot(w.hx-p[0],w.hz-p[1])<1.3));L.forEach((u,i)=>{const p=liv[i]||[-5.6+i*1.2,2.2-i*1.4],w=this.poe(u,p);w.x=w.hx-5;Som.toca('passo');Cor.roda(anima(.5,k=>{w.x=lerp(w.hx-5,w.hx,k)},easeOut))});yield* espera(.55)},
@@ -203,6 +207,7 @@ const Bat={
       case'congelou':v.congela();v.cor(.8,.97,1,1);Gfx.onda(x,y,z,{r:2.4,cor:0x9fe8ff,dur:.5});Gfx.neveFina(x,y,z,22,0xe8faff,1.3);Som.toca('congela');this.num(v,'CONGELADO',{s:34,c:'#c8f2ff',d:1.3,vx:0,y:v.y+v.alt*1.02});Gfx.bate(.14);this.trava=.09;break;
       case'quebra':{v.descongela();this.combo++;const n=Jogo.conta('quebras');Gfx.caco(x,y,z,44,1.15);Gfx.neveFina(x,y,z,40,0xffffff,1.9);Gfx.onda(x,y,z,{r:4.4,cor:0xc8f4ff,dur:.55});Gfx.onda(x,.08,v.z,{r:4,cor:0x7fd0ff,chao:1,dur:.6});Gfx.bate(.75);this.trava=.17;this.clarao(.75,.95,1,.75);Som.toca('quebra');this.palavra={t:this.combo>1?'QUEBRA ×'+this.combo:'QUEBRA!',k:0};Gfx.u.croma.value=.012;v.ox=-.5;if(e.por)this.bordao(e.por,'quebra',{p:.4});break}
       case'morreu':v.morto=true;v.descongela();if(e.u.lado==='i'){if(!(this.b.fila.length||this.op.final)||!e.u.d.chefe){v.some_=true;Gfx.neveFina(x,y,z,16,0xd0b0ff);Som.toca('some')}else v.tombou=true}else{Som.toca('cai');v.s.quadro(4);for(const h of this.b.herois)if(h!==e.u&&h.vivo){this.bordao(h,'caiu',{p:.9});break}Cor.roda(anima(.4,k=>{v.tomba=k}))}break;
+      case'resiste':v.descongela();v.cor(1,.4,.5,.9);v.ox=-.25;Gfx.bate(.3);Som.toca('pancada',{vol:.6});break;
       case'levantou':v.morto=false;v.tomba=0;v.q(0);this.bordao(e.u,'levanta',{p:.9});Gfx.onda(x,y,z,{cor:0xffe0a0,r:2});Som.toca('cura');this.num(v,'De pé!',{c:COR.ouro,s:30});break;
       case'escudo':Gfx.onda(x,y,z,{cor:0xfff0c0,r:1.5});this.num(v,'Escudo '+e.v,{c:COR.luz,s:26});break;
       case'bloqueou':this.num(v,'Escudo',{c:COR.luz,s:28});Gfx.faisca(x,y,z,8,0xfff0c0);Som.toca('bloqueio');break;

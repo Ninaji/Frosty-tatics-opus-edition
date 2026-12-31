@@ -4,7 +4,7 @@ Object.assign(Bat,{
     if(!this.on||!this.b)return;const X=UI.x,W=UI.W,H=UI.H,R=UI.retrato,b=this.b;
     if(this.on==='final'){if(this.jogo&&this.jogo.ui)this.jogo.ui(R);this.tracoUI(UI.dt);this.riscosUI(UI.dt);const d=this.desenho&&this.desenho.fase!=='some';for(const q of this.balao)if(!d&&!Hist.im)this.fala1(q,R);return}
     if(this.letra>0){X.fillStyle='#000';const h=H*.1*this.letra;X.fillRect(0,0,W,h);X.fillRect(0,H-h,W,h)}
-    if(!this.cut&&!this.res&&!this.rebob&&!this.grito&&!(this.jogo&&this.jogo.ui)){for(const e of b.inimigos)if(e.vivo&&!this.treinoD)this.placa(e);if(!this.treinoD){this.fila(R);b.herois.forEach((h,i)=>this.ficha(h,i,R));this.asas(R);this.filaUI(R)}}
+    if(!this.cut&&!this.res&&!this.rebob&&!this.grito&&!(this.jogo&&this.jogo.ui)){for(const e of b.inimigos)if((e.vivo||e.fim)&&!this.treinoD)this.placa(e);if(!this.treinoD){this.fila(R);b.herois.forEach((h,i)=>this.ficha(h,i,R));this.asas(R);this.filaUI(R)}}
     for(const n of this.nums)this.numero(n);
     if(this.jogo&&this.jogo.ui)this.jogo.ui(R);this.tracoUI(UI.dt);this.riscosUI(UI.dt);this.selosUI(UI.dt);if(this.legenda)this.legendaUI(R);if(this.grito)this.gritoUI(R);
     if(this.palavra&&!this.res&&!this.grito&&!this.nm10)this.palavra10(R);if(this.nm10)this.nome10UI(R);

@@ -2124,6 +2124,7 @@ const JA={
 "O golpe inimigo vem como um risco vermelho e cruza a sua linha na marca. Segure e siga a linha até o fim, ou corte em cada marca. No tempo certo você apara: zero de dano e 1 floco em quem bateu.":"敵の​攻撃は​赤い線で​来て、​印の​ところで​白い​線と​交わる。​押したまま​最後まで​線を​なぞるか、​印ごとに​斬ろう。​うまく​パリィできれば​ダメージは​ゼロ、​相手に​雪が​1つ付く。",
 "O símbolo cortado devolve.":"斜線の​印は​跳ね返す。",
 "Afiando a Geada Eterna. Melhor com som.":"「永遠の​霜」を​研いでいます。​音を​出すのが​おすすめです。",
+"Último golpe!":"最後の一撃！",
 };
 // frases com numero ou nome no meio
 const JA_R=[[new RegExp('^(.+) ('+T_NOMES+')$'),m=>{const L=[m[2]];let n=m[1],q;while(JA[n]===undefined&&(q=JA_R[0][0].exec(n))){L.unshift(q[2]);n=q[1]}return L.map(a=>trad(a)).join('')+trad(n)}],
