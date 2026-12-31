@@ -6,7 +6,7 @@ const fk=(...a)=>a.join(':');
 Object.assign(Cena,{
   // parede reta, para predio e galeria. a que fica na frente de quem anda e baixa, para nao tapar
   muralha(M,g,o={}){const T=o.t||'t_tijolo',top=o.topo||T,H=o.h||2.2,cor=o.cor,B=.36,perto=(x,z)=>o.piso&&[1,2,3].some(k=>o.piso(x,z-k)),h=(x,z)=>perto(x,z)?B:H,s=o.esc||.5,tc={cor:o.tcor||0x8a86a0};
-    for(let z=o.z0;z<o.z1;z++)for(let x=o.x0;x<o.x1;x++){if(!g(x,z))continue;const y=h(x,z);M.face(top,[[x,y,z+1],[x+1,y,z+1],[x+1,y,z],[x,y,z]],[[x*s,-(z+1)*s],[(x+1)*s,-(z+1)*s],[(x+1)*s,-z*s],[x*s,-z*s]],tc);
+    for(let z=o.z0;z<o.z1;z++)for(let x=o.x0;x<o.x1;x++){if(!g(x,z))continue;const y=h(x,z);M.face(y===B&&o.topoB||top,[[x,y,z+1],[x+1,y,z+1],[x+1,y,z],[x,y,z]],[[x*s,-(z+1)*s],[(x+1)*s,-(z+1)*s],[(x+1)*s,-z*s],[x*s,-z*s]],tc);
       const lado=(p,q,i,j,u)=>{const v=g(i,j)?h(i,j):0;if(v>=y)return;M.face(T,[[p[0],v,p[1]],[q[0],v,q[1]],[q[0],y,q[1]],[p[0],y,p[1]]],[[u*s,v*s],[(u+1)*s,v*s],[(u+1)*s,y*s],[u*s,y*s]],{cor})};
       lado([x,z+1],[x+1,z+1],x,z+1,x);lado([x+1,z+1],[x+1,z],x+1,z,z);lado([x,z],[x,z+1],x-1,z,z)}},
   tocha(x,z,o={}){const n=Arte.ou('c_tocha','c_poste'),s=this.placa(n,x,z,o.larg||.72,{janela:.9,fundo:.3,flip:o.flip}),f=o.flip?-1:1,lx=x-f*.42,y=1.62;this.luzes.push({x:lx,y,z:z+.4,cor:o.cor||0xff9a48,f:.95,r:6.5,pisca:1});let k=0;Gfx.anim.push(dt=>{k+=dt;while(k>.06){k-=.06;Gfx.p({x:lx+rnd(-.08,.08),y,z:z+.06,vx:rnd(-.1,.1),vy:rnd(.6,1.3),s:rnd(.2,.36),s1:.03,cor:o.cor||(Math.random()<.5?0xff7a20:0xffc040),a:.7,vida:rnd(.3,.6)})}});return s},
