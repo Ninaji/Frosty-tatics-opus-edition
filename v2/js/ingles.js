@@ -2349,6 +2349,8 @@ const EN={
 "Docas de Velaryn":"Velaryn Docks",
 "Esgoto de Velaryn":"Velaryn Sewers",
 "o chefe":"the boss",
+"Jornada completa. O quadro da guilda ainda tem caçadas":"Journey complete. The guild board still has hunts",
+"Jornada completa. Ecos sem Fim espera no título":"Journey complete. Endless Echoes awaits on the title screen",
 "Clique no jogo para usar o teclado":"Click the game to use the keyboard",
 "Inimigos leves, que agem 1 vez. Para quem veio pela conversa.":"Light enemies that act once. For those here for the story.",
 "O jogo como foi pensado. Cada inimigo age 2 vezes.":"The game as intended. Each enemy acts twice.",

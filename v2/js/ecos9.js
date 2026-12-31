@@ -36,3 +36,6 @@ Object.assign(Ecos,{
   const w=R?W-60:320,h=R?138:230,n=this.op.O.length;this.op.O.forEach((o,i)=>{const x=R?30:W/2-(n*w+(n-1)*22)/2+i*(w+22),y=R?H*.3+i*(h+16):H*.36,ac=UI.area('x'+i,x,y,w,h),f=UI.focado('x'+i);UI.painel(x,y-(f?8:0),w,h,{l:f?COR.ouro:undefined,lw:f?3:1.5,c0:f?'rgba(60,88,170,.95)':undefined});
     if(o.arma){const A=ARMAS[o.arma],s=R?72:84,xt=R?x+110:x+24;UI.arma(o.arma,R?x+22:x+w-s-20,R?y+30:y+h-s-18,s);UI.t(o.t,xt,y+44,{s:26,p:800,max:w-(xt-x)-20});UI.t(trad(LUG_F[A.l])+(A.so?', '+trad('só para '+HEROES[A.so].nome):''),xt,y+70,{s:18,c:COR.fraco,cru:1});somaTxt(A.b).forEach(([t,c],j)=>UI.t(t,R?xt+(j%2)*150:xt,R?y+98+(j/2|0)*26:y+104+j*28,{s:22,p:800,c,cru:1}))}
     else{UI.t(o.t,x+24,y+48,{s:28,p:800,max:w-44});UI.texto(o.d,x+24,y+84,w-48,{s:22,c:COR.fraco})}if(ac)this.op.r=i})}}
+// depois do fim, o canto da tela diz o que ainda ha para fazer
+{const resta=()=>{const L=['cg1a','cg1b','cg1c','cg2a','cg2b','cg2c',...CACADAS.map(q=>q.id)].some(k=>!Jogo.flags[k]);return L?'Jornada completa. O quadro da guilda ainda tem caçadas':'Jornada completa. Ecos sem Fim espera no título'};
+for(const id of['guilda','velaryn']){const M=MAPAS[id],o0=M.obj;M.obj=function(){return Jogo.flags.fim?resta():o0?o0.call(this):null}}}
