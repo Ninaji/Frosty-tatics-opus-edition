@@ -2,7 +2,7 @@
 // Tudo e marcado no compasso da musica (final2, 174 batidas por minuto). Cada parte so inscreve o que acontece em que batida; o laco toca.
 // Gestos, os mesmos do resto do jogo: linha branca = risque por cima; seta ambar = risque de volta nele; seta verde = puxe para fugir.
 PALCOS.voo8={ceu:'c_jardim',chao:{a:'t_marmore',b:'t_estrelas',cor:0x8c84b4},luz:{fundo:0x241c48,neb:0x584c84,ceu:0xf0e4ff,chao:0x6a5a90,amb:.86,sol:0xffe2b8,solF:.62,dir:[-5,10,9],n0:60,n1:150,tinta:[1.02,1,1.03],sombra:[.02,.005,.06]},vazio:2};
-const VB=60/174,YV=60,COR_V={corta:'150,226,255',apara:'255,196,104',puxa:'120,255,186',onda:'96,190,255',eco:'206,150,255',traco:'255,238,200'};
+let YV=60;const VB=60/174,COR_V={corta:'150,226,255',apara:'255,196,104',puxa:'120,255,186',onda:'96,190,255',eco:'206,150,255',traco:'255,238,200'};
 // ---- o ceu que corre: o fundo do lugar, nuvens em camadas, pedras soltas ----
 class Ceu8{
   constructor(){const G=this.G=new THREE.Group();G.position.set(0,YV,0);Gfx.scene.add(G);this.V=[0,0];this.v=[0,0];this.h=.62;this.L=[];this.cor=new THREE.Color(1,1,1);this.corA=new THREE.Color(1,1,1);
@@ -37,7 +37,8 @@ class Pedra8{
 class Voo8{
   constructor(){const R=this.R=UI.retrato,F=folhaLuta('frosty'),at=ATLAS[F],d=Jogo.cfg.dif;this.ef=CHIBI.frosty*(at.corpo?at.ch/at.corpo:1/(CORPO[F]||.84))/PECAS.frosty.h;this.ed=R?.0168:.0215;this.xk=R?.67:1;this.yk=R?1.55:1;this.d0=R?21.5:16.6;
     this.dif=d==='historia'||d===0?0:d==='dificil'||d===2?2:1;this.max=[9,6,5][this.dif];this.folga=[1.3,1,.84][this.dif];this.vida=this.max;this.F={x:4,y:-1,g:0,fl:0,s:1,incl:-58,esp:18,bat:9,pose:0,ex:0,ey:0,kx:0,ky:0,vis:1,cor:0};this.D={x:-4,y:1,g:0,fl:0,s:1,kx:0,ky:0,vis:1};this.C={x:0,y:0,d:this.d0,rolo:0};
-    this.ceu=new Ceu8();this.v=new Voador(this.ed);this.M=new Montagem(300,280,150,150,this.ef,0);this.mo=new Molas();this.fa=0;this.t=0;this.b=0;this.slo=1;this.Q=[];this.T=[];this.La=[];this.P=[];this.fora=[];this.fx=[];this.selos=[];this.inv=0;this.rs=0;this.on=true;this.fase=0;this.ind=0;this.gm=new Puxao();this.leg=null;this.auto=Jogo.cfg.tempo==='auto'||!!Bat.robo;this.tent={}}
+    this.ceu=this.novoCeu();this.v=new Voador(this.ed);this.M=new Montagem(300,280,150,150,this.ef,0);this.mo=new Molas();this.fa=0;this.t=0;this.b=0;this.slo=1;this.Q=[];this.T=[];this.La=[];this.P=[];this.fora=[];this.fx=[];this.selos=[];this.inv=0;this.rs=0;this.on=true;this.fase=0;this.ind=0;this.gm=new Puxao();this.leg=null;this.auto=Jogo.cfg.tempo==='auto'||!!Bat.robo;this.tent={}}
+  novoCeu(){return new Ceu8()}
   // ---- inscricao: em que batida acontece o que ----
   em(b,f){this.Q.push({b,f})}
   // leva os valores de o ate P entre as batidas b0 e b1
