@@ -31,7 +31,7 @@ const EN={
 "Corte a pedra!":"Cut the stone!",
 "Reescreva a runa!":"Rewrite the rune!",
 "direção do inimigo na hora certa. Espaço só bloqueia.":"toward the enemy at the right moment. Space only blocks.","a seta de cada fio, na ordem.":"the arrow of each thread, in order.","a direção da seta, quando estiver quase cheio.":"the direction of the arrow, when it is almost full.","aperte para cima ou para baixo quando a ponta chegar na marca. Espaço só bloqueia.":"press up or down when the tip reaches the mark. Space only blocks.","TUDO DE UMA VEZ":"ALL AT ONCE",
-"ataque":"attack","defesa":"defense","magia":"magic","quebra":"break","vida":"life","velocidade":"speed","vestida":"worn","Em dupla  (Q)":"Duo  (Q)",
+"ataque":"attack","defesa":"defense","magia":"magic","quebra":"break","vida":"health","velocidade":"speed","vestida":"worn","Em dupla  (Q)":"Duo  (Q)",
 "Golpe de treino":"Training strike","QUASE":"ALMOST","seta ou WASD na direção da linha branca. Z ou Espaço só bloqueia.":"arrow or WASD in the direction of the white line. Z or Space only blocks.",
 "traço":"stroke","traços":"strokes","EM DUPLA!":"DUO!","Em dupla":"Duo","Golpe em dupla":"Duo strike","CAIU!":"DOWN!","RELIGOU":"REBOOTED","BUM!":"BOOM!","Rebatido":"Returned","PERFEITO":"PERFECT","Nível ":"Level ","O símbolo cortado devolve.":"The crossed-out symbol bounces back.",
 // ---- mapas2 ----
@@ -123,7 +123,7 @@ const EN={
 "sem bônus":"no bonus",
 "Equipamento":"Gear",
 "Nada vestido":"Nothing worn",
-"Vida":"Life",
+"Vida":"Health",
 "Ataque":"Attack",
 "Magia":"Magic",
 "Quebra":"Break",
