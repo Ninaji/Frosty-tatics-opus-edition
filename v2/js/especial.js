@@ -31,7 +31,7 @@ class Especial extends Voo8{
       k=Math.max(1,1+.3*(z(x-hw-B[0])+z(B[2]-x-hw))/hw,1+.3*(z(y-hh-B[1])+z(B[3]-y-hh))/hh,(B[2]-B[0])/2/hw,(B[3]-B[1])/2/hh);X=clamp(x,B[2]-hw*k,B[0]+hw*k)-x;Y=clamp(y,B[3]-hh*k,B[1]+hh*k)-y}
     const q=Q.corte?1:1-Math.exp(-10*d0);e.x+=(X-e.x)*q;e.y+=(Y-e.y)*q;e.k+=(k-e.k)*q;C.x+=e.x;C.y+=e.y;C.d*=e.k}
   // ---- palco ----
-  elenco(){if(this.el)return this.el;const E=super.elenco();E.IL.scale.setScalar(1e-4);return E}
+  elenco(){if(this.el)return this.el;const E=super.elenco();E.IL.scale.setScalar(1e-4);E.CA.M.oy+=47;return E}
   segue(){this.fim=1}
   ato(f,...a){const Q=super.ato(f,...a)||this.dir,c=Q.cena;Q.cena=(t,dt,d0)=>{c(t,dt,d0);const s=this.sub,F=this.F,E=this.el;if(!s)return;const w=s==='baleia'?E.BA:E.CA;w.oc=1;w.vis=1;w.x=F.x;w.y=F.y-(s==='baleia'?0:1);w.z=.6;w.g=0;w.ras=null;w.fl=s==='baleia'?1:0;if(s==='baleia')w.pose=F.oc?'defesa':'espera';else w.so=0};return Q}
   // aqui ninguem fala: o balao cobriria a seta
@@ -39,9 +39,9 @@ class Especial extends Voo8{
   // onde cada uma fica, de pe no chao de verdade
   posto(dt){const E=this.el,F=this.F,t=this.t,s=Math.sin,R=this.R,G=-YV,m=(o,x,y,k=5)=>{const e=1-Math.exp(-k*dt);o.x+=(x-o.x)*e;o.y+=(y-o.y)*e};E.CA.pisa=0;
     if(!E.CA.oc){E.CA.vis=1;E.CA.so=0;m(E.CA,R?2.6:4.7,G,6);E.CA.lan=34+4*s(t*2);E.CA.ang=0;E.CA.pas=0;E.CA.ras=null;E.CA.z=.4;E.CA.fl=0}
-    if(!E.BA.oc){E.BA.vis=1;E.BA.pose='espera';E.BA.ras=null;E.BA.g=0;E.BA.fl=0;E.BA.z=-.3;m(E.BA,R?3.1:6.2,G+this.peB,6)}
-    if(!F.oc){if(F.ps!=='pe'){F.ps='pe';this.pe('preparar',-3,{vento:6})}F.g*=Math.exp(-8*dt);F.fl=0;F.ras=null;F.z=.6;F.bat=5;m(F,R?1.1:2.4,G+this.peF,6)}}
-  get peF(){return 122*this.ef*ESTICA*.98}get peB(){return this.ef*ESTICA*88}
+    if(!E.BA.oc){E.BA.vis=1;E.BA.pose='espera';E.BA.ras=null;E.BA.g=0;E.BA.fl=0;E.BA.z=-.3;m(E.BA,R?3.7:7,G+this.peB,6)}
+    if(!F.oc){if(F.ps!=='pe'){F.ps='pe';this.pe('preparar',-3,{vento:6})}F.g*=Math.exp(-8*dt);F.fl=0;F.ras=null;F.z=.6;F.bat=5;m(F,R?.9:2,G+this.peF,6)}}
+  get peF(){return 66*this.ef*ESTICA}get peB(){return this.ef*ESTICA*36}
   passo(d0){super.passo(d0);this.B.balao.length=0;Gfx.g.pitch=(this.C.pitch||0)+(this.op.pitch??.05);if(this.R&&Gfx.g.y!=null)Gfx.g.y+=this.D.vis?.3:1.3;const E=this.el;
     for(const q of this.H){const w=q.w,id=q.h.id,a=id==='frosty'?{x:this.fp()[0],y:this.fp()[1]-1}:id==='claudia'?E.CA:{x:E.BA.x,y:E.BA.y-1};w.s.g.visible=false;w.x=a.x;w.y=Math.max(0,YV+a.y);w.z=.4;if(!q.h.vivo){if(id==='frosty')this.F.vis=0;else(id==='claudia'?E.CA:E.BA).vis=0}}
     if(!this.viva('frosty'))this.M.r.mesh.visible=false;if(!this.viva('claudia'))E.CA.M.r.g.visible=false;if(!this.viva('baleia'))E.BA.M.r.g.visible=false;
@@ -56,11 +56,11 @@ Object.assign(Bat,{
     const B=this,b=this.b,a=d.a,def=ESPECIAIS[a.cena],y0=YV,ox=v.x,oz=v.z,espada=Rig.espada8;this.acaoI=n>1?{i,n}:null;this.banner={t:a.nome,c:COR.mal};let S=null;
     // o anuncio, ainda no palco: ele se arma, a camera fecha
     Gfx.vel=5;Gfx.foca({x:v.px+.9,y:Math.min(3.4,v.cy+.5),z:0,d:11,yaw:-.1,pitch:.1});v.q(1);Som.toca('carga',{tom:.7});Som.toca(def.som||'chefe',{vol:.6});yield* anima(.55,k=>{v.ox=.05*Math.sin(k*60)*k;Gfx.bate(.06)},x=>x);v.q(2);yield* espera(.12);
-    try{b.filma=1;YV=def.alto??3;S=new Especial(this,e,v,d);S.op=def;S.elenco();const E=S.el;Object.assign(S.F,{x:(this.v(b.herois[0])||{x:2.4}).hx,y:-YV+S.peF,vis:1});E.CA.x=4.7;E.CA.y=-YV;E.BA.x=6.2;E.BA.y=-YV+S.peB;E.CA.pisa=0;S.posto(9);this.jogo={ui:()=>S.ui(),info:()=>null};this.esp=S;this.banner=null;if(def.abre)def.abre(S,v);else for(const n in E.PD.p)E.PD.p[n].on=0;S.ato(S[a.cena8||def.ato]||def.ato);S.passo(1e-4);Gfx.foca({},1);
+    try{b.filma=1;YV=def.alto??3;S=new Especial(this,e,v,d);S.op=def;S.elenco();const E=S.el;Object.assign(S.F,{x:(this.v(b.herois[0])||{x:2.4}).hx,y:-YV+S.peF,vis:1});E.CA.x=4.7;E.CA.y=-YV;E.BA.x=7;E.BA.y=-YV+S.peB;E.CA.pisa=0;S.posto(9);this.jogo={ui:()=>S.ui(),info:()=>null};this.esp=S;this.banner=null;if(def.abre)def.abre(S,v);else for(const n in E.PD.p)E.PD.p[n].on=0;S.ato(S[a.cena8||def.ato]||def.ato);S.passo(1e-4);Gfx.foca({},1);
       while(!S.fim&&b.estado()!=='derrota'){const dt=Math.min(.05,(yield)||0);if(dt)S.passo(dt)}
       def.fecha&&def.fecha(S,v)}
     finally{b.filma=0;if(S)S.some();YV=y0;Rig.espada8=espada;this.jogo=null;this.esp=null;this.desenho=null;v.s.g.visible=true;v.x=ox;v.z=oz;v.y=0;v.ro=0;Som.abafa(false);Gfx.u.croma.value=0;Gfx.u.rebob.value=0;Gfx.vel=4}
-    this.clarao(1,1,1,.35);v.q(1);Gfx.poeira(ox,oz,18,0xd8d0f0,2.4);Gfx.bate(.4);Som.toca('pancada',{vol:.6});this.camBase();yield* espera(.45);v.q(0);this.banner=null}
+    this.clarao(1,1,1,.08);v.q(1);Gfx.poeira(ox,oz,18,0xd8d0f0,2.4);Gfx.bate(.4);Som.toca('pancada',{vol:.6});this.camBase();yield* espera(.45);v.q(0);this.banner=null}
 });
 {const p0=Bat.padrao;Bat.padrao=function*(e,v,d,i,n){if(d.a.p==='filme'){yield* this.especial(e,v,d,i,n);return}yield* p0.call(this,e,v,d,i,n)}}
 // ---- Vorthrax: ele salta do chao, e os golpes da ficha acontecem no ar, por cima do palco ----

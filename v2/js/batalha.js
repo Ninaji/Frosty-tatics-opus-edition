@@ -207,7 +207,7 @@ const Bat={
       case'escudo':Gfx.onda(x,y,z,{cor:0xfff0c0,r:1.5});this.num(v,'Escudo '+e.v,{c:COR.luz,s:26});break;
       case'bloqueou':this.num(v,'Escudo',{c:COR.luz,s:28});Gfx.faisca(x,y,z,8,0xfff0c0);Som.toca('bloqueio');break;
       case'escudoCaiu':this.num(v,'Escudo no chão!',{c:COR.ouro,s:28,d:1.3});Gfx.faisca(x-.3,y,z,20);Som.toca('bloqueio');break;
-      case'aparou':Gfx.onda(x-.6,y,z,{cor:0xffffff,r:2.3,dur:.35});Gfx.faisca(x-.6,y,z,18,0xfff2c8);if(e.u.id==='frosty'&&!formaLuz())this.runasNoAr(v);else Gfx.penas(x,y,z,4,true);if(!this.mudo)Som.toca('apara');this.bordao(e.u,'apara',{p:.3});this.para(.05);Gfx.bate(this.meio()?.05:.2);if(!this.mudo&&!this.riscos){this.num(v,'APAROU',{s:34,c:'#fff',vx:0});v.reage(5,.36)}break;
+      case'aparou':if(this.esp&&this.esp.parou9){this.esp.parou9(v,e.q);break}Gfx.onda(x-.6,y,z,{cor:0xffffff,r:2.3,dur:.35});Gfx.faisca(x-.6,y,z,18,0xfff2c8);if(e.u.id==='frosty'&&!formaLuz())this.runasNoAr(v);else Gfx.penas(x,y,z,4,true);if(!this.mudo)Som.toca('apara');this.bordao(e.u,'apara',{p:.3});this.para(.05);Gfx.bate(this.meio()?.05:.2);if(!this.mudo&&!this.riscos){this.num(v,'APAROU',{s:34,c:'#fff',vx:0});v.reage(5,.36)}break;
       case'atrasou':this.num(v,'Atrasado',{s:24,c:COR.fraco});break;
       case'orgulho':v.forcaV=1;break;
       case'molhou':this.num(v,'Molhado',{s:28,c:'#8fd8ff'});for(let i=0;i<10;i++)Gfx.p({x:x+rnd(-.5,.5),y:y+rnd(0,.8),z,vy:-.5,g:5,s:.16,cor:0x90d8ff,vida:.6,tipo:'ponto'});break;
