@@ -53,7 +53,7 @@ void main(){vec2 u=v;
     this.t+=dt;const k=1-Math.exp(-this.vel*dt),c=this.c,g=this.g;for(const i in g)c[i]+=(g[i]-c[i])*k;
     const fl=this.u.flash.value;if(fl.w>0&&!this.seguraFlash)fl.w=Math.max(0,fl.w-dt*3.2);
     this.treme*=Math.exp(-7*dt);if(this.treme<.004)this.treme=0;const s=this.treme*this.tremeOn,T=this.t*47,sx=Math.sin(T*1.3)*s*.5+Math.sin(T*2.1)*s*.3,sy=Math.cos(T*1.7)*s*.5;
-    const C=this.cam,cp=Math.cos(c.pitch),d=c.d*(C.aspect<1.2?Math.min(2.2,1.3/C.aspect):1);C.position.set(c.x+Math.sin(c.yaw)*cp*d+sx,c.y+Math.sin(c.pitch)*d+sy,c.z+Math.cos(c.yaw)*cp*d);C.up.set(Math.sin(c.rolo),Math.cos(c.rolo),0);C.lookAt(c.x+sx*.6,c.y+sy*.6,c.z);if(C.fov!==c.fov){C.fov=c.fov;C.updateProjectionMatrix()}
+    const C=this.cam,cp=Math.cos(c.pitch),d=c.d*(C.aspect<1.2?Math.min(2.2,1.3/C.aspect):1);C.position.set(c.x+Math.sin(c.yaw)*cp*d+sx,c.y+Math.sin(c.pitch)*d+sy,c.z+Math.cos(c.yaw)*cp*d);C.up.set(Math.sin(c.rolo),Math.cos(c.rolo),0);C.lookAt(c.x+sx*.6,c.y+sy*.6,c.z);{const nr=clamp(d*.12,.5,3);if(C.fov!==c.fov||Math.abs(C.near-nr)>.02){C.fov=c.fov;C.near=nr;C.updateProjectionMatrix()}}
     // a neblina conta a partir da camera: em pe ela fica mais longe, entao a neblina recua junto
     if(this.neb&&this.scene.fog){const e=Math.max(0,d-c.d),F=this.scene.fog;F.near=this.neb[0]+e;F.far=this.neb[1]+e*1.25;this.nebV.set(F.near,F.far)}
     C.updateMatrixWorld();this.partPasso(dt);this.fxPasso(dt);for(const f of this.anim)f(dt,this.t);

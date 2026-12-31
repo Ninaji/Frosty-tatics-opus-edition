@@ -17,7 +17,7 @@ class Voador{
   des(){const X=this.M.limpa(),P=this.p,s=Math.sin,t=this.t,B=Rig.aff(0,[190,40],[this.ox,this.oy]),fa=this.fa,esc='rgba(24,10,70,.34)';
     const asa=i=>{const A=ASAV[i],st=this.asa[i],pa=[0,1.9,.7,2.6][i],q=st===2?.25:s(fa-pa),b=[22,56,34,66][i]+P.ab*[.5,1,.5,1][i],g=b+q*[30,34,26,28][i]*P.amp*this.ga[i],T=DRAG[A.n],pv=[A.r[0]-T[0],A.r[1]-T[1]],cor=st?Voador.COR[st]:A.p?'':esc;
       if(st===3){X.save();const N=Rig.mul(B,Rig.aff(b-A.a,pv,A.o,A.e));X.setTransform(N[0],N[3],N[1],N[4],N[2],N[5]);X.beginPath();for(const[u,w]of[[4,-24],[-24,-26],[-15,-12],[-34,-7],[-19,2],[-30,12],[4,12]])X.lineTo(pv[0]+u,pv[1]+w);X.closePath();X.clip();X.drawImage(this.img(A.n,'rgba(196,240,255,.5)'),0,0);X.restore();return}
-      if(st!==2&&P.amp>.3){X.globalAlpha=.32;this.po(X,B,A.n,...A.o,b+s(fa-pa-.75)*[30,34,26,28][i]*P.amp*this.ga[i]-A.a,A.e,cor,pv);X.globalAlpha=1}this.po(X,B,A.n,...A.o,g-A.a,A.e,cor,pv)};
+      if(st!==2&&P.amp>.3){X.globalAlpha=.2;this.po(X,B,A.n,...A.o,b+s(fa-pa-.4)*[30,34,26,28][i]*P.amp*this.ga[i]-A.a,A.e,cor,pv);X.globalAlpha=1}this.po(X,B,A.n,...A.o,g-A.a,A.e,cor,pv)};
     asa(2);asa(3);this.po(X,B,'m_pata',258,51,P.fr2+4*s(t*3+1),1,esc);this.po(X,B,'tras2',203,49,P.tr2+5*s(t*3.4));
     // cauda: fatias que vao virando aos poucos
     {const v=VOO_P.cauda,im=this.img('cauda'),n=20,w=v[2]/n;let x=128,y=48,a=-19.5+P.cau-this.mo('pes')*.5;for(let i=0;i<n;i++){const u=i/n,sx=v[2]-(i+1)*w,gx=w+1.2;a+=P.cur/n+s(t*4.2-i*.34)*(1.1+2.4*u);const r=a*Math.PI/180,c=Math.cos(r),d=Math.sin(r),N=Rig.mul(B,[c,-d,x,d,c,y]);X.setTransform(N[0],N[3],N[1],N[4],N[2],N[5]);X.drawImage(im,Math.max(0,sx-.6),0,gx,v[3],-w,-9,gx,v[3]);x-=c*w;y-=d*w}this.ponta=[x,y]}

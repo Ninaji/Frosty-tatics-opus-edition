@@ -46,3 +46,7 @@ for(const n in D)if(Cena[n]){const f=Cena[n];Cena[n]=function(...a){D[n](...a);r
 // peças soltas de cada mapa
 const S={palma:[[4.3,5.5,.75,.34],[5.6,4.4,.17,.17]],trono4:[[12,3.75,.8,.5]]};
 for(const id in S){const M=MAPAS[id],m0=M.monta;M.monta=function(...a){for(const s of S[id])q(...s);return m0.apply(this,a)}}}
+
+// ---- luz e sombra deitadas no chao ficam sempre por cima dele, sem disputar a mesma altura ----
+{const deita=()=>Gfx.scene.traverse(o=>{const m=o.isMesh&&o.material;if(m&&m.transparent&&m.depthWrite===false&&!m.polygonOffset){m.polygonOffset=true;m.polygonOffsetFactor=-1;m.polygonOffsetUnits=-30}});
+const c0=Campo.abre;Campo.abre=function(...a){const r=c0.apply(this,a);deita();return r};const p0=Cena.palco;Cena.palco=function(...a){const r=p0.apply(this,a);deita();return r}}
