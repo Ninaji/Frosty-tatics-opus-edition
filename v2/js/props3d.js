@@ -99,5 +99,5 @@ Mec.idolo.poe=function(e){e.quad=true;const g=giro(e,{tipo:'idolo'});e.s=casco(g
 Campo.poeBau=function(d,x,z,c){if(d.se&&!d.se())return;const ja=Jogo.flags[d.id],q={x,z},g=giro(q,{tipo:'bau',ab:!!ja}),e=Object.assign({x,z,c,r:.45,solido:true},d,{s:casco(g),g3:g,mudo:!!ja,desenhado:1});Cena.sombraP(x,z,.55);Cena.luzes.push({x,y:.8,z:z+.35,cor:0xffc050,f:ja?.8:.5,r:2.8,pisca:1});this.ents.push(e);return e};
 }
 // posicao da heroina na tela, para furar o que passa na frente
-{const p0=Campo.passo;Campo.passo=function(dt){BALANCO.value=Gfx.t%6283;const r=p0.call(this,dt);const u=this.eu;if(u&&this.on){const v=new V3(u.x,.95,u.z).applyMatrix4(Gfx.cam.matrixWorldInverse),w=-v.z;v.applyMatrix4(Gfx.cam.projectionMatrix);FD.value.set(v.x,v.y,w-.55,.34);ASPECTO.value=Gfx.cam.aspect}return r};
+{const p0=Campo.passo;Campo.passo=function(dt){BALANCO.value=Gfx.t%6283;const r=p0.call(this,dt);const u=this.eu;if(u&&this.on){const v=new V3(u.x,.95+this.chao0(u.x,u.z),u.z).applyMatrix4(Gfx.cam.matrixWorldInverse),w=-v.z;v.applyMatrix4(Gfx.cam.projectionMatrix);FD.value.set(v.x,v.y,w-.55,.34);ASPECTO.value=Gfx.cam.aspect}return r};
 const l0=Bat.lutar;Bat.lutar=function*(o){FD.value.w=0;return yield* l0.call(this,o)}}

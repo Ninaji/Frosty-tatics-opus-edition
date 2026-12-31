@@ -209,7 +209,7 @@ Object.assign(Vel,{
     const nb=S.children.length;barco(m,16.4,35.4,5.6);barco(m,28.6,34.3,4.4);barco(m,5.6,29.4,3.4,1);barco(m,42.4,35,4.2);barco(m,33.4,21.4,4);this.barcos=S.children.slice(nb).filter(q=>q.isGroup);
     // ================= ponte e Aneis do Rio =================
     this.ponte(m,C);for(const x of[36.3,39.8,42.2,45.7])for(const z of[28.12,30.88])this.lume(m,x,C.alt(x,29.5)+.66,z,{f:.42});
-    niv(Y.CAIS,k=>{Cena.torre3d(k,54,27.75,3.1);oc([52.5,27.5],[53.5,27.5],[54.5,27.5],[55.5,27.5],[52.5,26.5],[53.5,26.5],[54.5,26.5],[55.5,26.5],[53.5,25.5],[54.5,25.5]);
+    niv(Y.CAIS,k=>{Cena.torre3d(k,54,27.75,3.1,{pe:2.4});oc([52.5,27.5],[53.5,27.5],[54.5,27.5],[55.5,27.5],[52.5,26.5],[53.5,26.5],[54.5,26.5],[55.5,26.5],[53.5,25.5],[54.5,25.5]);
       for(const[x,y,z]of[[50.5,0,25.6],[49.5,0,25.6],[50,.92,25.6]]){Cena.caixote(k,x,y,z);if(!y)oc([x,z])}for(const[x,z,s]of[[51.4,26.3,1],[48.5,26.2,.95],[53.6,32.4,1]])Cena.barril(k,x,z,s);oc([51.4,26.3],[48.5,26.2]);
       for(const[x,z]of[[47.6,31.6],[52.2,32.8]]){Cena.planta(k,'b',x,0,z,{e:.8});oc([x,z])}Cena.poste(k,46.5,31.4,{flip:1});oc([46.5,31.4]);
       // portao das docas: dois pilares, travessa e lanternas; o tablado segue para fora do mapa

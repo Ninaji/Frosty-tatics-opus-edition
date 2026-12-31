@@ -60,8 +60,15 @@ Object.assign(Cena,{
     const b=new THREE.Mesh(Gfx.geoMancha,Gfx.matMancha);b.scale.set(larg*.62,.9,1);b.rotation.x=-Math.PI/2;b.position.set(x,.016,zf+.25);b.renderOrder=-1;Gfx.scene.add(b)},
   // torre redonda: a folha embrulha a frente do cilindro
   torre3d(M,x,z,larg=2.9,o={}){const t='t_torrev',ox=1282,oy=596,W=354,H=698,k=larg/(1572-1344),U=(px,py)=>[(px-ox)/W,1-(py-oy)/H],Y=p=>(1288-p)*k*VERT,cx=1458,N=14,J={at:1,jan:.9,cor:o.cor},A=i=>-Math.PI/2+Math.PI*i/N;
-    const anel=(r0,r1,p0,p1,c)=>{for(let i=0;i<N;i++){const a=A(i),b=A(i+1),P=(q,r,y)=>[x+Math.sin(q)*r*k,Y(y),z-r1*k*0+(Math.cos(q)*r-150)*k],V=(q,r,y)=>U(cx+Math.sin(q)*r*c,y);M.face(t,[P(a,r0,p0),P(b,r0,p0),P(b,r1,p1),P(a,r1,p1)],[V(a,r0,p0),V(b,r0,p0),V(b,r1,p1),V(a,r1,p1)],J)}};
-    anel(172,130,1288,1130,.99);anel(116,113,1130,860,.99);
+    // a volta inteira: a frente mostra o desenho, as costas repetem a pedra lisa do corpo (sem porta, janela, hera nem lanterna)
+    const P=(q,r,y)=>[x+Math.sin(q)*r*k,Y(y),z+(Math.cos(q)*r-150)*k],anel=(r0,r1,p0,p1,c=.97)=>{for(let i=0;i<N;i++){const a=A(i),b=A(i+1),V=(q,r,y)=>U(cx+Math.sin(q)*r*c,y);M.face(t,[P(a,r0,p0),P(b,r0,p0),P(b,r1,p1),P(a,r1,p1)],[V(a,r0,p0),V(b,r0,p0),V(b,r1,p1),V(a,r1,p1)],J)}},
+      costas=(r0,r1,p0,p1,v0,v1)=>{for(let i=0;i<N;i++){const a=A(i)+Math.PI,b=A(i+1)+Math.PI,V=(q,y)=>U(cx-(.2+.8*Math.abs(Math.sin(q)))*112,y);M.face(t,[P(a,r0,p0),P(b,r0,p0),P(b,r1,p1),P(a,r1,p1)],[V(a,v0),V(b,v0),V(b,v1),V(a,v1)],J)}},
+      aba=(ra,rb,pa,pb,tx,f,op)=>{for(let i=0;i<N*2;i++){const a=i/N*Math.PI,b=(i+1)/N*Math.PI;M.face(tx,[P(a,ra,pa),P(b,ra,pa),P(b,rb,pb),P(a,rb,pb)],f(a,b),op)}};
+    const B=[[1287,174],[1263,172],[1252,164],[1218,150],[1196,143],[1174,135],[1141,131],[1131,126]];for(let i=0;i<B.length-1;i++){const[p,r]=B[i],[q,s]=B[i+1],v=p=>1026-(1287-p)*.62;anel(r,s,p,q);costas(r,s,p,q,v(p),v(q))}
+    anel(116,113,1131,842);costas(116,113,1131,842,1131,842);if(o.pe)costas(174,174,1287+o.pe/(k*VERT),1287,1026,930);
+    // o degrau de pedra em cima da base e o forro de madeira embaixo do telhado
+    aba(126,115,1131,1131,t,(a,b)=>{const V=(q,y)=>U(cx-112+18*Math.abs(Math.sin(q)),y);return[V(a,1140),V(b,1140),V(b,1133),V(a,1133)]},J);
+    aba(146,112,842,846,'t_tabua',(a,b)=>[[a*1.2,0],[b*1.2,0],[b*1.2,.5],[a*1.2,.5]],{cor:0x8a6a58});
     for(let i=0;i<N*2;i++){const a=i/(N*2)*6.283,b=(i+1)/(N*2)*6.283,P=q=>[x+Math.sin(q)*146*k,Y(842),z+(Math.cos(q)*146-150)*k],C=[x,Y(664),z-150*k],s=[Math.sin((a+b)/2)];M.face('t_telhaa',[P(a),P(b),C,C],[[i*.35,0],[i*.35+.35,0],[i*.35+.17,1.3],[i*.35+.17,1.3]],{cor:o.cor})}
     M.caixa('t_tabua',x,Y(664)-.05,z-150*k,.12,.5,.12,{cor:0xffd070});for(const p of[1380,1538])this.luzes.push({x:x+(p-cx)*k,y:Y(1180),z:z+.6,cor:0xffb060,f:.6,r:4,pisca:1})},
   // caixote: seis faces do mesmo desenho
