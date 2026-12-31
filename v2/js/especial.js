@@ -24,8 +24,8 @@ class Especial extends Voo8{
   pend8(){const Q=this.dir,m=.95/VB,q=Q.RI[0];return!!Q.tr||!!q&&q.t-Q.t<.25||this.La.some(l=>l.q<0&&l.b-this.b<m)}
   // a camera ia cortar para elas logo depois: corta ja, junto com a seta
   corta8(Q){const p=this.pend8();if(p&&!this.pe8){const n=Q.PL.find(P=>P.t>Q.t);if(n&&n.t-Q.t<.6)n.t=Q.t}this.pe8=p}
-  caixa8(){const E=this.el,F=this.F,B=[1e9,1e9,-1e9,-1e9],m=(a,b,c,d)=>{B[0]=Math.min(B[0],a);B[1]=Math.min(B[1],b);B[2]=Math.max(B[2],c);B[3]=Math.max(B[3],d)},w={frosty:F,claudia:E.CA,baleia:E.BA};
-    if(this.viva('frosty'))m(F.x-1.3,F.y-1.3,F.x+1.3,F.y+1.5);if(this.viva('claudia'))m(E.CA.x-(E.CA.fl?1.4:1.9),E.CA.y-.1,E.CA.x+(E.CA.fl?1.9:1.4),E.CA.y+2.8);if(this.viva('baleia'))m(E.BA.x-1.1,E.BA.y-1.2,E.BA.x+1.2,E.BA.y+1.4);
+  caixa8(){const E=this.el,F=this.F,B=[1e9,1e9,-1e9,-1e9],m=(a,b,c,d)=>{B[0]=Math.min(B[0],a);B[1]=Math.min(B[1],b);B[2]=Math.max(B[2],c);B[3]=Math.max(B[3],d)},w={frosty:F,claudia:E.CA,baleia:E.BA},perto=w=>w.vis&&Math.abs(w.x)<11; // quem saiu de cena nao puxa a camera
+    if(this.viva('frosty'))m(F.x-1.3,F.y-1.3,F.x+1.3,F.y+1.5);if(this.viva('claudia')&&perto(E.CA))m(E.CA.x-(E.CA.fl?1.4:1.9),E.CA.y-.1,E.CA.x+(E.CA.fl?1.9:1.4),E.CA.y+2.8);if(this.viva('baleia')&&perto(E.BA))m(E.BA.x-1.1,E.BA.y-1.2,E.BA.x+1.2,E.BA.y+1.4);
     for(const l of this.La)if(l.q<0&&l.id&&l.b-this.b<l.W&&w[l.id]){const a=w[l.id],x=a.x+l.d[0]*(this.R?1.5:2),y=a.y+(l.id==='claudia'?1.2:.2)-l.d[1]*1.5;m(x-.7,y-.6,x+.7,y+.6)}return B}
   enquadra(Q,d0){const C=this.C,R=this.R,e=this.en8||(this.en8={x:0,y:0,k:1}),z=n=>Math.max(0,n);let X=0,Y=0,k=1;if(this.pend8()){const B=this.caixa8(),d=C.d*(R?1.12:1)*.268,hh=d*(R?.83:.78),hw=d*UI.W/UI.H*.945,x=C.x,y=C.y+(R?this.D.vis?.3:1.3:0),r=Math.abs(C.rolo||0)*hw*.5;B[1]-=r;B[3]+=r;
       k=Math.max(1,1+.3*(z(x-hw-B[0])+z(B[2]-x-hw))/hw,1+.3*(z(y-hh-B[1])+z(B[3]-y-hh))/hh,(B[2]-B[0])/2/hw,(B[3]-B[1])/2/hh);X=clamp(x,B[2]-hw*k,B[0]+hw*k)-x;Y=clamp(y,B[3]-hh*k,B[1]+hh*k)-y}
