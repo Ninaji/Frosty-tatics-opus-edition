@@ -4,7 +4,7 @@
 const curvaB=(a,b,c,d,n=60)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k])});
 class OndaCha{
   // X de -170 a 450 e Y de 0 a 200, na medida da onda cheia (165 de altura)
-  constructor(e){this.e=e;const X0=-170,W=620,D=new Float32Array(W*4).fill(-9),poe=(P,c,f)=>{for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],x0=Math.round(Math.min(a[0],b[0])),x1=Math.round(Math.max(a[0],b[0]));for(let x=x0;x<=x1;x++){const k=b[0]===a[0]?0:clamp((x-a[0])/(b[0]-a[0]),0,1),y=lerp(a[1],b[1],k),j=(x-X0)*4+c;if(j>=0&&j<W*4)D[j]=D[j]===-9?y:f(D[j],y)}}};
+  constructor(e,pal){this.e=e;const X0=-170,W=620,D=new Float32Array(W*4).fill(-9),poe=(P,c,f)=>{for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]],x0=Math.round(Math.min(a[0],b[0])),x1=Math.round(Math.max(a[0],b[0]));for(let x=x0;x<=x1;x++){const k=b[0]===a[0]?0:clamp((x-a[0])/(b[0]-a[0]),0,1),y=lerp(a[1],b[1],k),j=(x-X0)*4+c;if(j>=0&&j<W*4)D[j]=D[j]===-9?y:f(D[j],y)}}};
     poe(curvaB([430,0],[240,22],[130,158],[10,166]),0,Math.max);poe(curvaB([10,166],[-50,176],[-114,150],[-114,96]),0,Math.max);poe(curvaB([-114,96],[-92,132],[-30,118],[-30,58]),1,Math.max);poe(curvaB([-30,58],[-34,30],[-76,7],[-160,0]),2,Math.max);
     const T=this.T=new THREE.DataTexture(D,W,1,THREE.RGBAFormat,THREE.FloatType);T.minFilter=T.magFilter=THREE.NearestFilter;T.needsUpdate=true;
     // os pedaços em que ela quebra: cada um e a mesma onda vista por uma celula
@@ -48,7 +48,7 @@ void main(){vec2 q=(floor(v/px)+.5)*px;float X=q.x,Y=q.y;if(X<-169.||X>449.)disc
  // rachaduras: seguem os pedaços em que ela vai quebrar
  float ra=d2-d1,al2=r*560.-length(q-vec2(-60.,96.));if(ice>.5&&al2>0.){if(ra<1.5)o=vec3(.05,.13,.36);else if(ra<4.)o=vec3(1.);}
  if(cel>-.5&&ra<2.5)o=vec3(.9,.98,1.);
- gl_FragColor=vec4(o*luz,al);}`});
+ gl_FragColor=vec4(o*luz,al);}`.replace(/vec3\(\.23,\.09,\.05\)|vec3\(\.45,\.20,\.07\)|vec3\(\.70,\.39,\.13\)|vec3\(\.92,\.66,\.31\)|vec3\(1\.,\.93,\.78\)/g,q=>pal?pal[q]||q:q)});
     const g=new THREE.PlaneGeometry(620,205);g.translate(X0+310,102,0);this.geo=g;this.M=new THREE.Mesh(g,this.mk(-1));this.M.frustumCulled=false;this.M.renderOrder=2;this.M.visible=false;Gfx.scene.add(this.M);this.P=null;
     const h=Gfx.hemi,s=Gfx.sol;if(h&&s){const c=new THREE.Color(h.color).multiplyScalar(h.intensity).add(new THREE.Color(s.color).multiplyScalar(s.intensity*.55)),m=Math.max(c.r,c.g,c.b)||1;this.U.luz.value.copy(c.multiplyScalar(1/m)).lerp(new THREE.Color(1,1,1),.35)}}
   // x: mundo; h: altura de 0 a 1; sq: achata (1 = normal)

@@ -70,7 +70,7 @@ class Batalha{
     if(!e.vivo||e.congelado||!e.geloMax)return false;
     if(e.molhado){n*=2;e.molhado=false}e.gelo=Math.min(e.geloMax,e.gelo+n);
     // chefe no meio da propria vez: o gelo enche e espera. ele termina todos os golpes e so entao congela
-    if(e.gelo>=e.geloMax){if(e.d.chefe&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;e.post=null;return true}return false;
+    if(e.gelo>=e.geloMax){if((e.d.chefe||this.filma)&&this.agindo===e){e.vaiGelar=true;return false}e.congelado=true;e.carga=null;e.post=null;return true}return false;
   }
   comecaVez(e){this.agindo=e;e.vaiGelar=false;e.post=null}
   // a vez acabou: devolve true se era a hora de congelar

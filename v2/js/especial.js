@@ -7,10 +7,10 @@ class Especial extends Voo8{
     super();this.limpa();this.limpa();
     Object.assign(this,{B,e,vi:v,dg:d,a:d.a,alt:0});this.titE=e.nome;this.bo={v:v.hp,l:v.hpL,br:0,hp:e.hp,max:e.hpMax};this.xk=this.yk=1;this.dur=1e9;this.L=1;this.D.vis=0;this.F.vis=0;
     this.H=B.b.herois.map(h=>({h,w:B.v(h),vis:B.v(h).s.g.visible}));this.gp=this.H.map(({h,w})=>({id:h.id,v:w.hp,l:w.hp,dor:0,get hp(){return h.hp},get max(){return h.hpMax}}));
-    const o={transparent:true,opacity:0,color:0x03010a,depthWrite:false,fog:false};this.ne=[new THREE.Mesh(new THREE.PlaneGeometry(120,70),new THREE.MeshBasicMaterial(o)),new THREE.Mesh(new THREE.PlaneGeometry(120,30),new THREE.MeshBasicMaterial(o))];this.ne[0].position.set(0,10,-3.4);this.ne[1].position.set(0,.04,8);this.ne[1].rotation.x=-1.5708;for(const m of this.ne){m.renderOrder=-1;m.frustumCulled=false;m.visible=false;Gfx.scene.add(m)}}
+    const o={transparent:true,opacity:0,color:0x03010a,depthWrite:false,fog:false};this.ne=[new THREE.Mesh(new THREE.PlaneGeometry(120,70),new THREE.MeshBasicMaterial(o)),new THREE.Mesh(new THREE.PlaneGeometry(120,80),new THREE.MeshBasicMaterial(o))];this.ne[0].position.set(0,10,-3.4);this.ne[1].position.set(0,.04,33);this.ne[1].rotation.x=-1.5708;for(const m of this.ne){m.renderOrder=-1;m.frustumCulled=false;m.visible=false;Gfx.scene.add(m)}}
   viva(id){const q=this.H.find(q=>q.h.id===id);return!!q&&q.h.vivo}
   // ---- dano e premio passam pelas regras da batalha ----
-  hit(ids,q,f=1){const b=this.B.b,A=Object.assign({},this.a,{mult:this.a.mult*f});let c=0;for(const{h}of this.H)if(ids.includes(h.id)&&h.vivo&&this.e.vivo){const g=this.gp.find(g=>g.id===h.id);if(q===0)g.dor=.4;this.B.mostra(b.recebe(this.e,A,h,q,0,c++>0,q===2?1:q?.5:0))}}
+  hit(ids,q,f=1){const b=this.B.b,A=Object.assign({},this.a,{mult:this.a.mult*f});let c=q===2&&(this.pf=(this.pf||0)+1)>this.a.t.length?1:0;for(const{h}of this.H)if(ids.includes(h.id)&&h.vivo&&this.e.vivo){const g=this.gp.find(g=>g.id===h.id);if(q===0)g.dor=.4;this.B.mostra(b.recebe(this.e,A,h,q,0,c++>0,q===2?1:q?.5:0))}}
   // quem ficou de pe toma o lugar de quem caiu
   get sub(){return this.viva('frosty')?null:this.viva('baleia')?'baleia':'claudia'}
   todas(){return this.H.map(q=>q.h.id)}
@@ -32,7 +32,7 @@ class Especial extends Voo8{
     if(!E.BA.oc){E.BA.vis=1;E.BA.pose='espera';E.BA.ras=null;E.BA.g=0;E.BA.fl=0;E.BA.z=-.3;m(E.BA,R?3.1:6.2,G+this.peB,6)}
     if(!F.oc){if(F.ps!=='pe'){F.ps='pe';this.pe('preparar',-3,{vento:6})}F.g*=Math.exp(-8*dt);F.fl=0;F.ras=null;F.z=.6;F.bat=5;m(F,R?1.1:2.4,G+this.peF,6)}}
   get peF(){return 122*this.ef*ESTICA*.98}get peB(){return this.ef*ESTICA*88}
-  passo(d0){super.passo(d0);this.B.balao.length=0;Gfx.g.pitch=(this.C.pitch||0)+(this.op.pitch??.05);const E=this.el;
+  passo(d0){super.passo(d0);this.B.balao.length=0;Gfx.g.pitch=(this.C.pitch||0)+(this.op.pitch??.05);if(this.R&&Gfx.g.y!=null)Gfx.g.y+=this.D.vis?.3:1.3;const E=this.el;
     for(const q of this.H){const w=q.w,id=q.h.id,a=id==='frosty'?{x:this.fp()[0],y:this.fp()[1]-1}:id==='claudia'?E.CA:{x:E.BA.x,y:E.BA.y-1};w.s.g.visible=false;w.x=a.x;w.y=Math.max(0,YV+a.y);w.z=.4;if(!q.h.vivo){if(id==='frosty')this.F.vis=0;else(id==='claudia'?E.CA:E.BA).vis=0}}
     if(!this.viva('frosty'))this.M.r.mesh.visible=false;if(!this.viva('claudia'))E.CA.M.r.g.visible=false;if(!this.viva('baleia'))E.BA.M.r.g.visible=false;
     const v=this.vi;this.bo.hp=this.e.hp;if(this.D.vis){v.x=this.D.x;v.y=Math.max(0,YV+this.D.y-1.5)}const k=clamp(this.esc||0,0,1)*.94;for(const m of this.ne){m.visible=k>.01;m.material.opacity=k*(m===this.ne[1]?.8:1)}}
@@ -46,10 +46,10 @@ Object.assign(Bat,{
     const B=this,b=this.b,a=d.a,def=ESPECIAIS[a.cena],y0=YV,ox=v.x,oz=v.z,espada=Rig.espada8;this.acaoI=n>1?{i,n}:null;this.banner={t:a.nome,c:COR.mal};let S=null;
     // o anuncio, ainda no palco: ele se arma, a camera fecha
     Gfx.vel=5;Gfx.foca({x:v.px+.9,y:Math.min(3.4,v.cy+.5),z:0,d:11,yaw:-.1,pitch:.1});v.q(1);Som.toca('carga',{tom:.7});Som.toca(def.som||'chefe',{vol:.6});yield* anima(.55,k=>{v.ox=.05*Math.sin(k*60)*k;Gfx.bate(.06)},x=>x);v.q(2);yield* espera(.12);
-    try{YV=def.alto??3;S=new Especial(this,e,v,d);S.op=def;S.elenco();const E=S.el;Object.assign(S.F,{x:(this.v(b.herois[0])||{x:2.4}).hx,y:-YV+S.peF,vis:1});E.CA.x=4.7;E.CA.y=-YV;E.BA.x=6.2;E.BA.y=-YV+S.peB;E.CA.pisa=0;S.posto(9);this.jogo={ui:()=>S.ui(),info:()=>null};this.esp=S;this.banner=null;def.abre&&def.abre(S,v);S.ato(S[a.cena8||def.ato]||def.ato);S.passo(1e-4);Gfx.foca({},1);
+    try{b.filma=1;YV=def.alto??3;S=new Especial(this,e,v,d);S.op=def;S.elenco();const E=S.el;Object.assign(S.F,{x:(this.v(b.herois[0])||{x:2.4}).hx,y:-YV+S.peF,vis:1});E.CA.x=4.7;E.CA.y=-YV;E.BA.x=6.2;E.BA.y=-YV+S.peB;E.CA.pisa=0;S.posto(9);this.jogo={ui:()=>S.ui(),info:()=>null};this.esp=S;this.banner=null;if(def.abre)def.abre(S,v);else for(const n in E.PD.p)E.PD.p[n].on=0;S.ato(S[a.cena8||def.ato]||def.ato);S.passo(1e-4);Gfx.foca({},1);
       while(!S.fim&&b.estado()!=='derrota'){const dt=Math.min(.05,(yield)||0);if(dt)S.passo(dt)}
       def.fecha&&def.fecha(S,v)}
-    finally{if(S)S.some();YV=y0;Rig.espada8=espada;this.jogo=null;this.esp=null;this.desenho=null;v.s.g.visible=true;v.x=ox;v.z=oz;v.y=0;v.ro=0;Som.abafa(false);Gfx.u.croma.value=0;Gfx.u.rebob.value=0;Gfx.vel=4}
+    finally{b.filma=0;if(S)S.some();YV=y0;Rig.espada8=espada;this.jogo=null;this.esp=null;this.desenho=null;v.s.g.visible=true;v.x=ox;v.z=oz;v.y=0;v.ro=0;Som.abafa(false);Gfx.u.croma.value=0;Gfx.u.rebob.value=0;Gfx.vel=4}
     this.clarao(1,1,1,.35);v.q(1);Gfx.poeira(ox,oz,18,0xd8d0f0,2.4);Gfx.bate(.4);Som.toca('pancada',{vol:.6});this.camBase();yield* espera(.45);v.q(0);this.banner=null}
 });
 {const p0=Bat.padrao;Bat.padrao=function*(e,v,d,i,n){if(d.a.p==='filme'){yield* this.especial(e,v,d,i,n);return}yield* p0.call(this,e,v,d,i,n)}}
