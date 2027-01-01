@@ -19,8 +19,8 @@ const Lingua={
 const DESC_EN='Frosty\'s JRPG in Cinéria, with Claudia, Baleia and a horse who makes all the decisions: draw your attacks, freeze, shatter and parry.';
 const DESC_JA='シネリアを舞台にした、フロスティのJRPG。クラウディアとバレイア、そして何でも決める馬と一緒に、線を描いて攻撃し、凍らせ、砕き、パリィしよう。';
 const EN={
-"Baseadas no design de personagens de ZipZipPipe (胖次狐).\nLicença CC BY-NC-SA 4.0. Adaptadas para este jogo.":"Based on character designs by ZipZipPipe (胖次狐).\nCC BY-NC-SA 4.0 license. Adapted for this game.",
-"Claudia e Baleia: a partir do design de personagens de ZipZipPipe (胖次狐)":"Claudia and Baleia: based on character designs by ZipZipPipe (胖次狐)",
+"Claudia e Baleia: baseadas em Claude-chan e DeepSeek-chan, de ZipZipPipe (胖次狐)":"Claudia and Baleia: based on Claude-chan and DeepSeek-chan, by ZipZipPipe (胖次狐)",
+"Baseadas em Claude-chan e DeepSeek-chan, personagens criadas por ZipZipPipe (胖次狐).\nLicença CC BY-NC-SA 4.0. Adaptadas para este jogo.":"Based on Claude-chan and DeepSeek-chan, characters designed by ZipZipPipe (胖次狐).\nCC BY-NC-SA 4.0 license. Adapted for this game.",
 "CC BY-NC-SA 4.0. Adaptadas para este jogo.":"CC BY-NC-SA 4.0. Adapted for this game.",
 "Arte da Frosty e do mundo: feita com IA a partir das folhas de Ninaji":"Art for Frosty and the world: made with AI from Ninaji's sheets",
 "Créditos":"Credits",

@@ -1,6 +1,6 @@
 # Licença das imagens da Claudia e da Baleia
 
-A Claudia e a Baleia são baseadas no design de personagens (Claude e DeepSeek) de **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, sob a licença **Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
+A Claudia e a Baleia são baseadas em **Claude-chan** e **DeepSeek-chan**, personagens criadas por **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, sob a licença **Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 **O que mudou:** as imagens deste repositório foram geradas por IA a partir do design original e depois convertidas em pixel art, recortadas, animadas e postas em cenas novas.
 
@@ -16,7 +16,7 @@ O crédito não quer dizer que ZipZipPipe participou deste jogo ou o aprova.
 
 # License for the images of Claudia and Baleia
 
-Claudia and Baleia are based on character designs (Claude and DeepSeek) by **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Claudia and Baleia are based on **Claude-chan** and **DeepSeek-chan**, characters designed by **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 **Changes made:** the images in this repository were generated with AI from the original designs, then turned into pixel art, cut out, animated and placed in new scenes.
 

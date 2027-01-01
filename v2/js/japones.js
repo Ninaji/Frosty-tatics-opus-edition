@@ -2127,7 +2127,6 @@ const JA={
 "Abel":"アベル",
 "Dona Odália":"オダリアさん",
 "Voz da Frosty":"フロスティの声",
-"Claudia e Baleia: a partir do design de personagens de ZipZipPipe (胖次狐)":"クラウディアと​バレイア：​ZipZipPipe​（胖次狐）の​キャラクターデザインを​もとに​制作",
 "CC BY-NC-SA 4.0. Adaptadas para este jogo.":"CC BY-NC-SA 4.0。​この​ゲーム用に​改変しています。",
 "Arte da Frosty e do mundo: feita com IA a partir das folhas de Ninaji":"フロスティと​世界の​絵：​Ninajiの​設定画を​もとに​AIで​制作",
 "Créditos":"クレジット",
@@ -2142,7 +2141,8 @@ const JA={
 "three.js e FluidR3 GM, licença MIT":"three.jsと​FluidR3 GM、​MITライセンス",
 "Fontes":"フォント",
 "Alegreya Sans, Grenze Gotisch, Zen Kaku Gothic New, Shippori Mincho e DotGothic16, licença OFL":"Alegreya Sans、​Grenze Gotisch、​Zen Kaku Gothic New、​しっぽり明朝、​DotGothic16、​OFLライセンス",
-"Baseadas no design de personagens de ZipZipPipe (胖次狐).\nLicença CC BY-NC-SA 4.0. Adaptadas para este jogo.":"ZipZipPipe​（胖次狐）の​キャラクターデザインを​もとに​しています。\nCC BY-NC-SA 4.0ライセンス。​この​ゲーム用に​改変しています。",
+"Claudia e Baleia: baseadas em Claude-chan e DeepSeek-chan, de ZipZipPipe (胖次狐)":"クラウディア、​バレイア：​原案 ZipZipPipe​（胖次狐）​「Claude-chan」​「DeepSeek-chan」",
+"Baseadas em Claude-chan e DeepSeek-chan, personagens criadas por ZipZipPipe (胖次狐).\nLicença CC BY-NC-SA 4.0. Adaptadas para este jogo.":"ZipZipPipe​（胖次狐）が​デザインした​キャラクター​「Claude-chan」と​「DeepSeek-chan」を​もとに​しています。\nCC BY-NC-SA 4.0ライセンス。​この​ゲーム用に​改変しています。",
 };
 // frases com numero ou nome no meio
 const JA_R=[[new RegExp('^(.+) ('+T_NOMES+')$'),m=>{const L=[m[2]];let n=m[1],q;while(JA[n]===undefined&&(q=JA_R[0][0].exec(n))){L.unshift(q[2]);n=q[1]}return L.map(a=>trad(a)).join('')+trad(n)}],
