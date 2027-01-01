@@ -1,7 +1,7 @@
 // Abertura em video: toca ao começar uma jornada nova, antes da historia. O video fica entre a cena e a interface, para o aviso de pular aparecer por cima.
 // Baixa por partes enquanto toca. Se nao abrir, travar ou demorar, a historia começa do mesmo jeito.
 const Abertura={
-  URL:Raiz.u('vid/abertura.mp4')+'?v=2',on:false,v:null,est:'',t:0,
+  URL:Raiz.u('vid/abertura.mp4')+'?v=4',on:false,v:null,est:'',t:0,
   prepara(){if(this.v||!Plat.video)return;const v=document.createElement('video'),u=document.getElementById('ui');if(!v.canPlayType||!u||!u.parentNode)return;
     v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.disablePictureInPicture=true;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;pointer-events:none';v.src=this.URL;u.parentNode.insertBefore(v,u);this.v=v;
     // onde a pagina nao deixa tocar direto do endereço, baixa inteiro e toca da memoria
