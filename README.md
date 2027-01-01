@@ -49,7 +49,8 @@ Para trocar uma voz, substitua o arquivo em `snd/voz/` pelo mesmo nome: `<heroí
 ## Créditos
 
 - Universo, Frosty e Vorthrax: Ninaji.
-- Arte da Frosty, da Claudia, da Baleia, do Conselho, do Rodapé, da Nyxariel, da capa e das ilustrações novas: geradas por IA a partir das folhas de personagem de Ninaji. As folhas de luta em pixel art foram corrigidas, cortadas e animadas por código.
+- Claudia e Baleia: baseadas no design de personagens de [ZipZipPipe (胖次狐)](https://space.bilibili.com/4168597), licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Foram modificadas para este jogo: geradas por IA a partir do design, passadas para pixel art e animadas. As imagens e os vídeos em que elas aparecem seguem a mesma licença, sem uso comercial: veja [LICENCA-CLAUDIA-E-BALEIA.md](LICENCA-CLAUDIA-E-BALEIA.md).
+- Arte da Frosty, do Conselho, do Rodapé, da Nyxariel, da capa e das ilustrações novas: geradas por IA a partir das folhas de personagem de Ninaji. As folhas de luta em pixel art foram corrigidas, cortadas e animadas por código.
 - Demais inimigos, moradores e cenários: repositório Ninaji/Frosty-tatics-astra-art, recortados e tratados para este jogo.
 - Vozes em japonês dos golpes máximos: ElevenLabs.
 - Mundo de Cinéria: Bonfire Tales.
