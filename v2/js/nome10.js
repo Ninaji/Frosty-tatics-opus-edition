@@ -54,7 +54,7 @@ const ARTE10={
 { // ligacoes
   const u0=Bat.ultimo;Bat.ultimo=function*(u){yield* this.arte10(u);yield* u0.call(this,u)};
   // o grito do golpe maximo: mesma hora e mesmo lugar, letra nova
-  Bat.gritoUI=function(R){const g=this.grito;if(!g.n10){g.n10=1;const id=this.sup&&this.sup.id||'frosty';this.nome10(id,'',g.c,{pre:g.pre,tg:g.tg,d:g.d-g.tg,cy:R?(g.cy||.24)+.01:(g.cy||.24)-.025});this.gr10=this.nm10}g.k+=UI.dt;if(g.k>g.d||!this.nm10)this.grito=null};
+  Bat.gritoUI=function(R){const g=this.grito;if(!g.n10){g.n10=1;const id=g.n||this.sup&&this.sup.id||'frosty';this.nome10(id,GOLPES[id]?GOLPES[id].nome:'',g.c,{pre:g.pre,tg:g.tg,d:g.d-g.tg,cy:R?(g.cy||.24)+.01:(g.cy||.24)-.025});this.gr10=this.nm10}g.k+=UI.dt;if(g.k>g.d||!this.nm10)this.grito=null};
   // dupla: o nome do golpe no lugar do "em dupla"
   const m0=Bat.marcas;Bat.marcas=function*(...a){yield* m0.apply(this,a);if(this.palavra&&this.palavra.t==='EM DUPLA!')this.palavra=null};
   const g0=Bat.golpe;Bat.golpe=function*(u,g,alvo){const G=GOLPES[g];if(G.dupla&&NOME10[g])this.nome10(g,G.nome,{carga:'#6fb4ff',gelado:'#58c8ff',servico:'#ffb060'}[g],{d:1.25});yield* g0.call(this,u,g,alvo)};

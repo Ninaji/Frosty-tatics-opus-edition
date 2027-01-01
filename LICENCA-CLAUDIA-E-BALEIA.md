@@ -16,7 +16,7 @@ O crédito não quer dizer que ZipZipPipe participou deste jogo ou o aprova.
 
 # License for the images of Claudia and Baleia
 
-Claudia and Baleia are based on **Claude-chan** and **DeepSeek-chan**, characters designed by **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Claudia and Baleia (Whale-chan in the English version) are based on **Claude-chan** and **DeepSeek-chan**, characters designed by **ZipZipPipe (胖次狐)**, https://space.bilibili.com/4168597, licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 **Changes made:** the images in this repository were generated with AI from the original designs, then turned into pixel art, cut out, animated and placed in new scenes.
 
